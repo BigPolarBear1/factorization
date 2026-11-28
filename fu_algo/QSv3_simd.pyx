@@ -446,29 +446,33 @@ def psieve(n,resmaps,resmaps2,sbase):
 
     mod_prime=3
     #*3*3*3*3*3#*3#*3#*3#*3*3*3*3
-    bound=100
-    min_exp=3
+    bound=20
+    min_exp=2
     #print("modulus: "+str(modulus)+" note: increase modulus if it fails")
     k_test=1
-    while k_test <10_000:
+    while k_test <1_000_000:
        # print("trying k_test: "+str(k_test))#+" / "+str(modulus))
         if k_test%mod_prime==0:
             k_test+=1
             continue
         roots=find_roots_poly([1,0,n*k_test],mod_prime)
+        
+        
      #   print("k_test roots: "+str(roots))
         for r1b in roots:
             mod_exp=2
             while mod_exp < 1000:
                 r1=lift_root2([1,0,n*k_test],r1b,mod_prime,mod_exp)
-              #  print("**r1: "+str(r1)+" mod_exp: "+str(mod_exp))
+
+               # print("**r1: "+str(r1)+" mod_exp: "+str(mod_exp)+" k_test: "+str(k_test))
                 if r1 > bound and (mod_exp-1) < min_exp:
                     break
                 elif r1 > bound and (mod_exp-1) > min_exp-1:
                     mod_exp-=1
                     r1=lift_root2([1,0,n*k_test],r1b,mod_prime,mod_exp)
                     modulus=mod_prime**mod_exp
-                    print("Trying discriminant root: "+str(r1)+" finite field exponent: "+str(mod_exp)+" modulus p^e: "+str(modulus)+" k: "+str(k_test))
+                    disc2=modulus**2-n*k_test ##We'll use this for a psieve like algorithm.... just laying the ground work
+                    print("Trying discriminant root: "+str(r1)+" finite field exponent: "+str(mod_exp)+" modulus p^e: "+str(modulus)+" k: "+str(k_test))#+" disc: "+str(disc))
                 
                     disc=r1**2+n*k_test
                     
@@ -495,7 +499,7 @@ def psieve(n,resmaps,resmaps2,sbase):
                             print("linear congruence failed2")
                             sys.exit()
                         u2=0
-                        while u2 < 50: #To do: this can be turned into a 2d interval
+                        while u2 < 10: #To do: this can be turned into a 2d interval
                             interval=array.array("i",[1]*100_000) #to do: bit sieving
                             start_k=(k_test+j*modulus)+(modulus**2)*u2 
                             ind=0
@@ -519,14 +523,17 @@ def psieve(n,resmaps,resmaps2,sbase):
                        # print("interval: "+str(interval))
                             i2=0
                             while i2 < len(interval):
+
+
                                 if interval[i2]==0:
                                     i2+=1
                                     continue
                                 #print("Checking i2: "+str(i2))
+                                
                                 co2=co+((2*modulus**2))*i2
-
-
-
+                                disc=co2**2+4*n*start_k
+                                if disc%modulus**2 !=0:
+                                    print("AAAAAAAAAAAAAAAAAH")
 
 
                                 new_k=start_k
@@ -560,14 +567,47 @@ def psieve(n,resmaps,resmaps2,sbase):
                                 for rr2 in rr:
                                     rr2=lift_root2([1,co2,-n*new_k],rr2,fprime,fexp)
                                     if rr2%modulus == r1: ##To do: This condition is important.. should check how to force it though...
+                                        root_dist=(rr2-r1)//modulus
                                         gcdtest=math.gcd(rr2,n)
                                         gcdtested_global+=1
                                         fpval=evaluate([1,co2,-n*new_k],rr2)
                                     #print("gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2: "+str(rr2%modulus)+" r1: "+str(r1)+" (tpval2-n*h)-step_dist**2: "+str((tpval2-n*h)-step_dist**2))
                                         disc=co2**2+4*n*new_k
+                                        if math.isqrt(disc)**2 == disc:
+                                            rem=disc//((modulus**2)*4)
+                                            rem=math.isqrt(rem)
+                                            if rem**2*modulus**2*4 != disc:
+                                                print("fatal error123")
+                                                sys.exit()
+                                            reminv=modinv(rem,n)
+                                            div2=modinv(2,n)
+                                            co2_test=(co2*reminv)%n
+                                            co2_test=(co2_test*div2)%n
+                                            co2_test_disc= (co2_test**2)%n
+                                       # print("co2_test_disc: "+str(co2_test_disc))
+                                            if co2_test_disc != (modulus**2)%n:
+                                                print("error")
+                                            if co2_test > modulus:
+                                                if (co2_test**2-modulus**2)%(n)!=0:
+                                                    print("fatal: "+str(disc)+" co2: "+str(co2)+" co2_test: "+str(co2_test))
+                                                new_k2=(co2_test**2-modulus**2)//(n)
+                                                test_disc2=co2_test**2-n*new_k2
+                                                test_disc=co2_test**2-n*(new_k2+k_test)
+                                            else: 
+                                                if (modulus**2-co2_test**2)%(n)!=0:
+                                                    print("fatal")
+                                                new_k2=(modulus**2-co2_test**2)//(n)
+                                                test_disc2=co2_test**2+n*new_k2
+                                                test_disc=co2_test**2+n*(new_k2-k_test)
+                                      #  print("Test_disc2: "+str(test_disc2))
+                                            if test_disc != disc2:
+                                                print("error....")
+                        
+                                            
+                                            print("test_disc: "+str(test_disc)+" disc2: "+str(disc2))
                                         #fpval=evaluate([1,co,-n*new_k],rr2)
                                         if gcdtest !=1 and gcdtest !=n:
-                                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" new_k: "+str(new_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" i: "+str(i)+" i2: "+str(i2)+" interval: "+str(interval[i2]))
+                                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" new_k: "+str(new_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" i: "+str(i)+" i2: "+str(i2)+" interval: "+str(interval[i2])+" root_dist: "+str(root_dist))
                                             sys.exit()
 
                                

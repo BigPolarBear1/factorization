@@ -22,6 +22,8 @@ I'll try to manually implement starting from a known b-smooth myself and do the 
 
 Using singular roots this way basically gives an extra filter on possible "k" values... which will massively improve the psieve algorithm. So let me merge both now into the fuck you algorithm here. Because fuck you.
 
+Update: Added a few small checks to begin integrating psieve type leftovers.. because those k values are connected. I.e see line 595: test_disc=co2_test**2-n*(new_k2+k_test) ... if we have a difference of square then using that k value we can also generate any other non-square value that either one of the squares generates. So there's two different k values that we both know how to filter. The original Psieve algorithm only filtered for the leftover.. but now we can also take into account the factorization of the original root.. so we'll gain a much stronger algorithm. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
