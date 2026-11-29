@@ -17,14 +17,7 @@ To run: python3 run_qs.py -keysize 50 -base 5000 -debug 0 -lin_size 10 -quad_siz
 
 Pronounced the fuck you algorithm
 
-Update: Whats left is basically taking elements from psieve now, such as bitsieving and using a known b-smooth to optimize this algorithm (if we sieve with x^2-Nk to find an initial b smooth, then x should be the modulus from psieve()... I believe). In addition this condition in psieve() "if rr2%modulus == r1:" can be easilier forced by working with large coefficients, since it will shrink the size of roots to solve for 0.. 
-I'll try to manually implement starting from a known b-smooth myself and do the rest with claude since what remains is coding rather then research.
-
-Using singular roots this way basically gives an extra filter on possible "k" values... which will massively improve the psieve algorithm. So let me merge both now into the fuck you algorithm here. Because fuck you.
-
-Update: Added a few small checks to begin integrating psieve type leftovers.. because those k values are connected. I.e see line 595: test_disc=co2_test**2-n*(new_k2+k_test) ... if we have a difference of square then using that k value we can also generate any other non-square value that either one of the squares generates. So there's two different k values that we both know how to filter. The original Psieve algorithm only filtered for the leftover.. but now we can also take into account the factorization of the original root.. so we'll gain a much stronger algorithm. 
-
-Update: Bit of depression today and barely slept... added some stuff to the final chapter in the paper which outlines the general idea. Just need to merge psieve and fu_algo into one algorithm now that leverages both ideas.. because as I've explained in the final chapter of the paper.. they work together perfectly and should be used together.
+Update: Bit of depression today and barely slept... added some stuff to the final chapter in the paper which outlines the general idea. Just need to merge psieve and fu_algo into one algorithm now that leverages both ideas.. because as I've explained in the final chapter of the paper.. they work together perfectly and should be used together. Refer to the final chapter of the paper to see the details. I'll begin merging both tomorrow. Just need a break today from math.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
