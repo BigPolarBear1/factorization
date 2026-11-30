@@ -23,6 +23,8 @@ Update: Thinking about implementation details.. and for starters, that vertex va
 
 Update: In theory we can extend the modulus if a polynomial value has a square factor besides modulus^2... but while then we can make assumptions about what the root will be within that extended modulus.. we can't do it without atleast first implementing the vertex logic.. because we need that vertex logic to pin possible solutions inside a region... so let me go ahead with that first and then explore further optimizations. I'll see when I can upload the vertex stuff.. experiencing a lot of stress. Being broke, father still in the ICU.. some days are harder to motivate myself then others I guess. 
 
+Update: Start implementing... nearly done.. I did decide that a vertex value should be b-smooth.. it's just the easiest way to implement it.. it gets fairly complicated otherwise.... need to go for a run soon. Will probably upload tomorrow,
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
