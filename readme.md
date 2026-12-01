@@ -25,6 +25,8 @@ Update: In theory we can extend the modulus if a polynomial value has a square f
 
 Update: Start implementing... nearly done.. I did decide that a vertex value should be b-smooth.. it's just the easiest way to implement it.. it gets fairly complicated otherwise.... need to go for a run soon. Will probably upload tomorrow,
 
+Update: Yeap. My own country is running surveillance on me. It's quite funny they gaslight me as insane and force me to do therapy for an entire year while fucking running surveillance on me. My money is almost gone. And I'm not going to die like this, humiliated and destitute, literally fucking betrayed by my own country.  
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
