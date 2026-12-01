@@ -13,19 +13,11 @@ I'll be doing a rewrite of the paper in the coming weeks as my work is nearing c
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
-To run: python3 run_qs.py -keysize 50 -base 5000 -debug 0 -lin_size 10 -quad_size 1
+To run: python3 run_qs.py -keysize 20 -base 5000 -debug 0 -lin_size 10 -quad_size 1
 
 Pronounced the fuck you algorithm
 
-Update: Bit of depression today and barely slept... added some stuff to the final chapter in the paper which outlines the general idea. Just need to merge psieve and fu_algo into one algorithm now that leverages both ideas.. because as I've explained in the final chapter of the paper.. they work together perfectly and should be used together. Refer to the final chapter of the paper to see the details. I'll begin merging both tomorrow. Just need a break today from math.
-
-Update: Thinking about implementation details.. and for starters, that vertex value that I described in the final chapter of the paper.. it really doesn't have to be b-smooth. I've shown in psieve_old how we can calculate quadratics mod p as long as the value is a square root mod p..  so that still allows us to calculate all possible "k" values (u<sub>1</sub> in the paper) and even root residues for a given vertex. In addition to having possible "k" values and root residues for the actual difference of squares.. and we know how much distance will be between the k value of the vertex and difference of squares.. in addition.. we can define multiple vertices and search for a place where they all line up. So yea.. really starting to break this problem wide open now... let me try to implement a PoC today that uses atleast one starting vertex in addition to what the uplaoded PoC in fu_algo already does. Just really sleep and tired.. I thinking adding a heavy backpack to my ultra marathon training is making me tired all the time, but I got to get strong quick If I'm going to fight this entire fucking world because thats sadly the only future that is waiting for me at this point. Got to get strong fast. 
-
-Update: In theory we can extend the modulus if a polynomial value has a square factor besides modulus^2... but while then we can make assumptions about what the root will be within that extended modulus.. we can't do it without atleast first implementing the vertex logic.. because we need that vertex logic to pin possible solutions inside a region... so let me go ahead with that first and then explore further optimizations. I'll see when I can upload the vertex stuff.. experiencing a lot of stress. Being broke, father still in the ICU.. some days are harder to motivate myself then others I guess. 
-
-Update: Start implementing... nearly done.. I did decide that a vertex value should be b-smooth.. it's just the easiest way to implement it.. it gets fairly complicated otherwise.... need to go for a run soon. Will probably upload tomorrow,
-
-Update: Yeap. My own country is running surveillance on me. It's quite funny they gaslight me as insane and force me to do therapy for an entire year while fucking running surveillance on me. My money is almost gone. And I'm not going to die like this, humiliated and destitute, literally fucking betrayed by my own country.  
+Update: Pushed an update which merges the psieve approach with this one... its very slow because its basically doing a brute-force search for a very specific point.. this search shouldn't be done brute force.. and we should have the tools to atleast narrow it down.. so let me focus on that next.. code is also still a mess... not using AI and the way I do research is a bit chaotic.. will push updates in the coming days..
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
