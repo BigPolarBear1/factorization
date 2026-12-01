@@ -19,6 +19,20 @@ Pronounced the fuck you algorithm
 
 Update: Pushed an update which merges the psieve approach with this one... its very slow because its basically doing a brute-force search for a very specific point.. this search shouldn't be done brute force.. and we should have the tools to atleast narrow it down.. so let me focus on that next.. code is also still a mess... not using AI and the way I do research is a bit chaotic.. will push updates in the coming days..
 
+First I'll add support for square multiples:
+
+I.e if the difference of squares is:
+
+189^2-4387\*8 = 25^2
+
+and vertex value = 25^2-4387 = -3762
+Then 189^2-4387\*(8+1) = -3762
+But we also see the following pattern:
+(25\*2)^2-4387 = -3762/2
+(189\*2)^2-4387\*(8\*4+1) = -3762/2
+
+This is kind of the geometry the original psieve tried to abuse. So let me generalize what I got right now to catch all these cases as well... that way we're not doing a brute force search for a single point.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
