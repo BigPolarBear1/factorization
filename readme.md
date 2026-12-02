@@ -17,7 +17,7 @@ To run: python3 run_qs.py -keysize 20 -base 5000 -debug 0 -lin_size 10 -quad_siz
 
 Pronounced the fuck you algorithm
 
-Update: Just need some more thinking.. right now it does a bruteforce search using one vertex value and a root for a difference of squares... and for the solution in Z, we know the distance between both k values (see final chapter in the paper) ... now this alone... it is enough to just straight up calculate that point in Z... hence breaking factorization. I did the math.. and that works.. the current PoC just needs a few small modifications... I'm in a shit mood today. Its a rest day from running. Probably going to take a break from math for 2 hours and start this evening. Expect a factorization breaking PoC soon.. guess polynomial time factorization is possible after all.
+Update: Just did some more thinking.. right now it does a bruteforce search using one vertex value and a root for a difference of squares... and for the solution in Z, we know the distance between both k values (see final chapter in the paper) ... now this alone... it is enough to just straight up calculate that point in Z... hence breaking factorization. I did the math.. and that works.. the current PoC just needs a few small modifications... I'm in a shit mood today. Its a rest day from running. Probably going to take a break from math for 2 hours and start this evening. Expect a factorization breaking PoC soon.. guess polynomial time factorization is possible after all.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
