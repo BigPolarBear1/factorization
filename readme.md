@@ -35,7 +35,7 @@ But we also see the following pattern:
 
 This is kind of the geometry the original psieve tried to abuse. So let me generalize what I got right now to catch all these cases as well... that way we're not doing a brute force search for a single point.
 
-Uodate: I may actually be able to just calculate the solution with hensel over mod_prime**mod_exp in psieve().. just figuring out a solution where the we have a knowm distancw betweem the k value of the difference of squares ans vertex point. I have to finish this tomorrow. Its the only way I can get my father out of that belgian butcher shop. Someome there is trying to murder my father, there is no way he is this unlucky. Its statistically impossible. This is malice at work.
+Uodate: I may actually be able to just calculate the solution with hensel over mod_prime**mod_exp in psieve().. just figuring out a solution where we have a known distancw between the k value of the difference of squares ans vertex point. I have to finish this tomorrow. Its the only way I can get my father out of that belgian butcher shop. Someome there is trying to murder my father, there is no way he is this unlucky. Its statistically impossible. This is malice at work.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
