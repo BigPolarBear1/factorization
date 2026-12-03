@@ -608,7 +608,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
     while mpind < len(lbase):
         mod_prime=lbase[mpind]
         mod_exp=1
-        while mod_exp < 6:
+        while mod_exp < 3:
             modulus=mod_prime**mod_exp
             k_test=1
             while k_test < modulus**2:
@@ -641,7 +641,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                         co_temp+=modulus**2
 
                     vertex_residues=vertex_find_k(local_factors,n)
-                    u2interval=array.array("i",[1]*100_000)
+                    u2interval=array.array("i",[1]*10_000)
                     u=0
                     while u < len(local_factors):
                         prime=local_factors[u][0]**local_factors[u][1]
