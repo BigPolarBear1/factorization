@@ -11,11 +11,13 @@ I'll be doing a rewrite of the paper in the coming weeks as my work is nearing c
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
-To run: python3 run_qs.py -keysize 20 -base 5000 -debug 0 -lin_size 10 -quad_size 1
+To run: python3 run_qs.py -keysize 25 -base 5000 -debug 0 -lin_size 10 -quad_size 1
 
 Pronounced the fuck you algorithm
 
 Update: Updated the paper a little with what is still missing. And started preparing the PoC to implement this. So we don't need to know the other coefficient, we can still achieve succesful factorization inside a modulus by calculating a root. Plus these vertex points that I started using now help to create a bound for these solutions so residues dont just grow into infinity. I'll finish tomorrow. Right now it still tries to find the correct other coefficient in Z.. but thats not needed as the paper shows now. 
+
+Update: Added a small update, now we dont need to find that other coefficient in Z. Next to do is that we also don't fully need the correct "k" value in Z. I believe we can achieve this by calculating the root using primes from a b-smooth vertex value... i'll do that next.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
