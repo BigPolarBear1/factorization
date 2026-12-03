@@ -689,173 +689,55 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                         
                         start_k=((k_test)+(modulus**2)*u2)#%(modulus*vertex_value1) 
                    #     print("checking k: "+str(start_k)+" co: "+str(co))
-                        fail=0
-                        vertex_modulus=[]
-                        vertex_m=1
+
+
+                        dist=[]
+                        dist_mod=1
                         u=0
                         while u < len(local_factors):
                             prime=local_factors[u][0]**local_factors[u][1]
-                            vertex_m*=prime
-                            vertex_modulus.append(prime)
-                            if len(vertex_residues[u][(start_k+vertex_k)%prime]) ==0:
-                                fail=1
-                                print("should never happened since its pre-sieved")
-                                sys.exit()
-                            vertex_modulus.append(vertex_residues[u][(start_k+vertex_k)%prime])
-                            u+=1
-                        if fail ==1:
-                            #print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!failed")
-                            u2+=1
-                            continue
-                          #  print("vertex_modulus: "+str(vertex_modulus)+" start_k: "+str(start_k))
-                        vertex_modulus=get_partials(vertex_m,vertex_modulus)
-                        enum=[]
-                        v=0
-                        while v < len(vertex_modulus):
-                            enum.append(vertex_modulus[v+1])
-                            v+=2
-                        for idx in enumerated_product(*enum):
-                            l=0
-                            v=0
-                            while v < len(idx):
-                                ind=idx[v]
-                                l+=enum[v][ind]
-                                v+=1
-                            l%=vertex_m
-                            #    print("l: "+str(l)+" vertex_m: "+str(vertex_m))
-                            if (l**2-n*(start_k+vertex_k))%vertex_m !=0:
-                                print("fatal erro23r")
-                                sys.exit()
-                            dist=solve_lin_con((2*modulus**2),(2*l)-co,vertex_m)
-                            adjusted_co=co+(2*modulus**2)*dist
-                            adjusted_modulus=(2*modulus**2)*vertex_m
-                               # print("adjusted_co: "+str(adjusted_co)+" adjust_modulus: "+str(adjusted_modulus)+" start_k:"+str(start_k))
-                            if (adjusted_co**2-4*n*(start_k+vertex_k))%vertex_m !=0:
-                                print("fatal erro22r")
-                                sys.exit()
-
-
-
-                            co2=adjusted_co
-                            disc=co2**2-4*n*start_k
-
-
-                            dist=[]
-                            dist_mod=1
-                            u=0
-                            while u < len(local_factors):
-                                prime=local_factors[u][0]**local_factors[u][1]
                               # print("4387*48437592: "+str((4387*48437592)%prime)+" "+str((n*(start_k-vertex_k))%prime))
-                                roots=find_roots_poly([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],prime)
-                                r1mod=r1%modulus
-                                dist.append(prime)
-                                dist.append([])
-                                dist_mod*=prime
-                                for root in roots:
-                                    dis=solve_lin_con(modulus,root-r1mod,prime)
-                                    dist[-1].append(dis)
-                                dist=get_partials(dist_mod,dist)
-                                denum=[]
+                            roots=find_roots_poly([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],prime)
+                            r1mod=r1%modulus
+                            dist.append(prime)
+                            dist.append([])
+                            dist_mod*=prime
+                            for root in roots:
+                                dis=solve_lin_con(modulus,root-r1mod,prime)
+                                dist[-1].append(dis)
+                            dist=get_partials(dist_mod,dist)
+                            denum=[]
+                            u3=0
+                            while u3 < len(dist):
+                                denum.append(dist[u3+1])
+                                u3+=2
+                            for idx in enumerated_product(*denum):
+                                l=0
                                 u3=0
-                                while u3 < len(dist):
-                                    denum.append(dist[u3+1])
-                                    u3+=2
-                                for idx in enumerated_product(*denum):
-                                    l=0
-                                    u3=0
-                                    while u3 < len(idx):
-                                        ind=idx[u3]
-                                        l+=denum[u3][ind]
-                                        u3+=1
-                                    l%=dist_mod
-                                    candidate=r1mod+l*modulus
-                                    rind=0
-                                    while rind < 10000:
-                                        candidate2=candidate+rind*(modulus*dist_mod)
-                                        gcdtest=math.gcd(candidate2,n)
+                                while u3 < len(idx):
+                                    ind=idx[u3]
+                                    l+=denum[u3][ind]
+                                    u3+=1
+                                l%=dist_mod
+                                candidate=r1mod+l*modulus
+                                rind=0
+                                while rind < 10000:
+                                    candidate2=candidate+rind*(modulus*dist_mod)
+                                    gcdtest=math.gcd(candidate2,n)
 
-                                        if gcdtest !=1 and gcdtest !=n:
+                                    if gcdtest !=1 and gcdtest !=n:
                                            # if candidate2 == 11228*41:
-                                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(candidate2)+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                                        print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(candidate2)+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
 
-                                            sys.exit()
+                                        sys.exit()
 
-                                        rind+=1
+                                    rind+=1
                                     #print("l: "+str(l)+" r1mod+l*modulus: "+str(r1mod+l*modulus))
                                # print("vertex_residues: "+str(vertex_residues[u][(start_k+vertex_k)%prime])+" roots: "+str(roots)+" r1: "+str(r1)+" r1mod: "+str(r1mod)+" dist: "+str(dist))
-                                u+=1
+                            u+=1
 
 
-                            if 0:
-                                if disc%modulus**2 !=0:
-                                    print("aaaaaaaaah fatal error")
-                                
-                                fprime=sbase[-1]
-                                rr=find_roots_poly([1,2*modulus,-n*start_k],fprime)
-                                fexp=15
-                                for rr2 in rr:
-                                    rr2=lift_root2([1,2*modulus,-n*start_k],rr2,fprime,fexp)
-                                    if rr2%modulus == r1%modulus and rr2%n !=0: ##To do: This condition is important.. should check how to force it though...
-                                        root_dist=(rr2-r1)//modulus
-                                        gcdtest=math.gcd(rr2,n)
-                                        gcdtested_global+=1
-                                        fpval=evaluate([1,2*modulus,-n*start_k],rr2)
-                                        print("gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2: "+str(rr2))#+" rr2: "+str(rr2%modulus)+" r1: "+str(r1)+" (tpval2-n*h)-step_dist**2: "+str((tpval2-n*h)-step_dist**2))
-
-
-                                    #f=0 
-                                    #while f < len(sbase):
-                                    #    prime=sbase[f]
-                                    #    sqr=find_roots_poly([1,0,-vertex_value1], prime) 
-                                    #    if len(sqr)>1 and vertex_value1%prime != 0 and (start_k+vertex_k)%prime!=0:# or a%modulus != 0:
-                                    #
-                                    #        disc_a=(co2)**2-4*n*(start_k+vertex_k)
-                                    #        diva=modinv(vertex_value1,prime)
-                                    #        disc_a=(disc_a*diva)%prime
-                                    #        if jacobi(disc_a,prime) == -1:
-                                    #            print("Fatal error: "+str(prime)+" start_k: "+str(start_k)+" vertex_k "+str(vertex_k)+" sqr: "+str(sqr)+" vertex_value: "+str(vertex_value1)+" co2**2-4*n*(start_k+vertex_k): "+str(co2**2-4*n*(start_k+vertex_k)))
-                                    #              #      sys.exit()
-                                    #    f+=1
-                                        
-                                    #disc_a=(2*modulus)**2+4*n*(start_k-vertex_k)
-                                    #print("disc_a: "+str(disc_a%vertex_value1)+" disc_a: "+str(disc_a))
-                                    #if math.isqrt(disc)**2 == disc:
-                                    #    rem=disc//((modulus**2)*4)
-                                    #    rem=math.isqrt(rem)
-                                    #    if rem**2*modulus**2*4 != disc:
-                                    #        print("fatal error123")
-                                    #        sys.exit()
-                                    #    reminv=modinv(rem,n)
-                                    #    div2=modinv(2,n)
-                                    #    co2_test=(co2*reminv)%n
-                                    #    co2_test=(co2_test*div2)%n
-                                    #    co2_test_disc= (co2_test**2)%n
-                                    #    if co2_test_disc != (modulus**2)%n:
-                                    #        print("error")
-                                    #    if co2_test > modulus:
-                                    #        if (co2_test**2-modulus**2)%(n)!=0:
-                                    #            print("fatal: "+str(disc)+" co2: "+str(co2)+" co2_test: "+str(co2_test))
-                                    #        new_k2=(co2_test**2-modulus**2)//(n)
-                                    #        test_disc2=co2_test**2-n*new_k2
-                                    #        test_disc=co2_test**2-n*(new_k2+vertex_k)
-                                    #    else: 
-                                    #        if (modulus**2-co2_test**2)%(n)!=0:
-                                    #            print("fatal")
-                                    #        new_k2=(modulus**2-co2_test**2)//(n)
-                                    #        test_disc2=co2_test**2+n*new_k2
-                                    #        test_disc=co2_test**2+n*(new_k2-vertex_k)
-                                    #
-                                    #    if test_disc != vertex_value1:
-                                    #        print("error....")
                         
-                                            
-                                    #    print("test_disc: "+str(test_disc)+" vertex_value1: "+str(vertex_value1)+" disc_a: "+str(disc_a)+" new_k2: "+str(new_k2)+" k_test: "+str(k_test))
-
-                                        if gcdtest !=1 and gcdtest !=n:
-                                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
-
-                                            sys.exit()
-
                             
                         u2+=1
 
