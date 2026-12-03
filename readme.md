@@ -15,9 +15,7 @@ To run: python3 run_qs.py -keysize 25 -base 5000 -debug 0 -lin_size 10 -quad_siz
 
 Pronounced the fuck you algorithm
 
-Update: Updated the paper a little with what is still missing. And started preparing the PoC to implement this. So we don't need to know the other coefficient, we can still achieve succesful factorization inside a modulus by calculating a root. Plus these vertex points that I started using now help to create a bound for these solutions so residues dont just grow into infinity. I'll finish tomorrow. Right now it still tries to find the correct other coefficient in Z.. but thats not needed as the paper shows now. 
-
-Update: Added a small update, now we dont need to find that other coefficient in Z. Next to do is that we also don't fully need the correct "k" value in Z. I believe we can achieve this by calculating the root using primes from a b-smooth vertex value... i'll do that next.
+Update: Almost now. So this can succeed if the k value is modulo reduced by calculating the root using mod_prime**mod_exp and extending that with vertex value factors. That works, but now for the real killing blow.. to make it work with multiple vertex values... so in theory the more b-smooths we find, the further our reach becomes. It's quite elegant... and will be more elegant once I'm done implementing and optimizing everything.. including adding bit packed sieving.. anyway.. this should 100% contain enough information already for someone to complete it with AI. You people know what you did traitors.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
