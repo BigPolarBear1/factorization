@@ -620,127 +620,132 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                 for r1b in roots:
                     r1=lift_root2([1,0,-n*k_test],r1b,mod_prime,mod_exp*2)
                     modulus=mod_prime**mod_exp
-                    vertex_k=math.floor((modulus**2)/n)
-                   # vertex_k=2
-                    vertex_value1=modulus**2-n*vertex_k 
-                 #   if vertex_value1 < 500 and vertex_value1%mod_prime!=0:
+                    vertex_k_start=math.floor((modulus**2)/n)
+                    vk_ind=0
+                    while vk_ind < 100:
+                    # vertex_k=2
+                        vertex_k=vertex_k_start-vk_ind
+                        vertex_value1=modulus**2-n*vertex_k 
+                    
+                        if vertex_value1%mod_prime==0:
                  #       print("@@@@@@vertex_value1: "+str(vertex_value1)+" vertex_k: "+str(vertex_k))
-                 #   else: 
-                 #       continue
-                    local_factors, value = factorise_fast(vertex_value1,lbase)
-                    if abs(value) !=1:
-                        mod_exp+=1
-                        continue
-                    print("Trying discriminant root: "+str(r1)+" finite field exponent: "+str(mod_exp)+" modulus p^e: "+str(modulus)+" k: "+str(k_test)+" vertex value factors: "+str(local_factors)+" vertex value: "+str(vertex_value1))#+" disc: "+str(disc))
-                    disc=r1**2-n*k_test
-                    if disc%(modulus**2)!=0:
-                        print("fatal")
-
-                    co_temp=(r1*2)%(modulus**2)
-                    if co_temp%2!=0:
-                        co_temp+=modulus**2
-
-                    vertex_residues=vertex_find_k(local_factors,n)
-                    u2interval=array.array("i",[1]*10_000)
-                    u=0
-                    while u < len(local_factors):
-                        prime=local_factors[u][0]**local_factors[u][1]
-                        k=0
-                        while k < prime:
-                            if len(vertex_residues[u][(k+vertex_k)%prime]) ==0:
-                                dist=solve_lin_con(modulus**2,k-k_test,prime)
-                                while dist < len(u2interval):
-                                    u2interval[dist]=0
-                                    dist+=prime
-                            k+=1
-                        u+=1
-
-                    u=0
-                    while u < len(sbase):
-                        prime=sbase[u]
-                        if vertex_value1%prime == 0 or mod_prime == prime:
-                            u+=1
+                 #   else:  
+                            vk_ind+=1
                             continue
-                        sqr=find_roots_poly([1,0,-vertex_value1],prime)
-                        if len(sqr)>0:
+                        local_factors, value = factorise_fast(vertex_value1,lbase)
+                        if abs(value) !=1:
+                            vk_ind+=1
+                            continue
+                        print("Trying discriminant root: "+str(r1)+" finite field exponent: "+str(mod_exp)+" modulus p^e: "+str(modulus)+" k: "+str(k_test)+" vertex value factors: "+str(local_factors)+" vertex value: "+str(vertex_value1))#+" disc: "+str(disc))
+                        disc=r1**2-n*k_test
+                        if disc%(modulus**2)!=0:
+                            print("fatal")
+
+                        co_temp=(r1*2)%(modulus**2)
+                        if co_temp%2!=0:
+                            co_temp+=modulus**2
+
+                        vertex_residues=vertex_find_k(local_factors,n)
+                        u2interval=array.array("i",[1]*10_000)
+                        u=0
+                        while u < len(local_factors):
+                            prime=local_factors[u][0]**local_factors[u][1]
                             k=0
                             while k < prime:
-                               # colist2=resmaps[u][(k+vertex_k)%prime][1]
-                                colist=resmaps2[u][(k+vertex_k)%prime][1]
-                                if ((2)*sqr[0])%prime not in colist: 
-                                    if jacobi(vertex_value1*1**2+n*(k+vertex_k),prime)==1:
-                                        print("fatal error")
-                                        sys.exit()
+                                if len(vertex_residues[u][(k+vertex_k)%prime]) ==0:
                                     dist=solve_lin_con(modulus**2,k-k_test,prime)
-                                 #   if dist == 0 and k%prime == 40%prime: 
-                                 #       print("wtf: "+str(k)+" prime: "+str(prime)+" colist: "+str(colist)+" colist2: "+str(colist2)+" colistprime: "+str(resmaps[u][k][0])+" k: "+str(k)+" sqr: "+str(sqr))
                                     while dist < len(u2interval):
                                         u2interval[dist]=0
                                         dist+=prime
                                 k+=1
+                            u+=1
 
-                        u+=1
-                    co=co_temp
-                    u2=0
-                    while u2 < len(u2interval): #can be sieved or CRT'ed
-                        if u2interval[u2]==0:# and ((k_test)+(modulus**2)*u2)%(modulus*vertex_value1) != 48437592%(modulus*vertex_value1):
-                            u2+=1
-                            continue
+                        u=0
+                        while u < len(sbase):
+                            prime=sbase[u]
+                            if vertex_value1%prime == 0 or mod_prime == prime:
+                                u+=1
+                                continue
+                            sqr=find_roots_poly([1,0,-vertex_value1],prime)
+                            if len(sqr)>0:
+                                k=0
+                                while k < prime:
+                               # colist2=resmaps[u][(k+vertex_k)%prime][1]
+                                    colist=resmaps2[u][(k+vertex_k)%prime][1]
+                                    if ((2)*sqr[0])%prime not in colist: 
+                                        if jacobi(vertex_value1*1**2+n*(k+vertex_k),prime)==1:
+                                            print("fatal error")
+                                            sys.exit()
+                                        dist=solve_lin_con(modulus**2,k-k_test,prime)
+                                 #   if dist == 0 and k%prime == 40%prime: 
+                                 #       print("wtf: "+str(k)+" prime: "+str(prime)+" colist: "+str(colist)+" colist2: "+str(colist2)+" colistprime: "+str(resmaps[u][k][0])+" k: "+str(k)+" sqr: "+str(sqr))
+                                        while dist < len(u2interval):
+                                            u2interval[dist]=0
+                                            dist+=prime
+                                    k+=1
+
+                            u+=1
+                        co=co_temp
+                        u2=0
+                        while u2 < len(u2interval): #can be sieved or CRT'ed
+                            if u2interval[u2]==0:# and ((k_test)+(modulus**2)*u2)%(modulus*vertex_value1) != 48437592%(modulus*vertex_value1):
+                                u2+=1
+                                continue
                         
-                        start_k=((k_test)+(modulus**2)*u2)#%(modulus*vertex_value1) 
+                            start_k=((k_test)+(modulus**2)*u2)#%(modulus*vertex_value1) 
                    #     print("checking k: "+str(start_k)+" co: "+str(co))
 
 
-                        dist=[]
-                        dist_mod=1
-                        u=0
-                        while u < len(local_factors):
-                            prime=local_factors[u][0]**local_factors[u][1]
+                            dist=[]
+                            dist_mod=1
+                            u=0
+                            while u < len(local_factors):
+                                prime=local_factors[u][0]**local_factors[u][1]
                               # print("4387*48437592: "+str((4387*48437592)%prime)+" "+str((n*(start_k-vertex_k))%prime))
-                            roots=find_roots_poly([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],prime)
-                            r1mod=r1%modulus
-                            dist.append(prime)
-                            dist.append([])
-                            dist_mod*=prime
-                            for root in roots:
-                                dis=solve_lin_con(modulus,root-r1mod,prime)
-                                dist[-1].append(dis)
-                            dist=get_partials(dist_mod,dist)
-                            denum=[]
-                            u3=0
-                            while u3 < len(dist):
-                                denum.append(dist[u3+1])
-                                u3+=2
-                            for idx in enumerated_product(*denum):
-                                l=0
+                                roots=find_roots_poly([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],prime)
+                                r1mod=r1%modulus
+                                dist.append(prime)
+                                dist.append([])
+                                dist_mod*=prime
+                                for root in roots:
+                                    dis=solve_lin_con(modulus,root-r1mod,prime)
+                                    dist[-1].append(dis)
+                                dist=get_partials(dist_mod,dist)
+                                denum=[]
                                 u3=0
-                                while u3 < len(idx):
-                                    ind=idx[u3]
-                                    l+=denum[u3][ind]
-                                    u3+=1
-                                l%=dist_mod
-                                candidate=r1mod+l*modulus
-                                rind=0
-                                while rind < 10000:
-                                    candidate2=candidate+rind*(modulus*dist_mod)
-                                    gcdtest=math.gcd(candidate2,n)
+                                while u3 < len(dist):
+                                    denum.append(dist[u3+1])
+                                    u3+=2
+                                for idx in enumerated_product(*denum):
+                                    l=0
+                                    u3=0
+                                    while u3 < len(idx):
+                                        ind=idx[u3]
+                                        l+=denum[u3][ind]
+                                        u3+=1
+                                    l%=dist_mod
+                                    candidate=r1mod+l*modulus
+                                    rind=0
+                                    while rind < 10000:
+                                        candidate2=candidate+rind*(modulus*dist_mod)
+                                        gcdtest=math.gcd(candidate2,n)
 
-                                    if gcdtest !=1 and gcdtest !=n:
+                                        if gcdtest !=1 and gcdtest !=n:
                                            # if candidate2 == 11228*41:
-                                        print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(candidate2)+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(candidate2)+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
 
-                                        sys.exit()
+                                            sys.exit()
 
-                                    rind+=1
+                                        rind+=1
                                     #print("l: "+str(l)+" r1mod+l*modulus: "+str(r1mod+l*modulus))
                                # print("vertex_residues: "+str(vertex_residues[u][(start_k+vertex_k)%prime])+" roots: "+str(roots)+" r1: "+str(r1)+" r1mod: "+str(r1mod)+" dist: "+str(dist))
-                            u+=1
+                                u+=1
 
 
                         
                             
-                        u2+=1
-
+                            u2+=1
+                        vk_ind+=1
                     #break
                   #  sys.exit()
                 k_test+=1      
