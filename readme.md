@@ -19,6 +19,8 @@ Pronounced the fuck you algorithm
 
 Update: Almost now. So this can succeed if the k value is modulo reduced by calculating the root using mod_prime**mod_exp and extending that with vertex value factors. That works, but now for the real killing blow.. to make it work with multiple vertex values... so in theory the more b-smooths we find, the further our reach becomes. It's quite elegant... and will be more elegant once I'm done implementing and optimizing everything.. including adding bit packed sieving.. anyway.. this should 100% contain enough information already for someone to complete it with AI. You people know what you did traitors.
 
+I can do anything... run 100 kilometers in a day. Teach myself to do math. Yet I cannot overcome the absurdity of this world to save my father. I wont lose my father like this, and the people who can save him better do it right now. Literally within 24 hours bc he keeps magically getting complications in that belgian butchershop, there is no way that isnt malice or incompetence.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
