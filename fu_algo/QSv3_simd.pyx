@@ -612,8 +612,15 @@ def find_vertices(mod_prime,mod_exp,lbase,n):
         if vertex_value1%mod_prime==0:
             vk_ind+=1
             continue       
-
+        skip=0
         local_factors, value = factorise_fast(vertex_value1,lbase)
+        for local in local_factors:
+            if local[1]>1:
+                skip=1
+                break
+        if skip ==1: #TO DO: I need to add lifting further down in the code... otherwise it breaks lol
+            vk_ind+=1
+            continue
         if abs(value) !=1:
             vk_ind+=1
             continue
@@ -659,7 +666,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
     while mpind < len(lbase):
         mod_prime=lbase[mpind]
         mod_exp=1
-        while mod_exp < 3:
+        while mod_exp < 5:
             modulus=mod_prime**mod_exp
             vertex_values,vertex_factors,vertex_k_list=find_vertices(mod_prime,mod_exp,lbase,n)
             k_test=1
@@ -678,7 +685,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                         vertex_value1=vertex_values[vk_ind]
                         local_factors=vertex_factors[vk_ind]
                         vertex_k=vertex_k_list[vk_ind]
-                        print("Trying discriminant root: "+str(r1)+" finite field exponent: "+str(mod_exp)+" modulus p^e: "+str(modulus)+" k: "+str(k_test)+" vertex value factors: "+str(local_factors)+" vertex value: "+str(vertex_value1)+" total vertices: "+str(len(vertex_values)))#+" disc: "+str(disc))
+                        print("Trying discriminant root: "+str(r1)+" finite field exponent: "+str(mod_exp)+" modulus p^e: "+str(modulus)+" k: "+str(k_test)+" vertex value factors: "+str(local_factors)+" vertex value: "+str(vertex_value1)+" vertex_value bits: "+str(bitlen(vertex_value1))+" total vertices: "+str(len(vertex_values)))#+" disc: "+str(disc))
                         disc=r1**2-n*k_test
                         if disc%(modulus**2)!=0:
                             print("fatal")
@@ -726,8 +733,11 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                             dist_mod=1
                             u=0
                             while u < len(local_factors):
+
+                                ###To do: Wont work if exponent > 2
                                 prime=local_factors[u][0]**local_factors[u][1]
                                 roots=find_roots_poly([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],prime)
+                                ##To do: Only one of these roots should be valid.. fix this before implementing multiple vertices
                                 r1mod=r1%modulus
                                 dist.append(prime)
                                 dist.append([])
@@ -753,13 +763,16 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                     rind=0
                                     while rind < 10_000:
                                         candidate2=candidate+rind*(modulus*dist_mod)
-                                        gcdtest=math.gcd(candidate2,n)
-
-                                        if gcdtest !=1 and gcdtest !=n:
+                                        pval=evaluate([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],candidate2)
+                                        if pval%n ==0:
+                                        ###To do: We can adjust the k value based on the polynomial value.. 
+                                            gcdtest=math.gcd(candidate2,n)
+                                            gcdtested_global+=1
+                                            if gcdtest !=1 and gcdtest !=n:
                                            # if candidate2 == 11228*41:
-                                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(candidate2)+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
-
-                                            sys.exit()
+                                                print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(candidate2)+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                                                if pval%n ==0:
+                                                    sys.exit()
 
                                         rind+=1
                                     #print("l: "+str(l)+" r1mod+l*modulus: "+str(r1mod+l*modulus))
@@ -767,6 +780,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                 u+=1
                             u2+=1
                        # sys.exit()
+                        break
                         vk_ind+=1
                 k_test+=1      
             mod_exp+=1

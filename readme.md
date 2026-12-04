@@ -13,7 +13,7 @@ I'll be doing a rewrite of the paper in the coming weeks as my work is nearing c
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
-To run: python3 run_qs.py -keysize 45 -base 5000 -debug 0 -lin_size 10 -quad_size 1
+To run: python3 run_qs.py -keysize 30 -base 5000 -debug 0 -lin_size 10 -quad_size 1
 
 Pronounced the fuck you algorithm
 
@@ -22,6 +22,8 @@ Update: Almost now. So this can succeed if the k value is modulo reduced by calc
 I can do anything... run 100 kilometers in a day. Teach myself to do math. Yet I cannot overcome the absurdity of this world to save my father. I wont lose my father like this, and the people who can save him better do it right now. Literally within 24 hours bc he keeps magically getting complications in that belgian butchershop, there is no way that isnt malice or incompetence.
 
 Update: Bit of a down day today. Guess its like running a marathon, some days I just have to slow down the pace so I can pick it up again later. Did start preparing the code slightly to use multiple vertices. I'll try and upload a first try tomorrow that uses multiple vertices. Just not really in the mood much to do math today. Everything has just gone to shit. 
+
+Update: Just a few quick bug fixes and tightening the condition when we are allowed to take the GCD so we dont get accidental factorizations. The thing that needs to be done now is use multiple vertices... in addition at this line "roots=find_roots_poly([1,2\*modulus,-(n\*vertex_k)-(n\*(start_k-vertex_k))],prime)" only one root here will be valid.. I've worked out that math before.. let me fix that tomorrow.. then CRT'ing residues together from multiple vertices will be much more convenient....... once that is done it should work properly and the speed of the algorithm should be determined by the amount of vertices we found. 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
