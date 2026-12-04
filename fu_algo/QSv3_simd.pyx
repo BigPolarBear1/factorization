@@ -597,6 +597,57 @@ def vertex_find_k(local_factors,n):
 
     return vertex_modulus
 
+def find_vertices(mod_prime,mod_exp,lbase,n):
+    vertex_values=[]
+    vertex_factors=[]
+    vertex_k_list=[]
+    #To do: We can combine vertices found at different mod_exp.. but thats a work item for later.
+    modulus=mod_prime**mod_exp
+    vertex_k_start=math.floor((modulus**2)/n)
+    vk_ind=0
+    while vk_ind < 10_000:      ###To do: Note can be sieved
+        vertex_k=vertex_k_start-vk_ind
+        vertex_value1=modulus**2-n*vertex_k 
+                    
+        if vertex_value1%mod_prime==0:
+            vk_ind+=1
+            continue       
+
+        local_factors, value = factorise_fast(vertex_value1,lbase)
+        if abs(value) !=1:
+            vk_ind+=1
+            continue
+        vertex_values.append(vertex_value1)
+        vertex_factors.append(local_factors) 
+        vertex_k_list.append(vertex_k)
+        vk_ind+=1
+    return vertex_values,vertex_factors,vertex_k_list
+
+def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test):
+    vertex_residues=vertex_find_k(local_factors,n)
+    
+    u=0
+    while u < len(local_factors):
+        prime=local_factors[u][0]**local_factors[u][1]
+        k=0
+        while k < prime:
+            if len(vertex_residues[u][(k+vertex_k)%prime]) ==0:
+                dist=solve_lin_con(modulus**2,k-k_test,prime)
+                while dist < len(u2interval):
+                    u2interval[dist]=0
+                    dist+=prime
+            k+=1
+        u+=1
+    return
+
+#Test values:
+#N=4387
+#Modulus=625
+#k_test=92
+#Trying discriminant root: 70348 finite field exponent: 4 modulus p^e: 625 k: 92 vertex value factors: [[7, 1], [13, 1]] vertex value: 182 total vertices: 4018
+#Factors of 4387 are: 41 and 107 root: 460348 root//gcdtest: 11228 rind: 8 r1mod: 348 candidate: 5348
+#sbase len =30
+
 def psieve(n,resmaps,resmaps2,sbase,lbase):
     #  to do: I should be able to calculate a modular square root.....
     dupe_map={}
@@ -610,6 +661,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
         mod_exp=1
         while mod_exp < 3:
             modulus=mod_prime**mod_exp
+            vertex_values,vertex_factors,vertex_k_list=find_vertices(mod_prime,mod_exp,lbase,n)
             k_test=1
             while k_test < modulus**2:
                 if k_test%mod_prime==0:
@@ -622,21 +674,11 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                     modulus=mod_prime**mod_exp
                     vertex_k_start=math.floor((modulus**2)/n)
                     vk_ind=0
-                    while vk_ind < 100:
-                    # vertex_k=2
-                        vertex_k=vertex_k_start-vk_ind
-                        vertex_value1=modulus**2-n*vertex_k 
-                    
-                        if vertex_value1%mod_prime==0:
-                 #       print("@@@@@@vertex_value1: "+str(vertex_value1)+" vertex_k: "+str(vertex_k))
-                 #   else:  
-                            vk_ind+=1
-                            continue
-                        local_factors, value = factorise_fast(vertex_value1,lbase)
-                        if abs(value) !=1:
-                            vk_ind+=1
-                            continue
-                        print("Trying discriminant root: "+str(r1)+" finite field exponent: "+str(mod_exp)+" modulus p^e: "+str(modulus)+" k: "+str(k_test)+" vertex value factors: "+str(local_factors)+" vertex value: "+str(vertex_value1))#+" disc: "+str(disc))
+                    while vk_ind < len(vertex_values):
+                        vertex_value1=vertex_values[vk_ind]
+                        local_factors=vertex_factors[vk_ind]
+                        vertex_k=vertex_k_list[vk_ind]
+                        print("Trying discriminant root: "+str(r1)+" finite field exponent: "+str(mod_exp)+" modulus p^e: "+str(modulus)+" k: "+str(k_test)+" vertex value factors: "+str(local_factors)+" vertex value: "+str(vertex_value1)+" total vertices: "+str(len(vertex_values)))#+" disc: "+str(disc))
                         disc=r1**2-n*k_test
                         if disc%(modulus**2)!=0:
                             print("fatal")
@@ -644,21 +686,8 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                         co_temp=(r1*2)%(modulus**2)
                         if co_temp%2!=0:
                             co_temp+=modulus**2
-
-                        vertex_residues=vertex_find_k(local_factors,n)
                         u2interval=array.array("i",[1]*10_000)
-                        u=0
-                        while u < len(local_factors):
-                            prime=local_factors[u][0]**local_factors[u][1]
-                            k=0
-                            while k < prime:
-                                if len(vertex_residues[u][(k+vertex_k)%prime]) ==0:
-                                    dist=solve_lin_con(modulus**2,k-k_test,prime)
-                                    while dist < len(u2interval):
-                                        u2interval[dist]=0
-                                        dist+=prime
-                                k+=1
-                            u+=1
+                        mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test)
 
                         u=0
                         while u < len(sbase):
@@ -670,15 +699,12 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                             if len(sqr)>0:
                                 k=0
                                 while k < prime:
-                               # colist2=resmaps[u][(k+vertex_k)%prime][1]
                                     colist=resmaps2[u][(k+vertex_k)%prime][1]
                                     if ((2)*sqr[0])%prime not in colist: 
                                         if jacobi(vertex_value1*1**2+n*(k+vertex_k),prime)==1:
                                             print("fatal error")
                                             sys.exit()
                                         dist=solve_lin_con(modulus**2,k-k_test,prime)
-                                 #   if dist == 0 and k%prime == 40%prime: 
-                                 #       print("wtf: "+str(k)+" prime: "+str(prime)+" colist: "+str(colist)+" colist2: "+str(colist2)+" colistprime: "+str(resmaps[u][k][0])+" k: "+str(k)+" sqr: "+str(sqr))
                                         while dist < len(u2interval):
                                             u2interval[dist]=0
                                             dist+=prime
@@ -701,7 +727,6 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                             u=0
                             while u < len(local_factors):
                                 prime=local_factors[u][0]**local_factors[u][1]
-                              # print("4387*48437592: "+str((4387*48437592)%prime)+" "+str((n*(start_k-vertex_k))%prime))
                                 roots=find_roots_poly([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],prime)
                                 r1mod=r1%modulus
                                 dist.append(prime)
@@ -726,7 +751,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                     l%=dist_mod
                                     candidate=r1mod+l*modulus
                                     rind=0
-                                    while rind < 10000:
+                                    while rind < 10_000:
                                         candidate2=candidate+rind*(modulus*dist_mod)
                                         gcdtest=math.gcd(candidate2,n)
 
@@ -740,14 +765,9 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                     #print("l: "+str(l)+" r1mod+l*modulus: "+str(r1mod+l*modulus))
                                # print("vertex_residues: "+str(vertex_residues[u][(start_k+vertex_k)%prime])+" roots: "+str(roots)+" r1: "+str(r1)+" r1mod: "+str(r1mod)+" dist: "+str(dist))
                                 u+=1
-
-
-                        
-                            
                             u2+=1
+                       # sys.exit()
                         vk_ind+=1
-                    #break
-                  #  sys.exit()
                 k_test+=1      
             mod_exp+=1
         mpind+=1
