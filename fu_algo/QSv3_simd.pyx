@@ -31,7 +31,7 @@ from sympy.ntheory.residue_ntheory import jacobi_symbol
 from sympy import kronecker_symbol
 
 
-vertice_interval_len=100
+vertice_interval_len=500
 v2i_len=100_000
 
 min_lin_sieve_size=10_000
@@ -707,7 +707,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
     mpind=0
     while mpind < len(lbase):
         mod_prime=lbase[mpind]
-        mod_exp=4
+        mod_exp=1
         while mod_exp < 5:
             modulus=mod_prime**mod_exp
             vertex_values,vertex_factors,vertex_k_list=find_vertices(mod_prime,mod_exp,lbase,n)
@@ -726,7 +726,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                 counts = [sum(col) for col in zip(*interval_list)]
                 best_index = max(range(len(counts)), key=counts.__getitem__)
                 max_ones = counts[best_index]
-                if max_ones < 5:
+                if max_ones < 10:
                     k_test+=1
                     continue
                 matching_list_indices = [list_idx for list_idx, row in enumerate(interval_list) if row[best_index] == 1]
@@ -783,7 +783,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                         vk_ind+=1
                         continue
 
-                 #   for item in vrlist:
+                  #  for item in vrlist:
                   #      print("vrlist: "+str(item))
                     r1mod=r1%modulus
                     vmod=1
@@ -811,26 +811,47 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                             l+=enum[i][ind]
                             i+=1
                         l%=vmod
-                       # print("l: "+str(l))
+
+                        interval=array.array("i",[1]*100_000)
+                        i=1
+                        while i < len(vrlist):
+                            j=0
+                            while j < len(vrlist[i]):
+                                prime=vrlist[i][j]
+                                if vmod%prime ==0:
+                                    j+=2
+                                    continue
+                                r=0
+                                while r < prime:
+                                  #  print("vrlist[i]: "+str(vrlist[i]))
+                                    if r not in vrlist[i][j+1]:
+                                        dist=solve_lin_con(vmod,r-l,prime)
+                                        while dist < len(interval):
+                                            interval[dist]=0
+                                            dist+=prime
+                                    r+=1
+
+                                j+=2
+                            i+=1
+
+
+                    
                         rind=0
-                        while rind < 100_000: ##sieve?
-                            fail=0
-                            rind2=1
-                            while rind2 < len(vrlist):
-                                if (l+vmod*rind)%vrlist[rind2][0] not in vrlist[rind2][1]:
-                                    fail=1
-                                    break
-                                rind2+=1
-                            if fail == 0:
+                        while rind < len(interval): ##sieve?
+                            if interval[rind]==0:
+                                rind+=1
+                                continue
+                           
+     
                             
-                                poly=[1,2*modulus,-n*start_k]
-                                pval=evaluate(poly,l+vmod*rind)
-                                gcdtest=math.gcd(l+vmod*rind,n)
-                                #print(" rind: "+str(rind)+" l+vmod*rind: "+str(l+vmod*rind)+" gcdtest: "+str(gcdtest))
-                                gcdtested_global+=1
-                                if gcdtest!=1 and gcdtest!=n:
-                                    print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l+vmod*rind)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
-                                    sys.exit()
+                            poly=[1,2*modulus,-n*start_k]
+                            pval=evaluate(poly,l+vmod*rind)
+                            gcdtest=math.gcd(l+vmod*rind,n)
+                           # print(" rind: "+str(rind)+" l+vmod*rind: "+str(l+vmod*rind)+" gcdtest: "+str(gcdtest))
+                            gcdtested_global+=1
+                            if gcdtest!=1 and gcdtest!=n:
+                                print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l+vmod*rind)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                                sys.exit()
                         
                             rind+=1
                 k_test+=1      
