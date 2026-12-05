@@ -31,7 +31,7 @@ from sympy.ntheory.residue_ntheory import jacobi_symbol
 from sympy import kronecker_symbol
 
 
-vertice_interval_len=500
+vertice_interval_len=100_000
 v2i_len=100_000
 
 min_lin_sieve_size=10_000
@@ -630,6 +630,8 @@ def find_vertices(mod_prime,mod_exp,lbase,n):
         vertex_values.append(vertex_value1)
         vertex_factors.append(local_factors) 
         vertex_k_list.append(vertex_k)
+        if len(vertex_k_list)> 5:
+            return vertex_values,vertex_factors,vertex_k_list            
         vk_ind+=1
     return vertex_values,vertex_factors,vertex_k_list
 
@@ -639,6 +641,7 @@ def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test
     u=0
     while u < len(local_factors):
         prime=local_factors[u][0]**local_factors[u][1]
+       # print("Marking: "+str(prime))
         k=0
         while k < prime:
             if len(vertex_residues[u][(k+vertex_k)%prime]) ==0:
@@ -670,7 +673,7 @@ def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,mo
 
         u2interval=array.array("i",[1]*v2i_len)
         mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test)
-
+       
         u=0
         while u < len(sbase):
             prime=sbase[u]
@@ -695,6 +698,7 @@ def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,mo
             u+=1
         interval_list.append(u2interval)
         vk_ind+=1
+        #sys.exit()
     return interval_list
 
 def psieve(n,resmaps,resmaps2,sbase,lbase):
@@ -714,6 +718,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
             print("vertices #: "+str(len(vertex_values)))
             k_test=1
             while k_test < modulus**2:
+                #print("k_test: "+str(k_test))
                 if k_test%mod_prime==0:
                     k_test+=1
                     continue
@@ -722,11 +727,11 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                 if len(interval_list)==0:
                     k_test+=1
                     continue   
-                             
+  
                 counts = [sum(col) for col in zip(*interval_list)]
                 best_index = max(range(len(counts)), key=counts.__getitem__)
                 max_ones = counts[best_index]
-                if max_ones < 10:
+                if max_ones < 2:
                     k_test+=1
                     continue
                 matching_list_indices = [list_idx for list_idx, row in enumerate(interval_list) if row[best_index] == 1]
@@ -799,7 +804,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                             l+=enum[i][ind]
                             i+=1
                         l%=vmod
-
+                      #  print("l: "+str(l)+" r1: "+str(r1))
                         interval=array.array("i",[1]*100_000)
                         i=1
                         while i < len(vrlist):
