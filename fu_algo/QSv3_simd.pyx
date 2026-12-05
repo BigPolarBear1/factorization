@@ -31,7 +31,7 @@ from sympy.ntheory.residue_ntheory import jacobi_symbol
 from sympy import kronecker_symbol
 
 
-vertice_interval_len=100_000
+vertice_interval_len=1_000_000
 v2i_len=100_000
 
 min_lin_sieve_size=10_000
@@ -50,7 +50,7 @@ g_debug=0 #0 = No debug, 1 = Debug, 2 = A lot of debug
 g_lift_lim=0.5
 thresvar=30  ##Log value base 2 for when to check smooths with trial factorization. Eventually when we fix all the bugs we should be able to furhter lower this.
 thresvar2=30
-dupe_max_prime=1_000_000
+dupe_max_prime=100_000
 lp_multiplier=2
 min_prime=1
 g_max_diff_similar=5
@@ -171,7 +171,7 @@ def gcd(a,b): # Euclid's algorithm ##
         return gcd(b,a)
 
 def launch(n,primeslist,primeslist2):
-    sbase=copy.deepcopy(primeslist[0:5])
+    sbase=copy.deepcopy(primeslist[0:20])
   #  print("sbase: "+str(sbase)+" primeslist: "+str(primeslist))
     print("[i]Building psieve Residue Map (to do: some duplication here from merging two algos, fix later)")
     resmaps,resmaps2=build_residues(sbase,n)
@@ -600,7 +600,7 @@ def vertex_find_k(local_factors,n):
 
     return vertex_modulus
 
-def find_vertices(mod_prime,mod_exp,lbase,n):
+def find_vertices(mod_prime,mod_exp,lbase,n,threshold):
     vertex_values=[]
     vertex_factors=[]
     vertex_k_list=[]
@@ -630,7 +630,7 @@ def find_vertices(mod_prime,mod_exp,lbase,n):
         vertex_values.append(vertex_value1)
         vertex_factors.append(local_factors) 
         vertex_k_list.append(vertex_k)
-        if len(vertex_k_list)> 5:
+        if len(vertex_k_list)> threshold-1:
             return vertex_values,vertex_factors,vertex_k_list            
         vk_ind+=1
     return vertex_values,vertex_factors,vertex_k_list
@@ -674,32 +674,39 @@ def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,mo
         u2interval=array.array("i",[1]*v2i_len)
         mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test)
        
-        u=0
-        while u < len(sbase):
-            prime=sbase[u]
-            if vertex_value1%prime == 0 or mod_prime == prime:
-                u+=1
-                continue
-            sqr=find_roots_poly([1,0,-vertex_value1],prime)
-            if len(sqr)>0:
-                k=0
-                while k < prime:
-                    colist=resmaps2[u][(k+vertex_k)%prime][1]
-                    if ((2)*sqr[0])%prime not in colist: 
-                        if jacobi(vertex_value1*1**2+n*(k+vertex_k),prime)==1:
-                            print("fatal error")
-                            sys.exit()
-                        dist=solve_lin_con(modulus**2,k-k_test,prime)
-                        while dist < len(u2interval):
-                            u2interval[dist]=0
-                            dist+=prime
-                    k+=1
 
-            u+=1
         interval_list.append(u2interval)
         vk_ind+=1
         #sys.exit()
     return interval_list
+
+def quadratic_interval(sbase,k_test,n,modulus,vertex_k,resmaps2,mod_prime,vertex_value1):
+    ##TO DO: Dont sieve with this... use it for root calculation..
+    u2interval=array.array("i",[1]*v2i_len)
+    u=0
+    while u < len(sbase):
+        prime=sbase[u]
+        if vertex_value1%prime == 0 or mod_prime == prime:
+            u+=1
+            continue
+        sqr=find_roots_poly([1,0,-vertex_value1],prime)
+        if len(sqr)>0:
+            k=0
+            while k < prime:
+                colist=resmaps2[u][(k+vertex_k)%prime][1]
+                if ((2)*sqr[0])%prime not in colist: 
+                    if jacobi(vertex_value1*1**2+n*(k+vertex_k),prime)==1:
+                        print("fatal error")
+                        sys.exit()
+                    dist=solve_lin_con(modulus**2,k-k_test,prime)
+                    while dist < len(u2interval):
+                        u2interval[dist]=0
+                        dist+=prime
+                k+=1
+
+        u+=1
+    return u2interval
+
 
 def psieve(n,resmaps,resmaps2,sbase,lbase):
     #  to do: I should be able to calculate a modular square root.....
@@ -712,13 +719,19 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
     while mpind < len(lbase):
         mod_prime=lbase[mpind]
         mod_exp=1
-        while mod_exp < 5:
+        while mod_exp < 2:
             modulus=mod_prime**mod_exp
-            vertex_values,vertex_factors,vertex_k_list=find_vertices(mod_prime,mod_exp,lbase,n)
+            threshold = 30  
+            vertex_values,vertex_factors,vertex_k_list=find_vertices(mod_prime,mod_exp,lbase,n,threshold)
             print("vertices #: "+str(len(vertex_values)))
             k_test=1
             while k_test < modulus**2:
-                #print("k_test: "+str(k_test))
+                
+                roots=find_roots_poly([1,0,-n*k_test],mod_prime)
+                if len(roots) < 2: 
+                    k_test+=1
+                    continue
+                print("k_test: "+str(k_test)+" roots: "+str(roots)) ##We can further filter this p-adically... 
                 if k_test%mod_prime==0:
                     k_test+=1
                     continue
@@ -727,24 +740,28 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                 if len(interval_list)==0:
                     k_test+=1
                     continue   
+
                 counts = [sum(col) for col in zip(*interval_list)]
-                threshold = 6  
+                
                 tlist = [idx for idx, c in enumerate(counts) if c >= threshold]
                 it=0
                 while it < len(tlist):
                    # counts = [sum(col) for col in zip(*interval_list)]
                     best_index = tlist[it]#max(range(len(counts)), key=counts.__getitem__)
                     max_ones = counts[best_index]
-                    if max_ones < 2:
+                    if max_ones < threshold:
                         print("should never happen")
                         k_test+=1
                         continue
                     matching_list_indices = [list_idx for list_idx, row in enumerate(interval_list) if row[best_index] == 1]
-                    print("max_ones: "+str(max_ones)+" best_index: "+str(best_index)+" matching_list_indices: "+str(matching_list_indices))
+                    start_k=((k_test)+(modulus**2)*best_index)#%(modulus*vertex_value1) 
+
+                    print("max_ones: "+str(max_ones)+" best_index: "+str(best_index)+" matching_list_indices: "+str(matching_list_indices)+" start_k: "+str(start_k))
+
                     vrlist=[]
                     vk_ind=0
                     while vk_ind < len(matching_list_indices):
-                        start_k=((k_test)+(modulus**2)*best_index)#%(modulus*vertex_value1) 
+
                         vind=matching_list_indices[vk_ind]
                         local_factors=vertex_factors[vind]
                         vertex_k=vertex_k_list[vind]
@@ -780,6 +797,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                         vk_ind+=1
 
                     roots=find_roots_poly([1,0,-n*k_test],mod_prime)
+                 #  print("roots: "+str(roots))
                     for r1b in roots:
                         r1=lift_root2([1,0,-n*k_test],r1b,mod_prime,mod_exp*2)
 
@@ -848,7 +866,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                            # print(" rind: "+str(rind)+" l+vmod*rind: "+str(l+vmod*rind)+" gcdtest: "+str(gcdtest))
                                 gcdtested_global+=1
                                 if gcdtest!=1 and gcdtest!=n:
-                                    print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l+vmod*rind)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" interval ind: "+str(rind))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                                    print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l+vmod*rind)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" interval ind: "+str(rind)+" start_k: "+str(start_k))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
                                     sys.exit()
                         
                                 rind+=1
