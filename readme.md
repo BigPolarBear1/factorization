@@ -25,6 +25,8 @@ Update: Bit of a down day today. Guess its like running a marathon, some days I 
 
 Update: Just a few quick bug fixes and tightening the condition when we are allowed to take the GCD so we dont get accidental factorizations. The thing that needs to be done now is use multiple vertices... in addition at this line "roots=find_roots_poly([1,2\*modulus,-(n\*vertex_k)-(n\*(start_k-vertex_k))],prime)" only one root here will be valid.. I've worked out that math before.. let me fix that tomorrow.. then CRT'ing residues together from multiple vertices will be much more convenient....... once that is done it should work properly and the speed of the algorithm should be determined by the amount of vertices we found. 
 
+Update: Time to begin completing this. When I was in primary school, some guy once stole my basketball, then wrote his name on it for like 20 times... and pretended it was his all along. I wont allow that too happen and that's clearly what is happening. Time to pick up the pace and finish this. I also know how this relates to diophantine equations.. shouldn't be too hard to port it.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
