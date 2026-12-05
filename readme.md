@@ -17,15 +17,7 @@ To run: python3 run_qs.py -keysize 30 -base 5000 -debug 0 -lin_size 10 -quad_siz
 
 Pronounced the fuck you algorithm
 
-Update: Almost now. So this can succeed if the k value is modulo reduced by calculating the root using mod_prime**mod_exp and extending that with vertex value factors. That works, but now for the real killing blow.. to make it work with multiple vertex values... so in theory the more b-smooths we find, the further our reach becomes. It's quite elegant... and will be more elegant once I'm done implementing and optimizing everything.. including adding bit packed sieving.. anyway.. this should 100% contain enough information already for someone to complete it with AI. You people know what you did traitors.
-
-I can do anything... run 100 kilometers in a day. Teach myself to do math. Yet I cannot overcome the absurdity of this world to save my father. I wont lose my father like this, and the people who can save him better do it right now. Literally within 24 hours bc he keeps magically getting complications in that belgian butchershop, there is no way that isnt malice or incompetence.
-
-Update: Bit of a down day today. Guess its like running a marathon, some days I just have to slow down the pace so I can pick it up again later. Did start preparing the code slightly to use multiple vertices. I'll try and upload a first try tomorrow that uses multiple vertices. Just not really in the mood much to do math today. Everything has just gone to shit. 
-
-Update: Just a few quick bug fixes and tightening the condition when we are allowed to take the GCD so we dont get accidental factorizations. The thing that needs to be done now is use multiple vertices... in addition at this line "roots=find_roots_poly([1,2\*modulus,-(n\*vertex_k)-(n\*(start_k-vertex_k))],prime)" only one root here will be valid.. I've worked out that math before.. let me fix that tomorrow.. then CRT'ing residues together from multiple vertices will be much more convenient....... once that is done it should work properly and the speed of the algorithm should be determined by the amount of vertices we found. 
-
-Update: Time to begin completing this. When I was in primary school, some guy once stole my basketball, then wrote his name on it for like 20 times... and pretended it was his all along. I wont allow that too happen and that's clearly what is happening. Time to pick up the pace and finish this. I also know how this relates to diophantine equations.. shouldn't be too hard to port it.
+Update: Oops.. rereading some of the code, it's buggy and doing some weird non sensical things. i.e ,(n*vertex_k)-(n*start_k-vertex_k) is the same as -n*start_k .. not sure how I ended up writing that.. guess its not fucking easy with my father fucking dying. Let me fix this today.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
