@@ -21,6 +21,8 @@ Update: Ok multiple vertice support implemented.. like the basic math atleast...
 
 Update: I've temporarily moved some code to quadratic_interval() ... that code I should use to help calculate the proper root and use the vertices to construct a very large modulus. Let me think how I best want to do this. Probably should also use residue mappings to select the right k_test in psieve() rather then iterating it like this so I can use a larger mod_exp more easily.
 
+Update: It is possible to filter those k_test values p-adically... let me bash my head against this for a while before I try to do anything else...
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
