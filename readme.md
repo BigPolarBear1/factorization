@@ -23,6 +23,8 @@ Update: I've temporarily moved some code to quadratic_interval() ... that code I
 
 Update: It is possible to filter those k_test values p-adically... let me bash my head against this for a while before I try to do anything else...
 
+Update: AH. FUCK. I am a morron. Ofcourse the more squares we have in the initial discriminant the bigger the modulus we can use... its quite simple... god damnit.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
