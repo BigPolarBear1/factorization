@@ -13,11 +13,11 @@ I'll be doing a rewrite of the paper in the coming weeks as my work is nearing c
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
-To run: python3 run_qs.py -keysize 30 -base 5000 -debug 0 -lin_size 10 -quad_size 1
+To run: python3 run_qs.py -keysize 20 -base 500 -debug 0 -lin_size 10 -quad_size 1
 
 Pronounced the fuck you algorithm
 
-Update: Oops.. rereading some of the code, it's buggy and doing some weird non sensical things. i.e ,(n*vertex_k)-(n*start_k-vertex_k) is the same as -n*start_k .. not sure how I ended up writing that.. guess its not fucking easy with my father fucking dying. Let me fix this today.
+Update: Ok multiple vertice support implemented.. like the basic math atleast.... I need to optimize things now. And rather then just iterating this: r1mod+modulus*rind , we need to CRT with atleast one vertex to expand the modulus and then build a sieve interval... I'll try and get as much done as I can this weekend.. time to finish this. These traitors are trying to erase me from history, they know what they are doing.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
