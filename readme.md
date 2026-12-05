@@ -13,11 +13,13 @@ I'll be doing a rewrite of the paper in the coming weeks as my work is nearing c
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
-To run: python3 run_qs.py -keysize 20 -base 500 -debug 0 -lin_size 10 -quad_size 1
+To run: python3 run_qs.py -keysize 20 -base 50 -debug 0 -lin_size 10 -quad_size 1
 
 Pronounced the fuck you algorithm
 
 Update: Ok multiple vertice support implemented.. like the basic math atleast.... I need to optimize things now. And rather then just iterating this: r1mod+modulus*rind , we need to CRT with atleast one vertex to expand the modulus and then build a sieve interval... I'll try and get as much done as I can this weekend.. time to finish this. These traitors are trying to erase me from history, they know what they are doing.
+
+Update: I've temporarily moved some code to quadratic_interval() ... that code I should use to help calculate the proper root and use the vertices to construct a very large modulus. Let me think how I best want to do this. Probably should also use residue mappings to select the right k_test in psieve() rather then iterating it like this so I can use a larger mod_exp more easily.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
