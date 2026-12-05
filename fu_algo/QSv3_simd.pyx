@@ -662,7 +662,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
     gcdtested_global=0
     gcdtested_global2=0
     debug_seen=[]
-    mpind=0
+    mpind=1
     while mpind < len(lbase):
         mod_prime=lbase[mpind]
         mod_exp=1
@@ -725,7 +725,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                 u2+=1
                                 continue
                         
-                            start_k=((k_test)+(modulus**2)*u2)#%(modulus*vertex_value1) 
+                            start_k=((k_test)+(modulus**2)*u2)%(modulus*vertex_value1) 
                    #     print("checking k: "+str(start_k)+" co: "+str(co))
 
 
@@ -737,19 +737,32 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                 ###To do: Wont work if exponent > 2
                                 prime=local_factors[u][0]**local_factors[u][1]
                                 roots=find_roots_poly([1,2*modulus,-n*start_k],prime)
+                                der=get_derivative([1,2*modulus,-n*start_k])
+                                
                                 ##to do: let me dig up some shit... I can calculate these roots using these vertice points as well.. 
+                                v0=[1,-2*modulus,n*vertex_k]
 
-                               # froots=[]
-                              #  for ro in roots:
-                              #      if evaluate([1,-2*modulus,(n*vertex_k)-(n*start_k-vertex_k)],ro)%prime == 0:
-                              #          froots.append(ro)
-                              #  print("froots: "+str(froots)+" roots: "+str(roots)+" prime: "+str(prime))
+                                froots=[]
+                                vertex_points=[]
+                                
+                                for ro in roots:
+                                    #TO DO: Observation: This should always be the same as the residues in roots... because otherwise it wouldn't have passed sieving
+                                    co2=evaluate(der,ro)
+                                    v1=[1,-co2,n*(start_k+vertex_k)]
+                                    v0_r=find_roots_poly(v0,prime)
+                                    v1_r=find_roots_poly(v1,prime)
+                                    if len(v0_r)!=1 or len(v1_r)!=1:
+                                        print("fatal")
+                                  #  print("co2: "+str(co2%prime)+" prime: "+str(prime)+" v0_r: "+str(v0_r)+" v1_r: "+str(v1_r)+" v1_r-v0_r: "+str((v1_r[0]-v0_r[0])%prime)+" roots: "+str(roots))
+                                    vertex_points.append((v1_r[0]-v0_r[0])%prime)
+                                    if (v1_r[0]-v0_r[0])%prime not in roots:
+                                        print("wtf")
                                 ##To do: Only one of these roots should be valid.. fix this before implementing multiple vertices
                                 r1mod=r1%modulus
                                 dist.append(prime)
                                 dist.append([])
                                 dist_mod*=prime
-                                for root in roots:
+                                for root in vertex_points:
                                     dis=solve_lin_con(modulus,root-r1mod,prime)
                                     dist[-1].append(dis)
                                 u+=1
@@ -770,7 +783,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                 l%=dist_mod
                                 candidate=r1mod+l*modulus
                                 rind=0
-                                while rind < 10_000:
+                                while rind < 100_000:
                                     candidate2=candidate+rind*(modulus*dist_mod)
                                     pval=evaluate([1,2*modulus,-n*start_k],candidate2)
                                     if pval%n ==0:
