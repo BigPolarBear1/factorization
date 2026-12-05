@@ -731,60 +731,48 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                     continue
                 matching_list_indices = [list_idx for list_idx, row in enumerate(interval_list) if row[best_index] == 1]
                 print("max_ones: "+str(max_ones)+" best_index: "+str(best_index)+" matching_list_indices: "+str(matching_list_indices))
-
+                vrlist=[]
+                vk_ind=0
+                while vk_ind < len(matching_list_indices):
+                    start_k=((k_test)+(modulus**2)*best_index)#%(modulus*vertex_value1) 
+                    vind=matching_list_indices[vk_ind]
+                    local_factors=vertex_factors[vind]
+                    vertex_k=vertex_k_list[vind]
+                    vertex_value1=vertex_values[vind]
+                    vrlist.append([])
+                    u=0
+                    while u < len(local_factors):
+                            
+                            ###To do: Wont work if exponent > 2
+                        prime=local_factors[u][0]**local_factors[u][1]
+                        roots=find_roots_poly([1,2*modulus,-n*start_k],prime)
+                        der=get_derivative([1,2*modulus,-n*start_k])
+                        v0=[1,-2*modulus,n*vertex_k]
+                        froots=[]
+                        vertex_points=[]
+                                
+                        for ro in roots:
+                            #TO DO: Observation: This should always be the same as the residues in roots... because otherwise it wouldn't have passed sieving
+                            co2=evaluate(der,ro)
+                            v1=[1,-co2,n*(start_k+vertex_k)]
+                            v0_r=find_roots_poly(v0,prime)
+                            v1_r=find_roots_poly(v1,prime)
+                            if len(v0_r)!=1 or len(v1_r)!=1:
+                                print("fatal")
+                                  #  print("co2: "+str(co2%prime)+" prime: "+str(prime)+" v0_r: "+str(v0_r)+" v1_r: "+str(v1_r)+" v1_r-v0_r: "+str((v1_r[0]-v0_r[0])%prime)+" roots: "+str(roots))
+                            vertex_points.append((v1_r[0]-v0_r[0])%prime)
+                            if (v1_r[0]-v0_r[0])%prime not in roots:
+                                print("wtf")
+                                ##To do: Only one of these roots should be valid.. fix this before implementing multiple vertices
+     
+                        vrlist[-1].extend([prime,vertex_points])
+                        u+=1
+                    vk_ind+=1
 
                 roots=find_roots_poly([1,0,-n*k_test],mod_prime)
                 for r1b in roots:
                     r1=lift_root2([1,0,-n*k_test],r1b,mod_prime,mod_exp*2)
 
-                  #  for li in interval_list:
-                   #     print(li)
-                  #  print("interval_list: "+str(interval_list))
-                    vrlist=[]
-                    vk_ind=0
-                    while vk_ind < len(matching_list_indices):
-                        start_k=((k_test)+(modulus**2)*best_index)#%(modulus*vertex_value1) 
-                        vind=matching_list_indices[vk_ind]
-                        local_factors=vertex_factors[vind]
-                        vertex_k=vertex_k_list[vind]
-                        vertex_value1=vertex_values[vind]
-                        vrlist.append([])
-                        u=0
-                        while u < len(local_factors):
-                            
-                            ###To do: Wont work if exponent > 2
-                            prime=local_factors[u][0]**local_factors[u][1]
-                            roots=find_roots_poly([1,2*modulus,-n*start_k],prime)
-                            der=get_derivative([1,2*modulus,-n*start_k])
-                            v0=[1,-2*modulus,n*vertex_k]
-                            froots=[]
-                            vertex_points=[]
-                                
-                            for ro in roots:
-                                #TO DO: Observation: This should always be the same as the residues in roots... because otherwise it wouldn't have passed sieving
-                                co2=evaluate(der,ro)
-                                v1=[1,-co2,n*(start_k+vertex_k)]
-                                v0_r=find_roots_poly(v0,prime)
-                                v1_r=find_roots_poly(v1,prime)
-                                if len(v0_r)!=1 or len(v1_r)!=1:
-                                    print("fatal")
-                                  #  print("co2: "+str(co2%prime)+" prime: "+str(prime)+" v0_r: "+str(v0_r)+" v1_r: "+str(v1_r)+" v1_r-v0_r: "+str((v1_r[0]-v0_r[0])%prime)+" roots: "+str(roots))
-                                vertex_points.append((v1_r[0]-v0_r[0])%prime)
-                                if (v1_r[0]-v0_r[0])%prime not in roots:
-                                    print("wtf")
-                                ##To do: Only one of these roots should be valid.. fix this before implementing multiple vertices
-                            r1mod=r1%modulus
-                            vrlist[-1].extend([prime,vertex_points])
-                           # dist_mod*=prime
-                           # for root in vertex_points:
-                           #     dis=solve_lin_con(modulus,root-r1mod,prime)
-                           #     dist[-1].append(dis)
-                            u+=1
-                        vk_ind+=1
-                        continue
-
-                  #  for item in vrlist:
-                  #      print("vrlist: "+str(item))
                     r1mod=r1%modulus
                     vmod=1
                     
