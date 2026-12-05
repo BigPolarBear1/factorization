@@ -810,7 +810,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                 i+=1
                             l%=vmod
                       #  print("l: "+str(l)+" r1: "+str(r1))
-                            interval=array.array("i",[1]*100_000)
+                            interval=array.array("i",[1]*100)
                             i=1
                             while i < len(vrlist):
                                 j=0
@@ -848,7 +848,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                            # print(" rind: "+str(rind)+" l+vmod*rind: "+str(l+vmod*rind)+" gcdtest: "+str(gcdtest))
                                 gcdtested_global+=1
                                 if gcdtest!=1 and gcdtest!=n:
-                                    print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l+vmod*rind)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                                    print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l+vmod*rind)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" interval ind: "+str(rind))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
                                     sys.exit()
                         
                                 rind+=1
