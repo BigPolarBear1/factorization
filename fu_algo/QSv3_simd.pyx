@@ -736,7 +736,14 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
 
                                 ###To do: Wont work if exponent > 2
                                 prime=local_factors[u][0]**local_factors[u][1]
-                                roots=find_roots_poly([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],prime)
+                                roots=find_roots_poly([1,2*modulus,-n*start_k],prime)
+                                ##to do: let me dig up some shit... I can calculate these roots using these vertice points as well.. 
+
+                               # froots=[]
+                              #  for ro in roots:
+                              #      if evaluate([1,-2*modulus,(n*vertex_k)-(n*start_k-vertex_k)],ro)%prime == 0:
+                              #          froots.append(ro)
+                              #  print("froots: "+str(froots)+" roots: "+str(roots)+" prime: "+str(prime))
                                 ##To do: Only one of these roots should be valid.. fix this before implementing multiple vertices
                                 r1mod=r1%modulus
                                 dist.append(prime)
@@ -745,41 +752,44 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                                 for root in roots:
                                     dis=solve_lin_con(modulus,root-r1mod,prime)
                                     dist[-1].append(dis)
-                                dist=get_partials(dist_mod,dist)
-                                denum=[]
+                                u+=1
+                            dist=get_partials(dist_mod,dist)
+                            denum=[]
+                            u3=0
+                            while u3 < len(dist):
+                                denum.append(dist[u3+1])
+                                u3+=2
+                            #print("dist: "+str(dist))  
+                            for idx in enumerated_product(*denum):
+                                l=0
                                 u3=0
-                                while u3 < len(dist):
-                                    denum.append(dist[u3+1])
-                                    u3+=2
-                                for idx in enumerated_product(*denum):
-                                    l=0
-                                    u3=0
-                                    while u3 < len(idx):
-                                        ind=idx[u3]
-                                        l+=denum[u3][ind]
-                                        u3+=1
-                                    l%=dist_mod
-                                    candidate=r1mod+l*modulus
-                                    rind=0
-                                    while rind < 10_000:
-                                        candidate2=candidate+rind*(modulus*dist_mod)
-                                        pval=evaluate([1,2*modulus,-(n*vertex_k)-(n*(start_k-vertex_k))],candidate2)
-                                        if pval%n ==0:
-                                        ###To do: We can adjust the k value based on the polynomial value.. 
-                                            gcdtest=math.gcd(candidate2,n)
-                                            gcdtested_global+=1
-                                            if gcdtest !=1 and gcdtest !=n:
+                                while u3 < len(idx):
+                                    ind=idx[u3]
+                                    l+=denum[u3][ind]
+                                    u3+=1
+                                l%=dist_mod
+                                candidate=r1mod+l*modulus
+                                rind=0
+                                while rind < 10_000:
+                                    candidate2=candidate+rind*(modulus*dist_mod)
+                                    pval=evaluate([1,2*modulus,-n*start_k],candidate2)
+                                    if pval%n ==0:
+                                    ###To do: We can adjust the k value based on the polynomial value.. 
+                                        gcdtest=math.gcd(candidate2,n)
+                                        gcdtested_global+=1
+                                        if gcdtest !=1 and gcdtest !=n:
                                            # if candidate2 == 11228*41:
-                                                print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(candidate2)+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
-                                                if pval%n ==0:
-                                                    sys.exit()
+                                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(candidate2)+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                                            if pval%n ==0:
+                                                sys.exit()
 
-                                        rind+=1
+                                    rind+=1
                                     #print("l: "+str(l)+" r1mod+l*modulus: "+str(r1mod+l*modulus))
                                # print("vertex_residues: "+str(vertex_residues[u][(start_k+vertex_k)%prime])+" roots: "+str(roots)+" r1: "+str(r1)+" r1mod: "+str(r1mod)+" dist: "+str(dist))
-                                u+=1
+                                
                             u2+=1
                        # sys.exit()
+                        #sys.exit()
                         break
                         vk_ind+=1
                 k_test+=1      
