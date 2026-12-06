@@ -23,6 +23,8 @@ Update: Started implementing it... now that I've settled on the direction I can 
 
 Update: Ok.... very slowly starting to work. Now that I know I don't need full b-smooths... let me optimize the initial logic... so we can do a better search for some k_test value where a bunch of these vertices line up within a bound.
 
+Update: I'll start adding some of the bit packed sieving and stuff tomorrow. I also need to investigate what makes intervals sparses vs not.. and whether or not adding hensel there would help. Plus that initial modulus that I'm using as root is still giving me a pain, because right now it seems to work better the smaller it is so I need to see if there is ever a point in making it bigger or if we can work p-adically toward a solution because previous analysis did show some patterns there.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
