@@ -4,7 +4,6 @@
 #cython: overflowcheck=False
 ###Author: Essbee Vanhoutte
 ###WORK IN PROGRESS!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-###Cuda_QS_Variant
 ###This code is pro-LGBTQ.
 
 ##References: I have borrowed many of the optimizations from here: https://stackoverflow.com/questions/79330304/optimizing-sieving-code-in-the-self-initializing-quadratic-sieve-for-pypy
@@ -31,39 +30,28 @@ from sympy.ntheory.residue_ntheory import jacobi_symbol
 from sympy import kronecker_symbol
 
 
-vertice_interval_len=10_000
+vertice_interval_len=1000
 v2i_len=1000
+vertex_min_bits=10
+vertex_max_bits=20
 
-min_lin_sieve_size=10_000
-max_bound=10_000_000
 key=0                 #Define a custom modulus to factor
-build_workers=8
 keysize=150           #Generate a random modulus of specified bit length
 workers=1 #max amount of parallel processes to use
-quad_co_per_worker=1 #Amount of quadratic coefficients to check. Keep as small as possible.
 base=1_000
-qbase=10
+
 lin_sieve_size=1
 lin_sieve_size2=10_000_000
 quad_sieve_size=10
 g_debug=0 #0 = No debug, 1 = Debug, 2 = A lot of debug
-g_lift_lim=0.5
-thresvar=30  ##Log value base 2 for when to check smooths with trial factorization. Eventually when we fix all the bugs we should be able to furhter lower this.
-thresvar2=30
-dupe_max_prime=100_000
-lp_multiplier=2
-min_prime=1
-g_max_diff_similar=5
+
+
+
+
 g_enable_custom_factors=0
 g_p=107
 g_q=41
-mod_mul=0.5
-g_max_exp=20
-quad_per_interval=1
-lift_lim=1
-k_max = 12#_000
-b_max=10_000
-quad_sign="neg" 
+
 ##Key gen function##
 def power(x, y, p):
     res = 1;
@@ -638,18 +626,16 @@ def find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2):
             ind=fb_map2[local[0]]
            # print(k_resmaps[ind][modulus%local[0]])
             if vertex_k%local[0] not in k_resmaps[ind][modulus%local[0]]:
-                print("fatal error")
+                print("fatal error@")
                 sys.exit()
         if skip ==1: #TO DO: I need to add lifting further down in the code... otherwise it breaks lol
             vk_ind+=1
             continue
-        if bitlen(value) >20:
-            vk_ind+=1
-            continue
+
         new_vertex_value=1
         for fac in local_factors:
             new_vertex_value*=fac[0]**fac[1]
-        if bitlen(new_vertex_value) <25 and bitlen(new_vertex_value)>10:
+        if bitlen(new_vertex_value)>vertex_min_bits and bitlen(new_vertex_value) < vertex_max_bits:
            
             vertex_values.append(new_vertex_value)
             vertex_factors.append(local_factors) 
@@ -753,7 +739,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
        # print("mod_exp: "+str(mod_exp)+" prime: "+str(mod_prime))
        # while mod_exp < 5:
            # modulus=mod_prime**mod_exp
-        threshold =15
+        threshold=20
         mod_exp=1
         k_test=1
         while k_test < 20:#100:#modulus**2:
@@ -789,8 +775,8 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                 interval_list=vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps)
                # print("len(interval_list): "+str(len(interval_list)))
 
-             #   i=0
-           #     while i < len(interval_list):
+              #  i=0
+              #  while i < len(interval_list):
               #      if vertex_values[i] < 10_000:
               #          print(str(interval_list[i])+" value: "+str(vertex_factors[i])+" vertex_values: "+str(vertex_values[i]))
               #      i+=1
@@ -800,7 +786,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                 print("checking intersection")
 
                 #To do: This type of code can be heavily optimized using bits..
-                upper_bound=100_000_000
+                upper_bound=1_000_000
                 if not interval_list or any(len(row) == 0 for row in interval_list):
                     matching_indices = []
                 else:
@@ -881,9 +867,13 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                             l=0
                             while l < len(res):
                                 if vrlist[i][j] == res[l]:
-                                    if vrlist[i][j+1]!=res[l+1]:
-                                        print("fatal error")
-                                        sys.exit()
+
+                                    ##TO DO: ONLY FOR DEBUGGING. DISABLE LATER.
+                                    for item in vrlist[i][j+1]:
+                                        if item not in res[l+1]:
+                               #     if vrlist[i][j+1]!=res[l+1]:
+                                            print("fatal error!!: "+str(vrlist[i][j+1])+" "+str(res[l+1]))
+                                            sys.exit()
                                     found=1
                                     break
                                 l+=2
@@ -1167,13 +1157,12 @@ def lift_root2(coeffs, root, p, k):
 def get_primes(start,stop):
     return list(sympy.sieve.primerange(start,stop))
 
-def main(l_keysize,l_workers,l_debug,l_base,l_key,l_lin_sieve_size,l_quad_sieve_size):
-    global key,keysize,workers,g_debug,base,key,lin_sieve_size,quad_sieve_size,max_bound,lin_sieve_size2
-    key,keysize,workers,g_debug,base,lin_sieve_size,quad_sieve_size=l_key,l_keysize,l_workers,l_debug,l_base,l_lin_sieve_size,l_quad_sieve_size
+def main(l_keysize,l_debug,l_base,l_key,l_lin_sieve_size,l_quad_sieve_size):
+    global key,keysize,g_debug,base,key,lin_sieve_size,quad_sieve_size,lin_sieve_size2
+    key,keysize,g_debug,base,lin_sieve_size,quad_sieve_size=l_key,l_keysize,l_debug,l_base,l_lin_sieve_size,l_quad_sieve_size
     lin_sieve_size2=lin_sieve_size
     start = default_timer() 
-    if max_bound > lin_sieve_size:
-        max_bound = lin_sieve_size
+
     if g_p !=0 and g_q !=0 and g_enable_custom_factors == 1:
         p=g_p
         q=g_q
