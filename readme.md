@@ -23,8 +23,6 @@ Update: Started implementing it... now that I've settled on the direction I can 
 
 Update: Ok.... very slowly starting to work. Now that I know I don't need full b-smooths... let me optimize the initial logic... so we can do a better search for some k_test value where a bunch of these vertices line up within a bound.
 
-Update: Bit better again.. let me re-add some of the logic I temporarily parked inside quadratic_interval(), because that code will allow us to make an interval (in interval_list) much more sparse without increasing the length of the cycle/interval by much. If I can make it sparse enough, then actually finding the intersection can just be done with CRT. Lets see though.
-
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
