@@ -32,9 +32,9 @@ from sympy import kronecker_symbol
 
 vertice_interval_len=1000
 v2i_len=1000
-vertex_min_bits=10
+vertex_min_bits=15
 vertex_max_bits=20
-
+upper_bound=10_000_000
 key=0                 #Define a custom modulus to factor
 keysize=150           #Generate a random modulus of specified bit length
 workers=1 #max amount of parallel processes to use
@@ -559,53 +559,11 @@ def factorise_fast(value,factor_base):
         i+=1
     return factors, value
 
-
-def vertex_find_k(local_factors,n,k_resmaps,fb_map2,r_resmaps):
-    ##To do: For exp > 1 we dont need to iterate all k values... fix later
-    vertex_modulus=[]
-    vertex_m=1
-
-    i3=0
-    while i3 < len(local_factors):
-        prime=local_factors[i3][0]
-        ind=fb_map2[prime]
-        exp=local_factors[i3][1]
-        if exp > 1:
-            print("not yet implemented")
-            sys.exit()
-        vertex_m*=prime**exp
-        vertex_modulus.append([])
-        k=0
-        while k < prime**exp:
-            vertex_modulus[-1].append([])
-            try:
-                roots=r_resmaps[ind][k%prime**exp]
-            
-
-           # roots=find_roots_poly([1,0,-n*(k)],prime)
-            #if len(roots)>0: ##Fix singular later?
-                if exp > 1:
-                    i4=0
-                    while i4 < len(roots):
-                        roots[i4]=lift_root2([1,0,-n*(k)],roots[i4],prime,exp)
-                        i4+=1
-            
-                vertex_modulus[-1][-1].extend(roots)
-            except Exception as e:
-                k+=1
-                continue
-            k+=1
-        i3+=1
-
-       # print("vertex_modulus: "+str(vertex_modulus))
-       # sys.exit()
-
-    return vertex_modulus
-
 def find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2):
     vertex_values=[]
     vertex_factors=[]
     vertex_k_list=[]
+    complete_vertex_values=[]
     #To do: We can combine vertices found at different mod_exp.. but thats a work item for later.
 
     vertex_k_start=math.floor((modulus**2)/n)
@@ -636,16 +594,16 @@ def find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2):
         for fac in local_factors:
             new_vertex_value*=fac[0]**fac[1]
         if bitlen(new_vertex_value)>vertex_min_bits and bitlen(new_vertex_value) < vertex_max_bits:
-           
+            complete_vertex_values.append(vertex_value1)
             vertex_values.append(new_vertex_value)
             vertex_factors.append(local_factors) 
             vertex_k_list.append(vertex_k)
             if len(vertex_k_list)> threshold-1:
-                return vertex_values,vertex_factors,vertex_k_list            
+                return vertex_values,vertex_factors,vertex_k_list,complete_vertex_values            
         vk_ind+=1
-    return vertex_values,vertex_factors,vertex_k_list
+    return vertex_values,vertex_factors,vertex_k_list,complete_vertex_values
 
-def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test,k_resmaps,fb_map2,r_resmaps):
+def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test,k_resmaps,fb_map2,r_resmaps,resmaps2,vertex_value1,sbase,complete_vertex_value):
     u=0
     while u < len(local_factors):
         if local_factors[u][1] > 1:
@@ -665,6 +623,34 @@ def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test
                     dist+=prime
             k+=1
         u+=1
+
+
+    ##To do: This shit below actually ends up making things more difficult.. it will find solutions in Z.. but we need a valid solution within some modulus not in Z
+   # print("u2interval: "+str(u2interval[0:100]))
+#    u=0
+#    while u < len(sbase):
+#        prime=sbase[u]
+#        if vertex_value1%prime == 0 or modulus%prime==0:# or prime > 20:
+#            u+=1
+#            continue
+#       # print("Marking: "+str(prime))
+#        sqr=find_roots_poly([1,0,-complete_vertex_value],prime)
+#        if len(sqr)>0:
+#            k=0
+#            while k < prime:
+#                colist=resmaps2[u][(k+vertex_k)%prime][1]
+#                if ((2)*sqr[0])%prime not in colist: 
+#                    if jacobi(complete_vertex_value*1**2+n*(k+vertex_k),prime)==1:
+#                        print("fatal error")
+#                        sys.exit()
+#                    dist=solve_lin_con(modulus**2,k-k_test,prime)
+#                    while dist < len(u2interval):
+#                        u2interval[dist]=0
+#                        dist+=prime
+#                k+=1
+#        u+=1
+   # print("u2interval: "+str(u2interval[0:100]))
+   # sys.exit()
     return
 
 #Test values:
@@ -675,18 +661,20 @@ def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test
 #Factors of 4387 are: 41 and 107 root: 460348 root//gcdtest: 11228 rind: 8 r1mod: 348 candidate: 5348
 #sbase len =30
 
-def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps):
+def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps,complete_vertex_values):
     interval_list=[]
     vk_ind=0
     while vk_ind < len(vertex_values):
         vertex_value1=vertex_values[vk_ind]
         local_factors=vertex_factors[vk_ind]
         vertex_k=vertex_k_list[vk_ind]
-
+        complete_vertex_value=complete_vertex_values[vk_ind]
 
        # print("interval size: "+str(vertex_value1))
+     #   if vertex_value1 > upper_bound:
+     #       print("to do: vertex_value1 is bigger then upperbound.. need to increase interval length to get a complete cycle if we use other primes from sbase")
         u2interval=array.array("i",[1]*abs(vertex_value1))
-        mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test,k_resmaps,fb_map2,r_resmaps)
+        mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test,k_resmaps,fb_map2,r_resmaps,resmaps2,vertex_value1,sbase,complete_vertex_value)
        
 
         interval_list.append(u2interval)
@@ -694,32 +682,6 @@ def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,mo
         #sys.exit()
     return interval_list
 
-def quadratic_interval(sbase,k_test,n,modulus,vertex_k,resmaps2,mod_prime,vertex_value1):
-    ##TO DO: Dont sieve with this... use it for root calculation..
-    u2interval=array.array("i",[1]*v2i_len)
-    u=0
-    while u < len(sbase):
-        prime=sbase[u]
-        if vertex_value1%prime == 0 or mod_prime == prime:
-            u+=1
-            continue
-        sqr=find_roots_poly([1,0,-vertex_value1],prime)
-        if len(sqr)>0:
-            k=0
-            while k < prime:
-                colist=resmaps2[u][(k+vertex_k)%prime][1]
-                if ((2)*sqr[0])%prime not in colist: 
-                    if jacobi(vertex_value1*1**2+n*(k+vertex_k),prime)==1:
-                        print("fatal error")
-                        sys.exit()
-                    dist=solve_lin_con(modulus**2,k-k_test,prime)
-                    while dist < len(u2interval):
-                        u2interval[dist]=0
-                        dist+=prime
-                k+=1
-
-        u+=1
-    return u2interval
 
 
 def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
@@ -742,7 +704,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
         threshold=20
         mod_exp=1
         k_test=1
-        while k_test < 20:#100:#modulus**2:
+        while k_test < mod_prime**(mod_exp*2):#100:#modulus**2:
 
             groots=find_roots_poly([1,0,-n*k_test],mod_prime)
                # groots2=find_roots_poly([1,0,-n*k_test],3167)
@@ -766,13 +728,13 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                 if disc//modulus**2 == 1:
                     it2+=1
                     continue
-                vertex_values,vertex_factors,vertex_k_list=find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2)
-                print("vertices #: "+str(len(vertex_values)))
+                vertex_values,vertex_factors,vertex_k_list,complete_vertex_values=find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2)
+            #    print("vertices #: "+str(len(vertex_values)))
 
                #     print("k_test: "+str(k_test)+" r1: "+str(r1)+" moduli: "+str(modulus))#+" groots2: "+str(groots2)) ##We can further filter this p-adically... 
 
 
-                interval_list=vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps)
+                interval_list=vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps,complete_vertex_values)
                # print("len(interval_list): "+str(len(interval_list)))
 
               #  i=0
@@ -783,10 +745,10 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                 if len(interval_list)==0:
                     it2+=1
                     continue   
-                print("checking intersection")
+              #  print("checking intersection")
 
                 #To do: This type of code can be heavily optimized using bits..
-                upper_bound=1_000_000
+
                 if not interval_list or any(len(row) == 0 for row in interval_list):
                     matching_indices = []
                 else:
@@ -796,8 +758,8 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                     limit = min(period, upper_bound)
                     matching_indices = [k for k in range(limit) if all(row[k % len(row)] == 1 for row in interval_list)]
                 #print(f"Combined cycle length: {period}")
-                print(f"Indices where all cycles have 1: {matching_indices}")
-
+                if len(matching_indices)>0:
+                    print("Indices where all cycles have 1: "+str(matching_indices)+" period: "+str(period))
 
               #  counts = [sum(col) for col in zip(*interval_list)]
                 
