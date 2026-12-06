@@ -732,7 +732,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
        # print("mod_exp: "+str(mod_exp)+" prime: "+str(mod_prime))
        # while mod_exp < 5:
            # modulus=mod_prime**mod_exp
-        threshold =10
+        threshold =15
         mod_exp=1
         k_test=1
         while k_test < 100:#100:#modulus**2:
@@ -777,8 +777,9 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                     it2+=1
                     continue   
                 print("checking intersection")
-                # Handle empty input safely
-                upper_bound=1_000_000
+
+                #To do: This type of code can be heavily optimized using bits..
+                upper_bound=100_000_000
                 if not interval_list or any(len(row) == 0 for row in interval_list):
                     matching_indices = []
                 else:
@@ -896,7 +897,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
 
                         ##note: I can leave this commented out here for a while, but is there really ever a reason to use an interval here? 
                         #print("l: "+str(l)+" r1: "+str(r1))
-                       # interval=array.array("i",[1]*100)
+                        interval=array.array("i",[1]*100)
                             
                       #  i=1
                        # while i < len(vrlist):
@@ -931,6 +932,8 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                         if gcdtest!=1 and gcdtest!=n and pval%n ==0:
                             print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" start_k: "+str(start_k))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
                             sys.exit()
+
+                    
 
                     it+=1
                 it2+=1

@@ -13,13 +13,15 @@ I'll be doing a rewrite of the paper in the coming weeks as my work is nearing c
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
-To run: python3 run_qs.py -keysize 20 -base 50 -debug 0 -lin_size 10 -quad_size 1
+To run: python3 run_qs.py -keysize 30 -base 500 -debug 0 -lin_size 10 -quad_size 1
 
 Pronounced the fuck you algorithm
 
-Update: Almost there... I realized that the way the intervals are constructed now is that they are cyclic so that can be optimized with bitpacking and bitshifting until an index lines up in all of them. There should also be a trick to get that initial modulus higher.. probably using small primes because some solution sets will be more sparse.. and then both combined will produce a very powerful algorithm. Plus we dont really need fully b-smooth.. just enough needs to factorize to get a cycle of the size we need.
+Update: Almost there... I realized that the way the intervals are constructed now is that they are cyclic so that can be optimized with bitpacking and bitshifting until an index lines up in all of them. There should also be a trick to get that initial modulus higher.. probably using small primes + hensel because some solution sets will be more sparse.. and then both combined will produce a very powerful algorithm. Plus we dont really need fully b-smooth.. just enough needs to factorize to get a cycle of the size we need.
 
 Update: Started implementing it... now that I've settled on the direction I can move very fast on this... so basically psieve on steriods using singular roots. Fuck it, if they try to write me out of history, then I'm picking up the pace. I know how this relates to diophantine equations as well. You'll have to kill me, but that would also make you traitors. Youre choice morrons.
+
+Update: Ok.... very slowly starting to work. Now that I know I don't need full b-smooths... let me optimize the initial logic... so we can do a better search for some k_test value where a bunch of these vertices line up within a bound.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
