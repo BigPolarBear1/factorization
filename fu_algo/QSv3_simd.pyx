@@ -174,9 +174,9 @@ def launch(n,primeslist,primeslist2):
     sbase=copy.deepcopy(primeslist[0:20])
   #  print("sbase: "+str(sbase)+" primeslist: "+str(primeslist))
     print("[i]Building psieve Residue Map (to do: some duplication here from merging two algos, fix later)")
-    resmaps,resmaps2=build_residues(sbase,n)
+    resmaps,resmaps2,k_resmaps,r_resmaps=build_residues(sbase,n,primeslist)
     print("[i]Finished building... ")
-    psieve(n,resmaps,resmaps2,sbase,primeslist)
+    psieve(n,resmaps,resmaps2,sbase,primeslist,k_resmaps,r_resmaps)
     
     return
 
@@ -572,7 +572,7 @@ def factorise_fast(value,factor_base):
     return factors, value
 
 
-def vertex_find_k(local_factors,n):
+def vertex_find_k(local_factors,n,k_resmaps,fb_map2,r_resmaps):
     ##To do: For exp > 1 we dont need to iterate all k values... fix later
     vertex_modulus=[]
     vertex_m=1
@@ -580,15 +580,22 @@ def vertex_find_k(local_factors,n):
     i3=0
     while i3 < len(local_factors):
         prime=local_factors[i3][0]
-                                
+        ind=fb_map2[prime]
         exp=local_factors[i3][1]
+        if exp > 1:
+            print("not yet implemented")
+            sys.exit()
         vertex_m*=prime**exp
         vertex_modulus.append([])
         k=0
         while k < prime**exp:
             vertex_modulus[-1].append([])
-            roots=find_roots_poly([1,0,-n*(k)],prime)
-            if len(roots)>0: ##Fix singular later?
+            try:
+                roots=r_resmaps[ind][k%prime**exp]
+            
+
+           # roots=find_roots_poly([1,0,-n*(k)],prime)
+            #if len(roots)>0: ##Fix singular later?
                 if exp > 1:
                     i4=0
                     while i4 < len(roots):
@@ -596,6 +603,9 @@ def vertex_find_k(local_factors,n):
                         i4+=1
             
                 vertex_modulus[-1][-1].extend(roots)
+            except Exception as e:
+                k+=1
+                continue
             k+=1
         i3+=1
 
@@ -604,7 +614,7 @@ def vertex_find_k(local_factors,n):
 
     return vertex_modulus
 
-def find_vertices(lbase,n,threshold,modulus):
+def find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2):
     vertex_values=[]
     vertex_factors=[]
     vertex_k_list=[]
@@ -615,7 +625,7 @@ def find_vertices(lbase,n,threshold,modulus):
     while vk_ind < vertice_interval_len:      ###To do: Note can be sieved
         vertex_k=vertex_k_start-vk_ind
         vertex_value1=modulus**2-n*vertex_k 
-                    
+          
         if math.gcd(vertex_value1,modulus)!=1:#%mod_prime==0:
             vk_ind+=1
             continue       
@@ -625,6 +635,11 @@ def find_vertices(lbase,n,threshold,modulus):
             if local[1]>1:
                 skip=1
                 break
+            ind=fb_map2[local[0]]
+           # print(k_resmaps[ind][modulus%local[0]])
+            if vertex_k%local[0] not in k_resmaps[ind][modulus%local[0]]:
+                print("fatal error")
+                sys.exit()
         if skip ==1: #TO DO: I need to add lifting further down in the code... otherwise it breaks lol
             vk_ind+=1
             continue
@@ -635,6 +650,7 @@ def find_vertices(lbase,n,threshold,modulus):
         for fac in local_factors:
             new_vertex_value*=fac[0]**fac[1]
         if bitlen(new_vertex_value) <25 and bitlen(new_vertex_value)>10:
+           
             vertex_values.append(new_vertex_value)
             vertex_factors.append(local_factors) 
             vertex_k_list.append(vertex_k)
@@ -643,16 +659,20 @@ def find_vertices(lbase,n,threshold,modulus):
         vk_ind+=1
     return vertex_values,vertex_factors,vertex_k_list
 
-def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test):
-    vertex_residues=vertex_find_k(local_factors,n)
-    
+def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test,k_resmaps,fb_map2,r_resmaps):
     u=0
     while u < len(local_factors):
+        if local_factors[u][1] > 1:
+            print("not implemented yet")
+            sys.exit()
         prime=local_factors[u][0]**local_factors[u][1]
-       # print("Marking: "+str(prime))
+        ind=fb_map2[prime]
+      #  print("Marking: "+str(prime))
         k=0
         while k < prime:
-            if len(vertex_residues[u][(k+vertex_k)%prime]) ==0:
+            try:
+                roots=r_resmaps[ind][(k+vertex_k)%prime]
+            except Exception as e:
                 dist=solve_lin_con(modulus**2,k-k_test,prime)
                 while dist < len(u2interval):
                     u2interval[dist]=0
@@ -669,7 +689,7 @@ def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test
 #Factors of 4387 are: 41 and 107 root: 460348 root//gcdtest: 11228 rind: 8 r1mod: 348 candidate: 5348
 #sbase len =30
 
-def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase):
+def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps):
     interval_list=[]
     vk_ind=0
     while vk_ind < len(vertex_values):
@@ -680,7 +700,7 @@ def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,mo
 
        # print("interval size: "+str(vertex_value1))
         u2interval=array.array("i",[1]*abs(vertex_value1))
-        mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test)
+        mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test,k_resmaps,fb_map2,r_resmaps)
        
 
         interval_list.append(u2interval)
@@ -716,10 +736,11 @@ def quadratic_interval(sbase,k_test,n,modulus,vertex_k,resmaps2,mod_prime,vertex
     return u2interval
 
 
-def psieve(n,resmaps,resmaps2,sbase,lbase):
+def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
     #  to do: I should be able to calculate a modular square root.....
     dupe_map={}
     fb_map = {val: i for i, val in enumerate(sbase)}
+    fb_map2 = {val: i for i, val in enumerate(lbase)}
     gcdtested_global=0
     gcdtested_global2=0
     debug_seen=[]
@@ -735,7 +756,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
         threshold =15
         mod_exp=1
         k_test=1
-        while k_test < 100:#100:#modulus**2:
+        while k_test < 20:#100:#modulus**2:
 
             groots=find_roots_poly([1,0,-n*k_test],mod_prime)
                # groots2=find_roots_poly([1,0,-n*k_test],3167)
@@ -759,13 +780,13 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                 if disc//modulus**2 == 1:
                     it2+=1
                     continue
-                vertex_values,vertex_factors,vertex_k_list=find_vertices(lbase,n,threshold,modulus)
+                vertex_values,vertex_factors,vertex_k_list=find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2)
                 print("vertices #: "+str(len(vertex_values)))
 
                #     print("k_test: "+str(k_test)+" r1: "+str(r1)+" moduli: "+str(modulus))#+" groots2: "+str(groots2)) ##We can further filter this p-adically... 
 
 
-                interval_list=vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase)
+                interval_list=vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps)
                # print("len(interval_list): "+str(len(interval_list)))
 
              #   i=0
@@ -860,6 +881,9 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                             l=0
                             while l < len(res):
                                 if vrlist[i][j] == res[l]:
+                                    if vrlist[i][j+1]!=res[l+1]:
+                                        print("fatal error")
+                                        sys.exit()
                                     found=1
                                     break
                                 l+=2
@@ -961,6 +985,7 @@ def enumerated_product(*args):
 def psieve_padic_solutions(prime,exp,n,k):
     blist=[]
     blist2=[]
+
     blist.append([prime,exp])
     blist2.append([prime,exp])
     rootlist=[] ##To do: precalculate..................
@@ -1035,27 +1060,63 @@ def psieve_padic_solutions(prime,exp,n,k):
 
     return blist,blist2
 
-def build_residues(sbase,n):
+def build_residues(sbase,n,lbase):
     resmaps=[]
     resmaps2=[]
+    k_resmaps=[]
+    r_resmaps=[]
     for prime in sbase:
         resmaps.append([])
         resmaps2.append([])
+
         k=0
-        while k < prime and k < 1000:
+        while k < prime:# and k < 1000:
             ##Hensel here isnt doing shit. I need to have a better look here first..........
             exp=1
             temp_plist,temp_plist2=psieve_padic_solutions(prime,exp,n,k)
-           # if prime == 5:
-           #     print("resmaps: "+str(temp_plist)+" k: "+str(k))
+            if len(temp_plist)>2:
+                print("wtf")
+                sys.exit()
+
+
             if len(temp_plist)>0:
                 resmaps[-1].append(temp_plist)
                 resmaps2[-1].append(temp_plist2)
+            
+         
             k+=1
         #if prime == 5:
            # print("resmaps: "+str(resmaps))
-   # sys.exit()
-    return resmaps,resmaps2
+        
+    for prime in lbase:
+        k_resmaps.append({})
+        khmap=k_resmaps[-1]
+        r_resmaps.append({})
+        rhmap=r_resmaps[-1]
+        k=0
+        while k < prime:# and k < 1000:
+            singular_r=find_roots_poly([1,0,-n*k],prime)
+                ##To do: implement lifting.. not working atm
+            for r in singular_r:
+                #print("prime: "+str(prime)+" k: "+str(k)+" temp_plist: "+str(temp_plist[1][i]))
+                if (r**2-n*k)%prime !=0:
+                    print("fatal123")
+                    sys.exit()
+                try:
+                    klist=khmap[r]
+                    klist.append(k)
+                except Exception as e:
+                    khmap[r]=[k]
+                
+                try:
+                    rlist=rhmap[k]
+                    rlist.append(r)
+                except Exception as e:
+                    rhmap[k]=[r]
+            k+=1
+  #      print("prime: "+str(prime)+" "+str(k_resmaps[-1]))
+    #sys.exit()
+    return resmaps,resmaps2,k_resmaps,r_resmaps
 
 def get_partials(mod,list1):
     i=0
