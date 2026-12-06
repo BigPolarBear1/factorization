@@ -723,16 +723,16 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
     gcdtested_global=0
     gcdtested_global2=0
     debug_seen=[]
-    mpind=1
+    mpind=0
     while mpind < len(lbase):
         mod_prime=lbase[mpind]
         optimal_exp=math.log(math.isqrt(n),mod_prime)
         mod_exp=math.floor(optimal_exp)
-        mod_exp=1
+
        # print("mod_exp: "+str(mod_exp)+" prime: "+str(mod_prime))
        # while mod_exp < 5:
            # modulus=mod_prime**mod_exp
-        threshold =5
+        threshold =10
         mod_exp=1
         k_test=1
         while k_test < 100:#100:#modulus**2:
@@ -846,17 +846,37 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                    #     print(item)
 
                     r1mod=r1%modulus
-                  #  print("r1mod: "+str(r1mod))
                     vmod=1
-                    
-                    i=0
-                    while i < len(vrlist[0]):
-                        vmod*=vrlist[0][i]
-                        i+=2
                     vmod*=modulus
-                   # print("vmod: "+str(vmod))
+                  #  print("r1mod: "+str(r1mod))
+                    done=0
                     res=[modulus,[r1mod]]
-                    res.extend(vrlist[0])
+                    i=0
+                    while i < len(vrlist):
+                        j=0
+                        while j < len(vrlist[i]):
+                            found=0
+                            l=0
+                            while l < len(res):
+                                if vrlist[i][j] == res[l]:
+                                    found=1
+                                    break
+                                l+=2
+                            if found == 0:
+                                vmod*=vrlist[i][j]
+                                res.extend([vrlist[i][j],vrlist[i][j+1]])
+                                if vmod > n**2:
+                                    done = 1
+                                    break  
+
+                            j+=2
+                        if done == 1:
+                            break
+                        i+=1
+                    
+                #    print("vmod: "+str(vmod))
+                  #  print("res: "+str(res))
+                  #  sys.exit()
                     vmod_res=get_partials(vmod,res)
                     enum=[]
                     i=0
@@ -872,50 +892,46 @@ def psieve(n,resmaps,resmaps2,sbase,lbase):
                             l+=enum[i][ind]
                             i+=1
                         l%=vmod
-                        #print("l: "+str(l)+" r1: "+str(r1))
-                        interval=array.array("i",[1]*100)
-                            
-                        i=1
-                        while i < len(vrlist):
-                            j=0
-                            while j < len(vrlist[i]):
-                                prime=vrlist[i][j]
-                                if vmod%prime ==0:
-                                    j+=2
-                                    continue
-                                r=0
-                                while r < prime:
-                                  #  print("vrlist[i]: "+str(vrlist[i]))
-                                    if r not in vrlist[i][j+1]:
-                                        dist=solve_lin_con(vmod,r-l,prime)
-                                        while dist < len(interval):
-                                            interval[dist]=0
-                                            dist+=prime
-                                    r+=1
 
-                                j+=2
-                            i+=1
+
+                        ##note: I can leave this commented out here for a while, but is there really ever a reason to use an interval here? 
+                        #print("l: "+str(l)+" r1: "+str(r1))
+                       # interval=array.array("i",[1]*100)
+                            
+                      #  i=1
+                       # while i < len(vrlist):
+                      #      j=0
+                       #     while j < len(vrlist[i]):
+                       #         prime=vrlist[i][j]
+                       #         if vmod%prime ==0:
+                        #            j+=2
+                        #            continue
+                        #        r=0
+                         #       while r < prime:
+                                  #  print("vrlist[i]: "+str(vrlist[i]))
+                           #         if r not in vrlist[i][j+1]:
+                            #            dist=solve_lin_con(vmod,r-l,prime)
+                             #           while dist < len(interval):
+                              #              interval[dist]=0
+                              #              dist+=prime
+                               #     r+=1
+
+                              #  j+=2
+                        #    i+=1
 
                      #   print("interval: "+str(interval))
-                    
-                        rind=0
-                        while rind < len(interval): ##sieve?
-                            if interval[rind]==0:
-                                rind+=1
-                                continue
-                           
+
      
                             
-                            poly=[1,2*modulus,-n*start_k]
-                            pval=evaluate(poly,l+vmod*rind)
-                            gcdtest=math.gcd(l+vmod*rind,n)
+                        poly=[1,2*modulus,-n*start_k]
+                        pval=evaluate(poly,l)
+                        gcdtest=math.gcd(l,n)
                            # print(" rind: "+str(rind)+" l+vmod*rind: "+str(l+vmod*rind)+" gcdtest: "+str(gcdtest))
-                            gcdtested_global+=1
-                            if gcdtest!=1 and gcdtest!=n:
-                                print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l+vmod*rind)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" interval ind: "+str(rind)+" start_k: "+str(start_k))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
-                                sys.exit()
-                        
-                            rind+=1
+                        gcdtested_global+=1
+                        if gcdtest!=1 and gcdtest!=n and pval%n ==0:
+                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" start_k: "+str(start_k))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                            sys.exit()
+
                     it+=1
                 it2+=1
             k_test+=1      
