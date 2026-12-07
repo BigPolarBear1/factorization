@@ -19,6 +19,8 @@ Pronounced the fuck you algorithm
 
 Update: Slowly getting faster. Just been thinking about this intensely. I need to simplify. I know why psieve below manages 150+ bits. And using singular roots the way I am using here, can be used to make that much faster. The reason this iteration is so slow is because I'm overcomplicating everything here. I literally just need to do what psieve did, but calculate a root using divisors of the initial "leftover" / b-smooth. Because these singular roots uniquely split p and q (factors of N). So let me start a major rewrite, simplifying everything here. This just has to be psieve + the improvements using singular roots as demonstrated here. Then that should push performance on a laptop trivially above 200+ bits, which would be a first for this type of algo... Then I can make noise about it and prevent people from trying to write me out of history by pretending AI did this... I'm not going down without a fight. And after that I'm coming after diophantine equations but its trivial to see the relationship if you read my paper.
 
+Update: Yea, let me fix the start modulus, which is mod_prime**mod_exp  ... I can just use an initial b-smooth/leftover, similar to what psieve does, but then do everything else the way I'm doing it here. I see it, very close now. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
