@@ -21,6 +21,8 @@ Update: This is still missing one thing. So it calculates a correct root inside 
 
 Update: In the final chapter in the paper I gave an example where k = 3240 and thus divisible by the modulus. So we could just make it non-monic by moving the modulus into the leading coefficient.. I wonder if it is as simple as that... hmm. I'll go for a run and experiment when I'm back.
 
+Update: OOOOOOOOOOOOOOOOOOOOOOOOOOOOOH. Oh yea that is it. Let me fix my PoC either tonight or tomorrow. So that example in the final chapter of the paper where k = 3240 and where we can move some multiple of 9 as leading coefficient.. That's very predictable when we can do that. I know exactly where to go from here. God damnit. Better late then never.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
