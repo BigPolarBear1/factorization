@@ -25,6 +25,8 @@ Update: OOOOOOOOOOOOOOOOOOOOOOOOOOOOOH. Oh yea that is it. Let me fix my PoC eit
 
 Update: A 0 mod p root can be divided out using the leading coefficient.... thats probably the final key I needed.. I'll upload a first attempt tomorrow... it's time to finish this.. I have no sympathy for the assholes trying to write me out of history like this, not after they literally gaslighted me for years as insane. Congrats shitheads, you all know what you did, and fuck everyone else for staying silent.
 
+Update: I just had this thought.. I should probably focus on finding vertices that have atleast one 0 mod p root .. that will dramatically increase the chance when I divide them out to the leading coefficient that what remains will be p or q with a multiple (or just p or q completely divided out) that fits inside the modulus. And you know.. that completes my work finally.. so tomorrow I should upload a near final version (minus optimizations) .. by the end of the week it will be optimized.. and then straight to diophantine equations to attack ECC.. because fuck them. Years of my work and people are saying AI did it... wtf, traitors. I'm neither stupid nor blind. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
