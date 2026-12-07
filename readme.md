@@ -21,6 +21,8 @@ Update: Slowly getting faster. Just been thinking about this intensely. I need t
 
 Update: Yea, let me fix the start modulus, which is mod_prime**mod_exp  ... I can just use an initial b-smooth/leftover, similar to what psieve does, but then do everything else the way I'm doing it here. I see it, very close now. 
 
+Update: Ok I got it.. can just remove that entire k_test loop..... let me see if I can upload it before I'm going for a run..
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
