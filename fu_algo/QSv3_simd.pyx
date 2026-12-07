@@ -29,12 +29,13 @@ import os
 from sympy.ntheory.residue_ntheory import jacobi_symbol
 from sympy import kronecker_symbol
 
+bslow=0
 
-vertice_interval_len=1000
+vertice_interval_len=10_000
 v2i_len=1000
 vertex_min_bits=15
 vertex_max_bits=20
-upper_bound=10_000_000
+upper_bound=100_000_000
 key=0                 #Define a custom modulus to factor
 keysize=150           #Generate a random modulus of specified bit length
 workers=1 #max amount of parallel processes to use
@@ -604,29 +605,59 @@ def find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2):
     return vertex_values,vertex_factors,vertex_k_list,complete_vertex_values
 
 def mark_interval_from_vertex(local_factors,n,u2interval,modulus,vertex_k,k_test,k_resmaps,fb_map2,r_resmaps,resmaps2,vertex_value1,sbase,complete_vertex_value):
-    u=0
-    while u < len(local_factors):
-        if local_factors[u][1] > 1:
-            print("not implemented yet")
-            sys.exit()
-        prime=local_factors[u][0]**local_factors[u][1]
-        ind=fb_map2[prime]
-      #  print("Marking: "+str(prime))
-        k=0
-        while k < prime:
-            try:
-                roots=r_resmaps[ind][(k+vertex_k)%prime]
-            except Exception as e:
-                dist=solve_lin_con(modulus**2,k-k_test,prime)
-                while dist < len(u2interval):
-                    u2interval[dist]=0
-                    dist+=prime
-            k+=1
-        u+=1
+    if bslow == 1:
+        u=0
+        while u < len(local_factors):
+            if local_factors[u][1] > 1:
+                print("not implemented yet")
+                sys.exit()
+            prime=local_factors[u][0]**local_factors[u][1]
+            ind=fb_map2[prime]
+       #  print("Marking: "+str(prime))
+            k=0
+            while k < prime:
+                try:
+                    roots=r_resmaps[ind][(k+vertex_k)%prime]
+                except Exception as e:
+                    dist=solve_lin_con(modulus**2,k-k_test,prime)
+                    while dist < len(u2interval):
+                        u2interval[dist]=0
+                        dist+=prime
+                k+=1
+            u+=1
+    else:
+        L = len(u2interval)
+        if L:
+            m2 = modulus * modulus
+            buf = (1 << L) - 1                        # every position starts as a survivor
+            u = 0
+            while u < len(local_factors):
+                if local_factors[u][1] > 1:
+                    print("not implemented yet")
+                    sys.exit()
+                prime = local_factors[u][0] ** local_factors[u][1]
+                ind = fb_map2[prime]
+                clearmask = 0
+                k = 0
+                while k < prime:
+                    if ((k + vertex_k) % prime) not in r_resmaps[ind]:   # == original try/except KeyError
+                        clearmask |= 1 << solve_lin_con(m2, k - k_test, prime)
+                    k += 1
+                if clearmask:
+                    keep = ((1 << prime) - 1) ^ clearmask
+                    block, blen = keep, prime         # tile the period-`prime` pattern across L bits
+                    while blen < L:
+                        block |= block << blen
+                        blen <<= 1
+                    buf &= block & ((1 << L) - 1)
+                u += 1
+            bits = np.unpackbits(np.frombuffer(buf.to_bytes((L + 7) // 8, "little"),
+                                           dtype=np.uint8), bitorder="little", count=L)
+            u2interval[:] = array.array("i", bits.astype(np.int32).tobytes())
 
 
     ##To do: This shit below actually ends up making things more difficult.. it will find solutions in Z.. but we need a valid solution within some modulus not in Z
-   # print("u2interval: "+str(u2interval[0:100]))
+    #print(str(local_factors)+" u2interval: "+str(u2interval[0:100]))
 #    u=0
 #    while u < len(sbase):
 #        prime=sbase[u]
@@ -684,6 +715,38 @@ def vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,mo
 
 
 
+def _first_common_index(interval_list, limit):
+    if limit <= 0 or not interval_list:
+        return None
+    pats = []
+    for row in interval_list:
+        bits = np.asarray(row, dtype=bool)
+        P = int.from_bytes(np.packbits(bits, bitorder="little").tobytes(), "little")
+        if P == 0:                       # an interval that is 0 everywhere -> no match
+            return None
+        pats.append((len(row), P))
+    start, B, cap = 0, 1 << 12, 1 << 20
+    while start < limit:
+        w = min(B, limit - start)
+        comb = (1 << w) - 1
+        for p, P in pats:
+            ph = start % p
+            tP = P if ph == 0 else ((P >> ph) | (P << (p - ph))) & ((1 << p) - 1)
+            block, blen = tP, p           # tile period-p mask to w bits
+            while blen < w:
+                block |= block << blen
+                blen <<= 1
+            comb &= block & ((1 << w) - 1)
+            if comb == 0:
+                break
+        if comb:
+            return start + ((comb & -comb).bit_length() - 1)
+        start += w
+        if B < cap:
+            B <<= 1
+    return None
+
+
 def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
     #  to do: I should be able to calculate a modular square root.....
     dupe_map={}
@@ -736,7 +799,10 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
 
                 interval_list=vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,k_test,modulus,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps,complete_vertex_values)
                # print("len(interval_list): "+str(len(interval_list)))
-
+                if len(interval_list)<threshold:
+                    print("[i]Didnt meet threshold, change parameters?")
+                    it2+=1
+                    continue
               #  i=0
               #  while i < len(interval_list):
               #      if vertex_values[i] < 10_000:
@@ -756,7 +822,12 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                     
                     period = math.lcm(*(len(row) for row in interval_list))
                     limit = min(period, upper_bound)
-                    matching_indices = [k for k in range(limit) if all(row[k % len(row)] == 1 for row in interval_list)]
+                    if bslow == 1:
+
+                        matching_indices = [k for k in range(limit) if all(row[k % len(row)] == 1 for row in interval_list)]
+                    else:
+                        _fci = _first_common_index(interval_list, limit)
+                        matching_indices = [] if _fci is None else [_fci]
                 #print(f"Combined cycle length: {period}")
                 if len(matching_indices)>0:
                     print("Indices where all cycles have 1: "+str(matching_indices)+" period: "+str(period))
@@ -832,6 +903,11 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
 
                                     ##TO DO: ONLY FOR DEBUGGING. DISABLE LATER.
                                     for item in vrlist[i][j+1]:
+                                        poly=[1,2*modulus,-n*start_k]
+                                        if evaluate(poly,item)%vrlist[i][j]!=0:
+                                            print("wrong root")
+                                            sys.exit()
+                                            
                                         if item not in res[l+1]:
                                #     if vrlist[i][j+1]!=res[l+1]:
                                             print("fatal error!!: "+str(vrlist[i][j+1])+" "+str(res[l+1]))
@@ -905,7 +981,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                         gcdtest=math.gcd(l,n)
                            # print(" rind: "+str(rind)+" l+vmod*rind: "+str(l+vmod*rind)+" gcdtest: "+str(gcdtest))
                         gcdtested_global+=1
-                        if gcdtest!=1 and gcdtest!=n and pval%n ==0:
+                        if gcdtest!=1 and gcdtest!=n:# and pval%n ==0:
                             print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" start_k: "+str(start_k))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
                             sys.exit()
 
