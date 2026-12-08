@@ -1,4 +1,4 @@
-I'm broke, to support me: http://ko-fi.com/sandboxescaper
+Im broke, to support me: http://ko-fi.com/sandboxescaper
 
 Note: This project is pro-lgbtq, so fck off haters.
 
@@ -18,6 +18,9 @@ To run: python3 run_qs.py -keysize 40 -base 50 -debug 0 -lin_size 10 -quad_size 
 Pronounced the fuck you algorithm
 
 Update: One of the big things still missing is utilizing the leading coefficient. Let me see.. I think simplicity wins, and I should probably just add a new dimension to my interval. Because that leading coefficient works as a divisor... so it has a high chance of pulling a solution outside the sieve region inside the sieve region. Furthermore, I think I should probably keep focusing on improving my chances of succesfully taking the GCD rather then focusing on getting a square discriminant in Z.... which is what psieve below already does. Let me add a second dimension for the leading interval.. after that I can continue to focus on improving it using bit operations. I'll ignore that until I'm happy with the shape of the algorithm... 
+
+Update: I think I settled on an approach. First get an initial modulus with singular roots. Then add another dimension representing the leading coefficients. Then sieve that interval using quadratic residues like psieve does. There's probably some bit math so that I can only focus on the columns that are valid inside what is currently called vmod in the PoC. I'll worry about optimizations next though. First get the structure right. I just need to blaze past psieve into 200 bit+ territory and I can start making noise about my work and prevent this shit that people are trying to pull. I'm certain I can pivot quickly into diophantine equations aswell... because thats literally what I'm doing right now already.. solving a very particular diophantine equation representing semi-primes. I'm not going to be written out of history this trivially. Not without a fight till the bitter end.
+
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
