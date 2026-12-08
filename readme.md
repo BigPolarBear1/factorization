@@ -17,15 +17,7 @@ To run: python3 run_qs.py -keysize 40 -base 50 -debug 0 -lin_size 10 -quad_size 
 
 Pronounced the fuck you algorithm
 
-Update: This is still missing one thing. So it calculates a correct root inside  vmod now. Which steeply increases the chance taking the gcd will work. But I need to figure out how to divide out that residue because its going to be some multiple of either p or q.. but the problem is that that multiple can be much larger then vmod so that needs to get divided out.. let me do some thinking when I get back from my run. I dont just want to be sieving for a square discriminant because in essense thats what psieve below already does... I want to solve this using residues.. 
-
-Update: In the final chapter in the paper I gave an example where k = 3240 and thus divisible by the modulus. So we could just make it non-monic by moving the modulus into the leading coefficient.. I wonder if it is as simple as that... hmm. I'll go for a run and experiment when I'm back.
-
-Update: OOOOOOOOOOOOOOOOOOOOOOOOOOOOOH. Oh yea that is it. Let me fix my PoC either tonight or tomorrow. So that example in the final chapter of the paper where k = 3240 and where we can move some multiple of 9 as leading coefficient.. That's very predictable when we can do that. I know exactly where to go from here. God damnit. Better late then never.
-
-Update: A 0 mod p root can be divided out using the leading coefficient.... thats probably the final key I needed.. I'll upload a first attempt tomorrow... it's time to finish this.. I have no sympathy for the assholes trying to write me out of history like this, not after they literally gaslighted me for years as insane. Congrats shitheads, you all know what you did, and fuck everyone else for staying silent.
-
-Update: I just had this thought.. I should probably focus on finding vertices that have atleast one 0 mod p root .. that will dramatically increase the chance when I divide them out to the leading coefficient that what remains will be p or q with a multiple (or just p or q completely divided out) that fits inside the modulus. And you know.. that completes my work finally.. so tomorrow I should upload a near final version (minus optimizations) .. by the end of the week it will be optimized.. and then straight to diophantine equations to attack ECC.. because fuck them. Years of my work and people are saying AI did it... wtf, traitors. I'm neither stupid nor blind. 
+Update: One of the big things still missing is utilizing the leading coefficient. Let me see.. I think simplicity wins, and I should probably just add a new dimension to my interval. Because that leading coefficient works as a divisor... so it has a high chance of pulling a solution outside the sieve region inside the sieve region. Furthermore, I think I should probably keep focusing on improving my chances of succesfully taking the GCD rather then focusing on getting a square discriminant in Z.... which is what psieve below already does. Let me add a second dimension for the leading interval.. after that I can continue to focus on improving it using bit operations. I'll ignore that until I'm happy with the shape of the algorithm... 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
