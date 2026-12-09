@@ -21,6 +21,8 @@ Pronounced the fuck you algorithm
 
 Update: Actually, I've decided to shrink vmod and add a leading coefficient instead. Now this can be sieved as well and I believe sieving this leading coefficient is much stronger then increasing start_k ... because the leading coefficient is a divisor and division is stronger then any type of addition................ easy. Lets go. Just optimization work now.. I got this. 
 
+Update: Making quick strides of progress now. Now next sieve_leading() needs to be turned into an actual interval sieve... I see how this will work... and since vmod is a submodulus of a larger period, we should be able to sieve this fairly efficiently. Let me think how to do this.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
