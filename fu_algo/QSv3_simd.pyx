@@ -34,8 +34,8 @@ bslow=1
 vertice_interval_len=10_000
 vertex_min_bits=10
 vertex_max_bits=15
-threshold=12
-upper_bound=10000
+threshold=14
+upper_bound=1000000
 key=0                 #Define a custom modulus to factor
 keysize=150           #Generate a random modulus of specified bit length
 workers=1 #max amount of parallel processes to use
@@ -847,7 +847,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                    # print("best_index: "+str(best_index)+" tlist: "+str(len(tlist))+" start_k: "+str(start_k))
 
                 fail123=sieve_leading(start_k,modulus,sbase,n)
-                print("fail: "+str(fail123))
+              #  print("fail: "+str(fail123))
                 if fail123 == 0: #to do: Need to build a sieve interval...............
                     it+=1
                     continue
