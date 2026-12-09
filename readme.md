@@ -15,11 +15,11 @@ I'll be doing a rewrite of the paper in the coming weeks as my work is nearing c
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
-To run: python3 run_qs.py -keysize 40 -base 50 -debug 0 -lin_size 10 -quad_size 1
+To run: python3 run_qs.py -keysize 30 -base 100 -debug 0 -lin_size 10 -quad_size 1
 
 Pronounced the fuck you algorithm
 
-Update: Going to do one major rewrite. Because this isn't entirely the right way to do it. What I need to do is psieve, but rather then just feeding it a single leftover .. we need to adapt how this uses multiple of these "vertices". That should make that quite a bit stronger... these vertices, its basically just that leading coefficient on the discriminant. So using multiple vertices.. I can basically add an extra dimension to what psieve below is doing.. I see it.. now time to move on it and finish this. Starting to lose my mind being stuck in this fucking attic room, broke and my father in the ICU for months. People know what they are doing. Its funny because I told the FBI in january of 2024 that I was working on this. People acting like I'm doing irresponsible disclosure when I wasn't given any other fucking choice. I swear, if someone from China where to reach out with a job offer right now, I would go, because thats how fucking fed up I am of being treated this way.
+Update: Actually, I've decided to shrink vmod and add a leading coefficient instead. Now this can be sieved as well and I believe sieving this leading coefficient is much stronger then increasing start_k ... because the leading coefficient is a divisor and division is stronger then any type of addition................ easy. Lets go. Just optimization work now.. I got this. 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
