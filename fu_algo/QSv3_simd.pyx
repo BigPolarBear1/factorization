@@ -760,14 +760,14 @@ def sieve_leading(start_k,modulus,sbase,n):
         if modulus%prime ==0 or start_k%prime ==0:
             i+=1
             continue
-        a=0
-        while a < prime:
-            s=solve_lin_con(a,start_k,prime) 
-            poly=[a,2*modulus,-n*((s)%prime)]
-            r=find_roots_poly(poly,prime)
+    #    a=0
+        #while a < prime:
+        #s=solve_lin_con(a,start_k,prime) 
+        poly=[1,2*modulus,-n*((start_k)%prime)]
+        r=find_roots_poly(poly,prime)
           #  print("prime: "+str(prime)+" r: "+str(r)+" a: "+str(a))
-            if len(r)==0:
-                return 0
+        if len(r)==0:
+            return 0
            # s=solve_lin_con(a,start_k,prime) 
           #  if jacobi((2*modulus)**2+4*n*start_k*a,prime)==-1:
              #   a1=a
@@ -777,7 +777,7 @@ def sieve_leading(start_k,modulus,sbase,n):
                 #    a1+=prime
 
 
-            a+=1
+            #a+=1
         i+=1
 
     return 1
@@ -853,6 +853,8 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                     continue
                 leading=1
                 while leading < 100: ###Note: This can be sieved
+                    vmod=1
+                    done=0
                     vrlist=[]
                     vk_ind=0
                     while vk_ind < len(interval_list):
@@ -861,15 +863,20 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                         local_factors=vertex_factors[vind]
                         vertex_k=vertex_k_list[vind]
                         vertex_value1=vertex_values[vind]
-                        vrlist.append([])
+                     #   vrlist.append([])
                         u=0
                         while u < len(local_factors):
                             
                             ###To do: Wont work if exponent > 2
                             prime=local_factors[u][0]**local_factors[u][1]
+                            if vmod%prime ==0:
+                                u+=1
+                                continue
+                            
                             if leading%prime ==0:
                                 u+=1
                                 continue
+                            vmod*=prime
                             s=solve_lin_con(leading,start_k,prime) 
                             roots=find_roots_poly([leading,2*modulus,-n*s],prime)
                          ##   der=get_derivative([1,2*modulus,-n*start_k])
@@ -891,56 +898,23 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                                 #    print("wtf")
                                 ##To do: Only one of these roots should be valid.. fix this before implementing multiple vertices
      
-                            vrlist[-1].extend([prime,vertex_points])
+                            vrlist.extend([prime,vertex_points])
+                            if vmod > n**0.6:
+                                done=1
+                                break
                             u+=1
+                        if done ==1:
+                            break
                         vk_ind+=1
 
 
-
+                  #  print(vrlist)
                 
 
 
-                    vmod=1
+                   # vmod=1
 
-                  #  print("r1mod: "+str(r1mod))
-                    done=0
-                    res=[]
-                    i=0
-                    while i < len(vrlist):
-                        j=0
-                        while j < len(vrlist[i]):
-                            found=0
-                            l=0
-                            while l < len(res):
-                                if vrlist[i][j] == res[l]:
-
-                            ##TO DO: ONLY FOR DEBUGGING. DISABLE LATER.
-                                    for item in vrlist[i][j+1]:
-                                        s=solve_lin_con(leading,start_k,vrlist[i][j]) 
-                                      #  div=modinv(leading,vrlist[i][j])
-                                        poly=[leading,2*modulus,-n*s]
-                                        if evaluate(poly,item)%vrlist[i][j]!=0:
-                                            print("wrong root")
-                                            sys.exit()
-                                            
-                                        if item not in res[l+1]:
-                               #     if vrlist[i][j+1]!=res[l+1]:
-                                            print("fatal error!!: "+str(vrlist[i][j+1])+" "+str(res[l+1]))
-                                            sys.exit()
-                                    found=1
-                                    break
-                                l+=2
-                            if found == 0:
-                                vmod*=vrlist[i][j]
-                                res.extend([vrlist[i][j],vrlist[i][j+1]])
-                                if vmod > n**0.5:##**2:
-                                    done = 1
-                                    break  
-
-                            j+=2
-                        if done == 1:
-                            break
-                        i+=1
+       
                     disc=modulus**2+n*start_k
                     #if leading == 90 and start_k == 3240:
                        # print(res)
@@ -951,7 +925,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                 #    print("vmod: "+str(vmod))
                   #  print("res: "+str(res))
                   #  sys.exit()
-                    vmod_res=get_partials(vmod,res)
+                    vmod_res=get_partials(vmod,vrlist)
                     enum=[]
                     i=0
                     while i < len(vmod_res):
