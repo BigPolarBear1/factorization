@@ -160,7 +160,7 @@ def gcd(a,b): # Euclid's algorithm ##
         return gcd(b,a)
 
 def launch(n,primeslist,primeslist2):
-    sbase=copy.deepcopy(primeslist[0:20])
+    sbase=copy.deepcopy(primeslist[0:30])
   #  print("sbase: "+str(sbase)+" primeslist: "+str(primeslist))
     print("[i]Building psieve Residue Map (to do: some duplication here from merging two algos, fix later)")
     resmaps,resmaps2,k_resmaps,r_resmaps=build_residues(sbase,n,primeslist)
@@ -751,6 +751,37 @@ def _first_common_index(interval_list, limit, lower=0):     # ← add lower=0
             B <<= 1
     return None
 
+def sieve_leading(start_k,modulus,sbase,n):
+    
+    interval=array.array("i",[1]*10_000)
+    i=0
+    while i < len(sbase):
+        prime=sbase[i]
+        if modulus%prime ==0 or start_k%prime ==0:
+            i+=1
+            continue
+        a=0
+        while a < prime:
+            s=solve_lin_con(a,start_k,prime) 
+            poly=[a,2*modulus,-n*((s)%prime)]
+            r=find_roots_poly(poly,prime)
+          #  print("prime: "+str(prime)+" r: "+str(r)+" a: "+str(a))
+            if len(r)==0:
+                return 0
+           # s=solve_lin_con(a,start_k,prime) 
+          #  if jacobi((2*modulus)**2+4*n*start_k*a,prime)==-1:
+             #   a1=a
+             #   while a1 < len(interval):
+            #        interval[a1]=0
+#
+                #    a1+=prime
+
+
+            a+=1
+        i+=1
+
+    return 1
+
 
 
 def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
@@ -767,7 +798,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
         optimal_exp=math.log(math.isqrt(n),mod_prime)
         mod_exp=1#math.floor(optimal_exp)
         print("[i]Trying prime: "+str(mod_prime))
-        while mod_exp <20:
+        while mod_exp <100:
             
        # while mod_exp < 5:
            # modulus=mod_prime**mod_exp
@@ -814,6 +845,12 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                     it+=1
                     continue
                    # print("best_index: "+str(best_index)+" tlist: "+str(len(tlist))+" start_k: "+str(start_k))
+
+                fail123=sieve_leading(start_k,modulus,sbase,n)
+                print("fail: "+str(fail123))
+                if fail123 == 0: #to do: Need to build a sieve interval...............
+                    it+=1
+                    continue
                 leading=1
                 while leading < 100: ###Note: This can be sieved
                     vrlist=[]
@@ -939,7 +976,9 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
 
                         gcdtested_global+=1
                         if gcdtest!=1 and gcdtest!=n and pval%n ==0:
+                          #  print("testinterval: "+str(testinterval[leading]))
                             print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" pval%vmod "+str(pval%vmod)+" start_k: "+str(start_k)+" vmod: "+str(vmod)+" leading: "+str(leading)+" k/a: "+str((s)%vmod))#+" disc: "+str(disc**0.5))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                         #   print("interval: "+str(testinterval))
                             sys.exit()
 
                     leading+=1
