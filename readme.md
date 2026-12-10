@@ -23,6 +23,8 @@ Update: Actually, I've decided to shrink vmod and add a leading coefficient inst
 
 Update: Making quick strides of progress now. Now next sieve_leading() needs to be turned into an actual interval sieve... I see how this will work... and since vmod is a submodulus of a larger period, we should be able to sieve this fairly efficiently. Let me think how to do this.
 
+Update: Lattice sieving... thats exactly what needs to be done.... RIP shitheads. Come kill me then if you want me to stop. I'm finishing this, dead or alive. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
