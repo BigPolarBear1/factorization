@@ -12,6 +12,7 @@ https://github.com/basilegithub/General-number-field-sieve-Python
 
 #### Paper
 I'll be doing a rewrite of the paper in the coming weeks as my work is nearing completion now...
+All the math was researched without AI. I only used AI to optimize parts of my code (mainly things like bit packed sieving) because nobody will take my work serious unless I show them a PoC factoring large keys and Im broke and out of time.
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
