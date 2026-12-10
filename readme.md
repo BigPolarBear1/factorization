@@ -20,7 +20,7 @@ To run: python3 run_qs.py -keysize 30 -base 100 -debug 0 -lin_size 10 -quad_size
 
 Pronounced the fuck you algorithm
 
-Update:  Going to do a full rewrite. My findings is that this way of setting it up isn't getting that boost that psieve did. Even psieve_old was much faster and barely optimized. But I do think the multiple vertice/left-over approach combined with latttice sieving is correct. I just need to merge both ideas the proper way. Give me a few days... getting very close now.
+Update:  Going to do a full rewrite. My findings is that this way of setting it up isn't getting that boost that psieve did. Even psieve_old was much faster and barely optimized. But I do think the multiple vertice/left-over approach combined with latttice sieving is correct. I just need to merge both ideas the proper way. Give me a few days... getting very close now...
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
