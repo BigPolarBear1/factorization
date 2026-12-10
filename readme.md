@@ -22,6 +22,8 @@ Pronounced the fuck you algorithm
 
 Update:  Going to do a full rewrite. My findings is that this way of setting it up isn't getting that boost that psieve did. Even psieve_old was much faster and barely optimized. But I do think the multiple vertice/left-over approach combined with latttice sieving is correct. I just need to merge both ideas the proper way. Give me a few days... getting very close now...
 
+Also it doesn't matter if they restrict AI. I'll just write the skeleton myself because I fucking invented all this math.. and add things like bit sieving and lattice sieving using weaker models. It literally doesn't change a thing for me. Assholes. Cope harder losers. Few days, watch what will happen with my next upload now that I've zeroed in on what to do.. and after that hard pivot into DLP and diophantine equations...
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
