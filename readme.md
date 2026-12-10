@@ -24,6 +24,8 @@ Update:  Going to do a full rewrite. My findings is that this way of setting it 
 
 Also it doesn't matter if they restrict AI. I'll just write the skeleton myself because I fucking invented all this math.. and add things like bit sieving and lattice sieving using weaker models. It literally doesn't change a thing for me. Assholes. Cope harder losers. Few days, watch what will happen with my next upload now that I've zeroed in on what to do.. and after that hard pivot into DLP and diophantine equations...
 
+Update: Going for a run.. will upload something either later tonight or tomorrow. Just merging both ideas from psieve and this one.... some weird shit though, 2 days ago some car was acting weird again stopping in the middle of the road while I was running only continueing when more cars showed up.. might have been that same fcker who did that same shit some weeks back. Might be someone looking for trouble. Might be hypervigilance on my part as well. Just stressful man. Almost holidays... bunch of family members who will come over too.. if people are willfully putting my family in danger.. I swear.. I will be on the first plane to China and ask them to do what my own country obviously is failing to do.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
