@@ -28,6 +28,8 @@ Update: Lattice sieving... thats exactly what needs to be done.... RIP shitheads
 
 Update: Added some lattice sieving. Next I need to make sure the discriminant is as small as possible... the same way psieve does it, because now its always larger then N.. and then I need to paralize everything.. now its just doing one coefficient at a time.. but using these vertices like I am, and not being restricted to a single leftover, I can make this much more powerful then psieve below.
 
+Update: Got rid of that mod_prime**mod_exp ... it now just iterates discriminant roots (basically the binomial term from the paper) .. and now for the coup de grace.. modify the existing interval so it adds another dimension for these roots and then just keep sieving where the discriminants are smallest. This can be super optimized.. more then psieve.. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>

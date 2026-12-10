@@ -33,13 +33,13 @@ from sympy import kronecker_symbol
 bslow=0   # 0 = lattice sieve (new); 1 = old slow reference, for verification
 g_verify=0   # 1 = cross-check every lattice result against the slow scan (assert equal)
 g_verify_roots=0   # 1 = assert quad_roots matches find_roots_poly (as a set) on every call
-psieve_chunk=2^16   # 0 = full-region survivor list (current); >0 = chunked early-exit, this many 64-bit words per chunk
+psieve_chunk=0#2^16   # 0 = full-region survivor list (current); >0 = chunked early-exit, this many 64-bit words per chunk
 
 vertice_interval_len=10_000
-vertex_min_bits=10
-vertex_max_bits=15
-threshold=14
-upper_bound=10_000_000
+vertex_min_bits=15
+vertex_max_bits=20
+threshold=16
+upper_bound=1_000_000
 key=0                 #Define a custom modulus to factor
 keysize=150           #Generate a random modulus of specified bit length
 workers=1 #max amount of parallel processes to use
@@ -164,7 +164,7 @@ def gcd(a,b): # Euclid's algorithm ##
         return gcd(b,a)
 
 def launch(n,primeslist,primeslist2):
-    sbase=copy.deepcopy(primeslist[0:30])
+    sbase=copy.deepcopy(primeslist[0:20])
   #  print("sbase: "+str(sbase)+" primeslist: "+str(primeslist))
     print("[i]Building psieve Residue Map (to do: some duplication here from merging two algos, fix later)")
     resmaps,resmaps2,k_resmaps,r_resmaps=build_residues(sbase,n,primeslist)
@@ -439,54 +439,6 @@ def quad_roots(f, p):
             print("QUAD_ROOTS MISMATCH f=%r p=%d got=%r ref=%r" % (f, p, res, ref)); sys.exit(1)
     return res
 
-def calculate_modulus_root(n,prime_ind,mod_exp,sbase,k_test,resmaps,resmaps2,co,co2):
-    prime=sbase[prime_ind]
-    colist=resmaps[prime_ind][k_test%prime][1]
-    colist2=resmaps2[prime_ind][k_test%prime][1]
-    modulus=prime**mod_exp
-
-    exponent=mod_exp
-    co2_res=[]
-    modr=[]
-    col=[]
-
-   # co2=[]
-   # r2=[]
-    j=0
-    while j < len(colist2):
-        if colist2[j]==co%(prime):
-            if colist[j] not in co2_res:
-                co2_res.append(colist[j])
-        j+=1
-    if len(co2_res) == 0:
-       # print("wtf should never happen")
-        #sys.exit()
-        return -1,col
-       # fail_glob=1
-       # break
-                
-    i=0
-    while i < len(co2_res):      
-        c=co2_res[i]   
-        r=-1
-
-        roots=quad_roots([1,co,-n*k_test],prime)
-
-        for r1 in roots:
-            r1=lift_root2([1,co,-n*k_test],r1,prime,exponent)
-
-            if evaluate([1,-c,n*k_test],r1)%prime==0:
-                if r1 != 0:
-      
-                    col.append(c)
-                    modr.append(r1)
-
-                  #  if co2 == 1772:
-                  #      print("c: "+str(c)+" roots: "+str(roots)+" co2_res: "+str(co2_res)+" r: "+str(r))
-        i+=1
-    return modr,col
-
-
 def factorise_fast_quads(value,factor_base,k):
     factors = set()
     square_factors=[]
@@ -675,7 +627,7 @@ def mark_interval_from_vertex(local_factors,n,u2interval,vertex_k,k_resmaps,fb_m
             k=0
             while k < prime:
                 try:
-                    roots=r_resmaps[ind][(k+vertex_k)%prime]
+                    roots=r_resmaps[ind][(vertex_k-k)%prime]
                 except Exception as e:
                  #   print("prime: "+str(prime)+" k+vertex_k "+str((k+vertex_k)%prime)+" vertex_k: "+str(vertex_k%prime))
                     #dist=solve_lin_con(modulus**2,k-k_test,prime)
@@ -810,7 +762,7 @@ def _first_common_index(interval_list, limit, lower=0):     # ← add lower=0
 
 def sieve_leading(start_k,modulus,sbase,n):
     
-    interval=array.array("i",[1]*10_000)
+  # interval=array.array("i",[1]*10_000)
     i=0
     while i < len(sbase):
         prime=sbase[i]
@@ -820,9 +772,9 @@ def sieve_leading(start_k,modulus,sbase,n):
     #    a=0
         #while a < prime:
         #s=solve_lin_con(a,start_k,prime) 
-        poly=[1,2*modulus,-n*((start_k)%prime)]
+        poly=[1,-2*modulus,n*((start_k)%prime)]
         r=find_roots_poly(poly,prime)
-          #  print("prime: "+str(prime)+" r: "+str(r)+" a: "+str(a))
+       # print("prime: "+str(prime)+" r: "+str(r))#+" a: "+str(a))
         if len(r)==0:
             return 0
            # s=solve_lin_con(a,start_k,prime) 
@@ -859,7 +811,7 @@ def vertices_to_constraints(vertex_factors,vertex_k_list,fb_map2,keyset):
             prime=local_factors[u][0]
             ks=keyset[fb_map2[prime]]
             vk=vertex_k % prime
-            constraints.append(ks[vk:]+ks[:vk])   # rotate so pattern[k]=ks[(k+vk)%prime]
+            constraints.append(ks[vk::-1]+ks[:vk:-1])   # pattern[k]=ks[(vertex_k-k)%prime] (matches bslow=1 slow path)
             u+=1
         vk_ind+=1
     return constraints
@@ -880,110 +832,103 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
     gcdtested_global=0
     gcdtested_global2=0
     debug_seen=[]
+    optimal_coeff=math.isqrt(n)
+    
     mpind=0
-    while mpind < len(lbase):
-        mod_prime=lbase[mpind]
-        optimal_exp=math.log(math.isqrt(n),mod_prime)
-        mod_exp=1#math.floor(optimal_exp)
-        print("[i]Trying prime: "+str(mod_prime))
-        while mod_exp <100:
-            
-       # while mod_exp < 5:
-           # modulus=mod_prime**mod_exp
-       
-     #   mod_exp=1
-            modulus=mod_prime**mod_exp
-        
-            vertex_values,vertex_factors,vertex_k_list,complete_vertex_values=find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2)
+    while mpind < 10_000:
+      #  mod_prime=lbase[mpind]
+        modulus=optimal_coeff+mpind    
+        print("[i]Trying discriminant root: "+str(modulus))
+        vertex_values,vertex_factors,vertex_k_list,complete_vertex_values=find_vertices(lbase,n,threshold,modulus,k_resmaps,fb_map2)
 
 
 
-            if len(vertex_values)<threshold:
-                mpind+=1
-                continue
-            if bslow == 1:
+        if len(vertex_values)<threshold:
+            mpind+=1
+            continue
+        if bslow == 1:
                 ## --- OLD path: combined per-vertex big-int patterns + slow scan (reference) ---
-                constraints=vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps,complete_vertex_values)
-            else:
+            constraints=vertices_to_intervals(vertex_values,vertex_factors,vertex_k_list,n,resmaps2,sbase,k_resmaps,fb_map2,r_resmaps,complete_vertex_values)
+        else:
                 ## --- NEW: per-prime patterns straight from keyset (no big-int / unpack) ---
-                constraints=vertices_to_constraints(vertex_factors,vertex_k_list,fb_map2,keyset)
+            constraints=vertices_to_constraints(vertex_factors,vertex_k_list,fb_map2,keyset)
 
-            if not constraints or any(len(row) == 0 for row in constraints):
-                _chunks = []
-            else:
-                period = math.lcm(*(len(row) for row in constraints))
-                limit = min(period, upper_bound)
-                if bslow == 1:
-                    matching_indices = [k for k in range(limit) if all(row[k % len(row)] == 1 for row in constraints)]
-                    if len(matching_indices) > 0 and matching_indices != [0]:
-                        print("Indices where all cycles have 1: " + str(matching_indices) + " period: " + str(period))
-                    _chunks = [matching_indices]
-                elif psieve_chunk > 0:
+        if not constraints or any(len(row) == 0 for row in constraints):
+            _chunks = []
+        else:
+            period = math.lcm(*(len(row) for row in constraints))
+            limit = min(period, upper_bound)
+            if bslow == 1:
+                matching_indices = [k for k in range(limit) if all(row[k % len(row)] == 1 for row in constraints)]
+                if len(matching_indices) > 0 and matching_indices != [0]:
+                    print("Indices where all cycles have 1: " + str(matching_indices) + " period: " + str(period))
+                _chunks = [matching_indices]
+            elif psieve_chunk > 0:
                     ## chunked early-exit: stream survivors over [0,limit) in psieve_chunk-word
                     ## chunks; the start_k loop below sys.exit on a hit, so later chunks are
                     ## never computed (and the bitmap never exceeds one chunk).
-                    _chunks = latsieve.region_survivors_chunked(constraints, limit, psieve_chunk)
-                else:
-                    matching_indices = latsieve.region_survivors(constraints, 0, limit).tolist()
-                    if g_verify:
-                        _ref = [k for k in range(limit) if all(row[k % len(row)] == 1 for row in constraints)]
-                        if matching_indices != _ref:
-                            print('LATTICE MISMATCH len(lat)=%d len(ref)=%d limit=%d' % (len(matching_indices), len(_ref), limit)); sys.exit(1)
-                    if len(matching_indices) > 0 and matching_indices != [0]:
-                        print("Indices where all cycles have 1: " + str(matching_indices) + " period: " + str(period))
-                    _chunks = [matching_indices]
-            for tlist in _chunks:
-                if not isinstance(tlist, list):
-                    tlist = tlist.tolist()
-                it=0
-                while it < len(tlist):
+                _chunks = latsieve.region_survivors_chunked(constraints, limit, psieve_chunk)
+            else:
+                matching_indices = latsieve.region_survivors(constraints, 0, limit).tolist()
+                if g_verify:
+                    _ref = [k for k in range(limit) if all(row[k % len(row)] == 1 for row in constraints)]
+                    if matching_indices != _ref:
+                        print('LATTICE MISMATCH len(lat)=%d len(ref)=%d limit=%d' % (len(matching_indices), len(_ref), limit)); sys.exit(1)
+                if len(matching_indices) > 0 and matching_indices != [0]:
+                    print("Indices where all cycles have 1: " + str(matching_indices) + " period: " + str(period))
+                _chunks = [matching_indices]
+        for tlist in _chunks:
+            if not isinstance(tlist, list):
+                tlist = tlist.tolist()
+            it=0
+            while it < len(tlist):
                        # counts = [sum(col) for col in zip(*interval_list)]
                #best_index = tlist[it]#max(range(len(counts)), key=counts.__getitem__)
-                    start_k=tlist[it]#((k_test)+(modulus**2)*best_index)#%(modulus*vertex_value1) 
-                    if start_k == 0:
-                        it+=1
-                        continue
+                start_k=tlist[it]#((k_test)+(modulus**2)*best_index)#%(modulus*vertex_value1) 
+                if start_k == 0:
+                    it+=1
+                    continue
                        # print("best_index: "+str(best_index)+" tlist: "+str(len(tlist))+" start_k: "+str(start_k))
 
-                    fail123=sieve_leading(start_k,modulus,sbase,n)
-                  #  print("fail: "+str(fail123))
-                    if fail123 == 0: #to do: Need to build a sieve interval...............
-                        it+=1
-                        continue
-                    leading=1
-                    while leading < 100: ###Note: This can be sieved
-                        vmod=1
-                        done=0
-                        vrlist=[]
-                        vk_ind=0
-                        while vk_ind < len(vertex_values):
+                fail123=sieve_leading(start_k,modulus,sbase,n)
+                   # print("fail: "+str(fail123))
+                if fail123 == 0: #to do: Need to build a sieve interval...............
+                    it+=1
+                    continue
+                leading=1
+                while leading < 1000: ###Note: This can be sieved
+                    vmod=1
+                    done=0
+                    vrlist=[]
+                    vk_ind=0
+                    while vk_ind < len(vertex_values):
 
-                            vind=vk_ind#matching_list_indices[vk_ind]
-                            local_factors=vertex_factors[vind]
-                            vertex_k=vertex_k_list[vind]
-                            vertex_value1=vertex_values[vind]
+                        vind=vk_ind#matching_list_indices[vk_ind]
+                        local_factors=vertex_factors[vind]
+                        vertex_k=vertex_k_list[vind]
+                        vertex_value1=vertex_values[vind]
                          #   vrlist.append([])
-                            u=0
-                            while u < len(local_factors):
+                        u=0
+                        while u < len(local_factors):
                             
-                                ###To do: Wont work if exponent > 2
-                                prime=local_factors[u][0]**local_factors[u][1]
-                                if vmod%prime ==0:
-                                    u+=1
-                                    continue
+                            ###To do: Wont work if exponent > 2
+                            prime=local_factors[u][0]**local_factors[u][1]
+                            if vmod%prime ==0:
+                                u+=1
+                                continue
                             
-                                if leading%prime ==0:
-                                    u+=1
-                                    continue
-                                vmod*=prime
-                                s=solve_lin_con(leading,start_k,prime) 
-                                roots=quad_roots([leading,2*modulus,-n*s],prime)
+                            if leading%prime ==0:
+                                u+=1
+                                continue
+                            vmod*=prime
+                            s=solve_lin_con(leading,start_k,prime) 
+                            roots=quad_roots([leading,-2*modulus,n*s],prime)
                              ##   der=get_derivative([1,2*modulus,-n*start_k])
                             ##    v0=[1,-2*modulus,n*vertex_k]
                           ##      froots=[]
-                                vertex_points=[]
+                            vertex_points=[]
                                 
-                                for ro in roots:
+                            for ro in roots:
                             #TO DO: Observation: This should always be the same as the residues in roots... because otherwise it wouldn't have passed sieving
                                    ## co2=evaluate(der,ro)
                                   ##  v1=[1,-co2,n*(start_k+vertex_k)]
@@ -992,19 +937,19 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                                    ## if len(v0_r)!=1 or len(v1_r)!=1:
                                    #     print("fatal")
                                    #     #print("co2: "+str(co2%prime)+" prime: "+str(prime)+" v0_r: "+str(v0_r)+" v1_r: "+str(v1_r)+" roots: "+str(roots))#+" v1_r-v0_r: "+str((v1_r[0]-v0_r[0])%prime)+" roots: "+str(roots))
-                                    vertex_points.append((ro)%prime)
+                                vertex_points.append((ro)%prime)
                                     #if (v1_r[0]-v0_r[0])%prime not in roots:
                                     #    print("wtf")
                                     ##To do: Only one of these roots should be valid.. fix this before implementing multiple vertices
      
-                                vrlist.extend([prime,vertex_points])
-                                if vmod > n**0.6:
-                                    done=1
-                                    break
-                                u+=1
-                            if done ==1:
+                            vrlist.extend([prime,vertex_points])
+                            if vmod > n**0.6:
+                                done=1
                                 break
-                            vk_ind+=1
+                            u+=1
+                        if done ==1:
+                            break
+                        vk_ind+=1
 
 
                       #  print(vrlist)
@@ -1014,7 +959,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                        # vmod=1
 
        
-                        disc=modulus**2+n*start_k
+                    disc=modulus**2-n*start_k
                         #if leading == 90 and start_k == 3240:
                            # print(res)
                               #  print(l)
@@ -1024,42 +969,42 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                     #    print("vmod: "+str(vmod))
                       #  print("res: "+str(res))
                       #  sys.exit()
-                        vmod_res=get_partials(vmod,vrlist)
-                        enum=[]
-                        i=0
-                        while i < len(vmod_res):
+                    vmod_res=get_partials(vmod,vrlist)
+                    enum=[]
+                    i=0
+                    while i < len(vmod_res):
                         
-                            enum.append(vmod_res[i+1])
-                            i+=2
-                        for idx in enumerated_product(*enum):
-                            l=0
-                            i=0
-                            while i < len(idx):
-                                ind=idx[i]
-                                l+=enum[i][ind]
-                                i+=1
-                            l%=vmod
+                        enum.append(vmod_res[i+1])
+                        i+=2
+                    for idx in enumerated_product(*enum):
+                        l=0
+                        i=0
+                        while i < len(idx):
+                            ind=idx[i]
+                            l+=enum[i][ind]
+                            i+=1
+                        l%=vmod
 
                         
                            # div=modinv(leading,vmod)
-                            s=solve_lin_con(leading,start_k,vmod) 
-                            poly=[leading,2*modulus,-n*((s)%vmod)]
-                            pval=evaluate(poly,l)
-                            gcdtest=math.gcd(l,n)
+                        s=solve_lin_con(leading,start_k,vmod) 
+                        poly=[leading,-2*modulus,n*((s)%vmod)]
+                        pval=evaluate(poly,l)
+                        gcdtest=math.gcd(l,n)
 
-                            gcdtested_global+=1
-                            if gcdtest!=1 and gcdtest!=n and pval%n ==0:
+                        gcdtested_global+=1
+                        if gcdtest!=1 and gcdtest!=n and pval%n ==0:
                               #  print("testinterval: "+str(testinterval[leading]))
-                                print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" pval%vmod "+str(pval%vmod)+" start_k: "+str(start_k)+" vmod: "+str(vmod)+" leading: "+str(leading)+" k/a: "+str((s)%vmod))#+" disc: "+str(disc**0.5))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
+                            print("Factors of "+str(n)+" are: "+str(gcdtest)+" and "+str(n//gcdtest)+" root: "+str(l)+" gcdtested_global: "+str(gcdtested_global)+" pval: "+str(pval)+" pval%n: "+str(pval%n)+" pval%vmod "+str(pval%vmod)+" start_k: "+str(start_k)+" vmod: "+str(vmod)+" leading: "+str(leading)+" k/a: "+str((s)%vmod))#+" disc: "+str(disc**0.5))#+" root//gcdtest: "+str(candidate2//gcdtest)+" rind: "+str(rind)+" r1mod: "+str(r1mod)+" candidate: "+str(candidate)+" gcdtested_global: "+str(gcdtested_global)+" u2: "+str(u2)+" pval: "+str(pval)+" vertex_k: "+str(vertex_k)+" start_k: "+str(start_k))#+" new_k: "+str(start_k)+" disc: "+str(disc)+" u2: "+str(u2)+" b: "+str(co2)+" gcdtested_global: "+str(gcdtested_global)+" fpval: "+str(fpval)+" rr2%modulus: "+str(rr2)+" r1: "+str(r1)+" root_dist: "+str(root_dist))
                              #   print("interval: "+str(testinterval))
-                                sys.exit()
+                            sys.exit()
 
-                        leading+=1
+                    leading+=1
 
 
-                    it+=1
+                it+=1
   
-            mod_exp+=1
+  
 
         mpind+=1
     return
