@@ -23,6 +23,8 @@ Update: Actually, I've decided to shrink vmod and add a leading coefficient inst
 
 Update: Making quick strides of progress now. Now next sieve_leading() needs to be turned into an actual interval sieve... I see how this will work... and since vmod is a submodulus of a larger period, we should be able to sieve this fairly efficiently. Let me think how to do this.
 
+Update: Added lattice sieving.. now I need to flip some signs and make sure that the discriminants we're sieving are as small as possible like in psieve because now they are always larger then N. And then also next I need to sieve multiple coefficients at once.. because its just doing a single one..... using multiple vertices like this, this can be heavily optimized... unlike psieve where we're restricted to a single one.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
