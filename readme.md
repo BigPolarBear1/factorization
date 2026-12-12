@@ -22,6 +22,8 @@ Pronounced the fuck you algorithm
 
 Update: Did some more experimentation today. I think the approach of using multiple vertices like in the uploaded PoC is good, but I need to build an actual lattice sieve and also not fix the square to 1 after dividing out the known factors.. because thats the reason this PoC isn't working. While with psieve it considered any square after dividing out the leftover/known factors... and I did the math.. and this PoC can be adjusted to do exactly the same.. I'll try and upload it tomorrow.. I think I caught covid or some shit. Also just upset, this world is a literal meat grinder. A destroyer of humans. A man eater. 
 
+Update: Did some thinking, got to have factor overlap in those leftovers to generate a proper lattice and sieve multiple leftovers at once. And those leftovers need to actually exist in Z, it can be a partial residue like in the uploaded PoC because it doesn't give that magical boost. But that doesnt mean sieving multiple ones cant be done... just need to have lots of common factors between leftovers.. Feeling so ill right now, i'll continue tomorrow.. on the bright side, i'll probably need to take a break from running while feeling this ill.. my mother had tested positive for covid and i'm 100% sure I got it too now bc I never get ill and I feel ill like i havnt in years atm.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
