@@ -16,7 +16,7 @@ All the math was researched without AI. I only used AI to optimize parts of my c
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
-To run: python3 run_qs.py -keysize 30 -base 100 -debug 0 -lin_size 10 -quad_size 1
+To run: python3 run_qs.py -keysize 50 -base 500 -debug 0 -lin_size 10 -quad_size 14
 
 Pronounced the fuck you algorithm
 
