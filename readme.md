@@ -20,7 +20,7 @@ To run: python3 run_qs.py -keysize 50 -base 500 -debug 0 -lin_size 10 -quad_size
 
 Pronounced the fuck you algorithm
 
-Update: After much internal deliberation, I decided to stuck with the simplest construction. I can add a leading coefficient though.. and I should be able to run NFS-type polynomial optimization with it... and that should give a considerable boost to the algorithm... let me see how to do the optimization correctly...
+Update: After much internal deliberation, I decided to stick with the simplest construction. I can add a leading coefficient though.. and I should be able to run NFS-type polynomial optimization with it... and that should give a considerable boost to the algorithm... let me see how to do the optimization correctly...
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
