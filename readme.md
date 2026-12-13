@@ -26,6 +26,8 @@ Update: BOOOOM. Got it. After further analysis, that's indeed it. With the leadi
 
 Update: I'm guessing murphy type optimization should be done. Paper shows how this relates to the roots of the quadratic representing the difference of squares... fuck this shit. Time to complete it now. I'm so fed up by how I've been treated. And if the cops come harrass me, I will do battle. Fuck you. Been humilated enough in this country.
 
+Update: Pretty sure some retarded neighbour is trying to taunt me. Cant quite seem to pin down where it originating from. I'm surrounded by weaklings and cowards. How about you come fight me you cunt, fcking worm.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
