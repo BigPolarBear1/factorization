@@ -1024,7 +1024,7 @@ def psieve_feed(n,want,partials,tried):
         if len(odd)==0 or len(odd)>12:
             continue
         a=math.prod(odd)*(-1 if g<0 else 1)
-        if a in tried or a in partials or bitlen(a) < keysize*0.52 or bitlen(a)>keysize*0.55+(3 if f['shift'] else 1)+bitlen(mult)//2 or math.gcd(a,n0)!=1:
+        if a in tried or a in partials or bitlen(a) < keysize*0.49 or bitlen(a)>keysize*0.51+(3 if f['shift'] else 1)+bitlen(mult)//2 or math.gcd(a,n0)!=1:
             continue
         if B*B-a*r*r!=n:
             continue
@@ -1107,23 +1107,20 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                 neg=1
                 value=abs(value)
                 factors.pop(0)
-          #  print("value: "+str(value)+" factors: "+str(factors))
-          #  value//=factors[0]
-           # factors.pop(0)
+
             print("value: "+str(value)+" factors: "+str(factors)+" bitlen value: "+str(bitlen(value)))
 
             leading=1
-            while leading < 100:
-                #print("leading: "+str(leading))
+            while leading < 100: #TO DO: This needs to be optimized NFS style. It will lock the discriminant to a certain size within the sieve region. Paper shows how roots work and murphy style optimization can probably be achieved by minimizing poly vals and maximizing divisibility.
+
 
                 k=1
-                while k < 100:
+                while k < 10_000:
                     if k*leading == vertex_k or math.gcd(value,k*leading)!=1:
                         k+=1
                         continue
-               # print("value: "+str(value)+" factors: "+str(factors)+" k: "+str(k))
+
                     reslist=build_disc_residues(factors,value,n,k*leading)
-                #print(reslist)
                     if reslist==-1:
                         k+=1
                         continue
@@ -1133,7 +1130,6 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                     while i < len(reslist):
                         enum.append(reslist[i+1])
                         i+=2
-               # print("checking k: "+str(k)+" a: "+str(a_mul)+" "+str(jacobi(a,n*k))+" "+str(jacobi(a,k))+" "+str(jacobi(n*k,a))+" mod_otherside: "+str(mod_otherside)+" krons: "+str(krons))#+" enum: "+str(enum))
                     for idx in enumerated_product(*enum):
                         b=0
                         i=0
@@ -1142,13 +1138,9 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                             b+=enum[i][ind]
                             i+=1
                         b_temp=b%value
-
-
-
-
                         if (b_temp**2-n*k*leading)%value !=0:
                             print("wtf")
-                        interval=array.array('i',[1]*1000)
+                        interval=array.array('i',[1]*1_000)
                         j=0
                         while j < len(sbase):
                             prime=sbase[j]
@@ -1156,11 +1148,8 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                             if len(sqr)!=2 or math.gcd(prime,k)!=1:
                                 j+=1
                                 continue
-                            div=modinv(value,prime)
                             v=0
                             while v < prime:
-                                disc=v**2-n*k*leading
-                                disc=(disc*div)%prime
                                 rr=find_roots_poly([leading,-2*v,n*k],prime)
                                 if len(rr)==0:
                                     dist=solve_lin_con(value,v-b_temp,prime)
@@ -1174,7 +1163,10 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                             if interval[j]==0:
                                 j+=1
                                 continue
-                            disc=(b_temp+value*j)**2-n*k*leading
+
+                            froot=(b_temp+value*j)
+                            disc=froot**2-n*k*leading
+                          #  print("disc//value: "+str(disc//value)+" k: "+str(k)+" leading: "+str(leading)+" froot: "+str(froot))
                             if disc%value !=0:
                                 print("aaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
                                 sys.exit()
@@ -1182,11 +1174,11 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                                 disc//=value
                                 if math.isqrt(disc)**2 == disc:
                                     div=modinv(math.isqrt(disc),n)
-                                    froot=(b_temp+value*j)
+                                    
                                     sqroot=math.isqrt(disc)
                                 
                                     nvertex_root=(vertex_root*sqroot)%n
-                                    final_k=k
+                                    final_k=k*leading
                                     if neg ==0:
                                         if (nvertex_root**2-value*sqroot**2)%n !=0:
                                             print("super fatal: "+str(nvertex_root)+" neg: "+str(neg))
@@ -1199,11 +1191,32 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                                         continue
                                     print("square part: "+str(sqroot))
                                     gcdtest=math.gcd(nvertex_root+froot,n)
-                                    print("found one: "+str(interval[j])+" leading: "+str(leading)+" math.isqrt(disc): "+str(math.isqrt(disc))+" gcdtest: "+str(gcdtest)+" nvertex_root+froot//gcdtest: "+str((nvertex_root+froot)//gcdtest)+" vertex_root: "+str(nvertex_root%n)+" froot: "+str(froot%n))
-                                  #  print("interval[j]: "+str(interval[j]))
-                                    sys.exit()
+                                    print("found one: "+str(interval[j])+" j: "+str(j)+" leading: "+str(leading)+" math.isqrt(disc): "+str(math.isqrt(disc))+" gcdtest: "+str(gcdtest)+" nvertex_root+froot//gcdtest: "+str((nvertex_root+froot)//gcdtest)+" vertex_root: "+str(nvertex_root%n)+" froot: "+str(froot%n))
+
+                                    
                                     real_k=(nvertex_k-final_k)
                                     test_k=(nvertex_root**2-froot**2)//n
+                                    print("Polynomial representing the difference of squares: "+str([1,2*froot,-n*real_k])+" to do: need to do murphy style optimization with the leading coefficient.. paper shows more details")
+                                    #j1=0
+                                    #while j1 < len(sbase):
+                                    #    prime=sbase[j1]
+                                    #    sqr=find_roots_poly([1,0,-value],prime)
+                                    #    rr2=find_roots_poly([1,2*froot,-n*real_k],prime)
+                                    #    print(" rr2: "+str(rr2)+" prime: "+str(prime))
+                                    #    if len(sqr)!=2 or math.gcd(prime,k)!=1:
+                                    #        j1+=1
+                                    #        continue
+                                    #
+                                    #    rr=find_roots_poly([leading,-2*froot,n*k],prime)
+                                    #    
+                                    #    print(" rr: "+str(rr)+" prime: "+str(prime))
+                                    #
+                                    #
+                                    #    j1+=1                            
+                            
+                            
+                                    sys.exit()
+                            
                             j+=1 
                     k+=1
                 leading+=1
