@@ -168,8 +168,35 @@ def gcd(a,b): # Euclid's algorithm ##
     else:
         return gcd(b,a)
 
+
+def build_padic_residues(sbase,n):
+    i=0
+    while i < len(sbase):
+        prime=sbase[i]
+        a=1
+        while a < prime:
+            k=0
+            while k < prime:
+                disc_roots=find_roots_poly([1,0,-n*k*a],prime)
+              #  print("prime: "+str(prime)+" a: "+str(a)+" k: "+str(k)+" disc_roots: "+str(disc_roots))#+" roots: "+str(roots))
+                for b in disc_roots:
+                    deriv=get_derivative([a,-2*b,n*k])
+                    roots=find_roots_poly([a,-2*b,n*k],prime)
+                    derivs=[]
+                    for r in roots:
+                        derivs.append(evaluate([a,-2*b,n*k],r)%prime)
+                    if len(roots)>0:
+                        print("prime: "+str(prime)+" a: "+str(a)+" k: "+str(k)+" b: "+str(b)+" roots: "+str(roots)+" derivs: "+str(derivs))
+                k+=1
+            a+=1
+        i+=1
+   # sys.exit()
+    return
+
+
 def launch(n,primeslist,primeslist2):
     sbase=copy.deepcopy(primeslist[0:10])
+  #  build_padic_residues(sbase,n)
   #  print("sbase: "+str(sbase)+" primeslist: "+str(primeslist))
     print("[i]Building psieve Residue Map (to do: some duplication here from merging two algos, fix later)")
     resmaps,resmaps2,k_resmaps,r_resmaps=build_residues(sbase,n,primeslist)
@@ -1024,7 +1051,7 @@ def psieve_feed(n,want,partials,tried):
         if len(odd)==0 or len(odd)>12:
             continue
         a=math.prod(odd)*(-1 if g<0 else 1)
-        if a in tried or a in partials or bitlen(a) < keysize*0.49 or bitlen(a)>keysize*0.51+(3 if f['shift'] else 1)+bitlen(mult)//2 or math.gcd(a,n0)!=1:
+        if a in tried or a in partials or bitlen(a) < keysize*0.55 or bitlen(a)>keysize*0.56+(3 if f['shift'] else 1)+bitlen(mult)//2 or math.gcd(a,n0)!=1:
             continue
         if B*B-a*r*r!=n:
             continue
@@ -1051,7 +1078,7 @@ def build_disc_residues(factors,value,n,k):
         reslist.append(roots)
         i+=1
     return reslist
-    
+
 def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
   #  print("sbase: "+str(sbase)+" n: "+str(n))
     #  to do: I should be able to calculate a modular square root.....
@@ -1111,11 +1138,10 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
             print("value: "+str(value)+" factors: "+str(factors)+" bitlen value: "+str(bitlen(value)))
 
             leading=1
-            while leading < 100: #TO DO: This needs to be optimized NFS style. It will lock the discriminant to a certain size within the sieve region. Paper shows how roots work and murphy style optimization can probably be achieved by minimizing poly vals and maximizing divisibility.
+            while leading < 2: ##Shouldn't use this here. Only after we get a hit to lift the root to a solution in Z
+                k=1   
+                while k < 1_000_000:
 
-
-                k=1
-                while k < 10_000:
                     if k*leading == vertex_k or math.gcd(value,k*leading)!=1:
                         k+=1
                         continue
@@ -1140,7 +1166,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                         b_temp=b%value
                         if (b_temp**2-n*k*leading)%value !=0:
                             print("wtf")
-                        interval=array.array('i',[1]*1_000)
+                        interval=array.array('i',[1]*100)
                         j=0
                         while j < len(sbase):
                             prime=sbase[j]
@@ -1166,7 +1192,9 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
 
                             froot=(b_temp+value*j)
                             disc=froot**2-n*k*leading
-                          #  print("disc//value: "+str(disc//value)+" k: "+str(k)+" leading: "+str(leading)+" froot: "+str(froot))
+                           # if bitlen(disc//value)<(keysize*0.4):
+                                #print(keysize//2)
+                            #print("disc//value: "+str(disc//value)+" bits: "+str(bitlen(disc//value))+" j: "+str(j)+" k: "+str(k)+" leading: "+str(leading)+" froot: "+str(froot))
                             if disc%value !=0:
                                 print("aaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
                                 sys.exit()
@@ -1196,7 +1224,40 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                                     
                                     real_k=(nvertex_k-final_k)
                                     test_k=(nvertex_root**2-froot**2)//n
-                                    print("Polynomial representing the difference of squares: "+str([1,2*froot,-n*real_k])+" to do: need to do murphy style optimization with the leading coefficient.. paper shows more details")
+                                    leading1=(nvertex_root+froot)//gcdtest
+                                    print("Polynomial representing the difference of squares: "+str([real_k//leading1,-2*nvertex_root,n*(leading1)])+" to do: need to do murphy style optimization with the leading coefficient.. paper shows more details")
+                                    root_residues=[]
+
+                                    
+                                    if real_k%leading1!=0:
+                                        print("something went wrong")
+
+                                    q=0
+                                    while q < len(factors):
+                                        prime=factors[q]
+                                        root_residues.append(prime)
+                                        rr=find_roots_poly([real_k//leading1,-2*nvertex_root,n*(leading1)],prime)
+                                        root_residues.append(rr)
+                                       # [1,2*froot,-n*real_k]
+                                        q+=1
+                                    print("root_residues: "+str(root_residues))
+                                    root_residues=get_partials(value,root_residues)
+                                    enum2=[]
+                                    q=0
+                                    while q < len(root_residues):
+                                        enum2.append(root_residues[q+1])
+                                        q+=2
+                                    for idx in enumerated_product(*enum2):
+                                        l=0
+                                        i=0
+                                        while i < len(idx):
+                                            ind=idx[i]
+                                            l+=enum2[i][ind]
+                                            i+=1
+                                        l%=value
+                                        gcdtest=math.gcd(l,n)
+                                        print("Difference of squares polynomial mod leftover: "+str(l)+" gcd with N: "+str(gcdtest))
+
                                     #j1=0
                                     #while j1 < len(sbase):
                                     #    prime=sbase[j1]
