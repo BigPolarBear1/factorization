@@ -1,6 +1,8 @@
 Im broke, to support me: http://ko-fi.com/sandboxescaper
 
 I'm still looking for work. Belgian citizenship but my life in this country has been a complete dead end. Will move abroad, please contact ASAP because my financial situation is quite dire: big_polar_bear1@proton.me
+I am even willing to travel to Kyiv and help out with my work. I need to get out of this belgian attic room, because Belgium and the US are trying to destroy me. They know what they are doing. Just help me get out of here and you get my loyalty.
+
 
 Note: This project is pro-lgbtq, so fck off haters.
 
