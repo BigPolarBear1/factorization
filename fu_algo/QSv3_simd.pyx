@@ -1225,7 +1225,7 @@ def psieve(n,resmaps,resmaps2,sbase,lbase,k_resmaps,r_resmaps):
                                     real_k=(nvertex_k-final_k)
                                     test_k=(nvertex_root**2-froot**2)//n
                                     leading1=(nvertex_root+froot)//gcdtest
-                                    print("Polynomial representing the difference of squares: "+str([real_k//leading1,-2*nvertex_root,n*(leading1)])+" to do: need to do murphy style optimization with the leading coefficient.. paper shows more details")
+                                    print("Polynomial representing the difference of squares: "+str([real_k//leading1,-2*nvertex_root,n*(leading1)])+" To do: Work with a smaller factor base and if its not a solution in Z, use the leading coefficient to lift the residues in root_residues to a solution in Z")
                                     root_residues=[]
 
                                     
