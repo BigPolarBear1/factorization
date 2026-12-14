@@ -24,6 +24,7 @@ Pronounced the fuck you algorithm
 
 Update: Just some further brain storming. Maybe the correct way is not to optimize the leading coefficient. Its to do the sieve like I do now and find a candidate one that is square inside the factor base after dividing out the leftover (but not neccesairly square). Then calculate the root residues modulo the primes that divide the leftover.. and THEN use that leading coefficient to lift it to a solution in Z by normalizing that "k" value to the difference of squares "k" value..... that has to be the correct way to do it. Very NFS-like. You know, its tough, nobody takes me serious, people treat me like I'm mentally ill, just letting me rot in a tiny attic room... meanwhile my father is still in the ICU where he nearly died twice now. My money has run out. Yea man, my life's situation is making me mentally ill. Anyone would start to crack under pressure like this. I just wanted fucking employment and some dignity, none of which I found here in Belgium. And I fucking tried. I god damn fucking tried.
 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
