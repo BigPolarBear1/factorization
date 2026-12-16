@@ -27,6 +27,8 @@ Update: Just some further brain storming. Maybe the correct way is not to optimi
 
 Update: Depression man... turning 37 soon. Aside from a few years, I've wasted my entire life sitting in a tiny attic room. Sacrificing everything for my work and getting nowhere. Meanwhile people treat me like I'm just some nutcase, a handicapped person. Not cracking mentally is really hard at times. Especially lately with my father nearly dying.. he was one of the few remaining people in my life who believed in me and didn't just treat me like some handicapped person. If I crack mentally, all the people who have been trying to portray me as handicapped will be proven right retroactively. I am living a nightmare no person can imagine and all I wanted was employment and dignity, none of which I have been able to find in belgium. 
 
+Update: Cant sleep. Going through a couple of really bad days and cant focus on math despite it being nearly ready. My hypervigilance is through the roof. I feel like im being followed and its hard to distinguish fact from fiction. Could just be some hunters out there trying to cull the local boar population at night. I dont think i ever recovered from the trauma of what happened in the US, and the years of isolation and unemployment here in belgium has just made it worse. There is only one way forward, its to finish my work. I have no other choice. I literally have no other choice.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
