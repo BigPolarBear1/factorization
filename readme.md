@@ -28,6 +28,8 @@ Days flying by... unable to find my focus. Its still hard to believe I went from
 
 The fuck is going on... every alarm in my head has been going off for days now and I cant tell if im just struggling bc of whats happening to my father or bc of something else. cant focus at all anymore, feel like im losing my mind. Which I wont allow, I cannot break mentally. 
 
+The fuck... either I'm going mad or some weird shit is happening. Maybe I should take a break from math for 2 days and just do other shit for a while... I cannot break mentally. If I break mentally all my enemies will win. Its a marathon not a sprint, just got to adjust the pacing.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
