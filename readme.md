@@ -31,6 +31,8 @@ Bad news again about my father. I cant focus on anything anymore. We were suppos
 
 The only reason I still keep going is because I dont want to die like that fcking coward of a stalker who has been whispering in my ear for years via email trying to get me to commit suicide. I would really like to just go full forrest gump right now, and just leave my house and run to Nordkap. My brain is just fcking starting to crack right now. I think after all these years of staying sane, I'm finally going mad. Atleast my stalkers have gone quiet. I hope they are all dead. I fucking hate those people. I have to stay sane and atleast manage to finish my math. Even if its the last thing I do. 
 
+Wait... if the coefficient encodes either a sum or a difference of multiples of the factors of N... and I can calculate root residues using these singular roots (i.e divisors of the discriminant) .. I think something finally clicked inside my head. I think I know how I can lift it to a solution in Z now..... I need a break for a few days. Some weird thing is going on inside my head and I got massive headache. I think fatigue running with a heavy backpack... same thing happened in Iceland. Just need to recover from it.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
