@@ -23,11 +23,7 @@ Pronounced the fuck you algorithm
 
 Update: Did some intense thinking while listening to metal music. So I should use multiple vertices... first one, just like in the uploaded PoC, one that is fully b-smooth and then the other ones with a partial factorizaton to lift the solution to Z.
 
-Days flying by... unable to find my focus. Its still hard to believe I went from living in Vancouver and being surrounded by friends to living here in a tiny attic for years room with my father nearly dying. I just feel rage. Endless rage. Its a shame my contact in Ukraine died, because I would have liked to atleast have some purpose in life. Now with my father in the ICU and my money almost completely gone.. its not really an option anymore and now I just feel trapped.
-
-The fuck is going on... every alarm in my head has been going off for days now and I cant tell if im just struggling bc of whats happening to my father or bc of something else. cant focus at all anymore, feel like im losing my mind. Which I wont allow, I cannot break mentally. 
-
-The fuck... either I'm going mad or some weird shit is happening. Maybe I should take a break from math for 2 days and just do other shit for a while... I cannot break mentally. If I break mentally all my enemies will win. Its a marathon not a sprint, just got to adjust the pacing.
+I think the anxiety from past days is because of CNS fatigue from running with a heavy backpack (and also the stress of what has happened to my father). I had the same issues while crossing iceland. For some reason running with a backpack causes lots of weird mental symptoms due ot CNS fatigue. Let me take a break from running until monday and then pick it up again. Or maybe just switch to my running vest again for a while until I feel focused again and not on the brink of a mental breakdown.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
