@@ -27,6 +27,8 @@ I think the anxiety from past days is because of CNS fatigue from running with a
 
 You know, I dont think at this point, anything can be fixed anymore. I'll continue finishing my breakthrough, proof it black on white... and then I'm going to China and hopefully they can also help my father recover, because I am tired of the west trying to destroy my life, and that of my family. They all know what they were doing. They all knew for years what they were doing. And it cannot be fixed anymore. Some damage is simply beyond repair, and that point was reached when my father got butchered in that belgian hospital and everything that happened there.
 
+Bad news again about my father. I cant focus on anything anymore. We were supposed to continue our archeological surveys here and proof the existence of an unmapped roman road (had already found things like a roman spear tip). I feel like someone is taking a sledgehammer to my brain, because I just cant focus or think at all anymore. My entire life is just gone. Everything is gone and destroyed and now I'm losing my father too.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
