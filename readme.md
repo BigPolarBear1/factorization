@@ -25,6 +25,8 @@ Update: Did some intense thinking while listening to metal music. So I should us
 
 I think the anxiety from past days is because of CNS fatigue from running with a heavy backpack (and also the stress of what has happened to my father). I had the same issues while crossing iceland. For some reason running with a backpack causes lots of weird mental symptoms due ot CNS fatigue. Let me take a break from running until monday and then pick it up again. Or maybe just switch to my running vest again for a while until I feel focused again and not on the brink of a mental breakdown.
 
+You know, I dont think at this point, anything can be fixed anymore. I'll continue finishing my breakthrough, proof it black on white... and then I'm going to China and hopefully they can also help my father recover, because I am tired of the west trying to destroy my life, and that of my life. They all know what they were doing. They all knew for years what they were doing. And it cannot be fixed anymore. Some damage is simply beyond repair, and that point was reached when my father got butchered in that belgian hospital and everything that happened there.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
