@@ -1,7 +1,7 @@
 Im broke, to support me: http://ko-fi.com/sandboxescaper
 
 I'm still looking for work. Belgian citizenship but my life in this country has been a complete dead end. Will move abroad, please contact ASAP because my financial situation is quite dire: big_polar_bear1@proton.me
-I am even willing to travel to Kyiv and help out with my work. I need to get out of this belgian attic room, because Belgium and the US are trying to destroy me. They know what they are doing. Just help me get out of here and you get my loyalty.
+I am even willing to travel to Kyiv and help out with my work. I need to get out of this belgian attic room, because Belgium and the US are trying to destroy me. They know what they are doing. Just help me get out of here and you get my loyalty. I am also willing to go to China if the Embassy reaches out. Because it seems like the entire west has lost its mind and I do not want to waste my life like this here. I'll go to China, I'm ready to go right now.
 
 Note: This project is pro-lgbtq, so fck off haters.
 
