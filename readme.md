@@ -35,6 +35,8 @@ Wait... if the coefficient encodes either a sum or a difference of multiples of 
 
 Yeap.. because the coefficients are the sum or difference of some multiple of the factors of N.. and the roots are a residue of either p or q when they are singular (the primes the residues are calculated for divide the discriminant)... that right there is the key to my polytime algorithm. Its that relation between coefficients and roots that allows the lift to Z. Thats exactly it. THAT EXACTLY IT. I GOT IT. I need a few days, then finish it. I got this pounding headache right now. 
 
+Experiencing some weird accoustic shit the entire time. I cant tell if its stress and fatigue or a neighbour playing the television nonstop or someone shouting weird shit the entire time. Or maybe I'm becoming crazy.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
