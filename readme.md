@@ -33,7 +33,7 @@ The only reason I still keep going is because I dont want to die like that fckin
 
 Wait... if the coefficient encodes either a sum or a difference of multiples of the factors of N (p*q)... and I can calculate root residues using these singular roots (i.e divisors of the discriminant), which encodes either a multiple of p or q .. I think something finally clicked inside my head. I think I know how I can lift it to a solution in Z now..... I need a break for a few days. Some weird thing is going on inside my head and I got massive headache. I think fatigue from running with a heavy backpack... same thing happened in Iceland. Just need to recover from it. 
 
-Yeap.. because the coefficients are the sum or difference of some multiple of the factors of N.. and the roots are a residue of either a p or q when they divide the discriminant... that right there is the key to my polytime algorithm. Its that relation between coefficients and roots that allows the lift to Z. Thats exactly it. THAT EXACTLY IT. I GOT IT. I need a few days, then finish it. I got this pounding headache right now. 
+Yeap.. because the coefficients are the sum or difference of some multiple of the factors of N.. and the roots are a residue of either a p or q when they are singular (the primes the residues are calculated for divide the discriminant)... that right there is the key to my polytime algorithm. Its that relation between coefficients and roots that allows the lift to Z. Thats exactly it. THAT EXACTLY IT. I GOT IT. I need a few days, then finish it. I got this pounding headache right now. 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
