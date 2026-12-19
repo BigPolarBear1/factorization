@@ -23,6 +23,8 @@ Pronounced the fuck you algorithm
 
 Update: Did some intense thinking while listening to metal music. So I should use multiple vertices... first one, just like in the uploaded PoC, one that is fully b-smooth and then the other ones with a partial factorizaton to lift the solution to Z.
 
+Update: I'll try to finish it some. Going through a period of exceptionally bad focus. I think CNS fatigue from running with heavy backpack. Ultra marathon training can do some weird shit. Just going to take a break for a few days until I feel focused again. No rush to cause the cyber apocalypse, let people have their holidays first I guess.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
