@@ -23,14 +23,6 @@ Pronounced the fuck you algorithm
 
 Update: Did some intense thinking while listening to metal music. So I should use multiple vertices... first one, just like in the uploaded PoC, one that is fully b-smooth and then the other ones with a partial factorizaton to lift the solution to Z.
 
-I think the anxiety from past days is because of CNS fatigue from running with a heavy backpack (and also the stress of what has happened to my father). I had the same issues while crossing iceland. For some reason running with a backpack causes lots of weird mental symptoms due ot CNS fatigue. Let me take a break from running until monday and then pick it up again. Or maybe just switch to my running vest again for a while until I feel focused again and not on the brink of a mental breakdown.
-
-You know, I dont think at this point, anything can be fixed anymore. I'll continue finishing my breakthrough, proof it black on white... and then I'm going to China and hopefully they can also help my father recover, because I am tired of the west trying to destroy my life, and that of my family. They all know what they were doing. They all knew for years what they were doing. And it cannot be fixed anymore. Some damage is simply beyond repair, and that point was reached when my father got butchered in that belgian hospital and everything that happened there.
-
-Bad news again about my father. I cant focus on anything anymore. We were supposed to continue our archeological surveys here and proof the existence of an unmapped roman road (had already found things like a roman spear tip). I feel like someone is taking a sledgehammer to my brain, because I just cant focus or think at all anymore. My entire life is just gone. Everything is gone and destroyed and now I'm losing my father too.
-
-The only reason I still keep going is because I dont want to die like that fcking coward of a stalker who has been whispering in my ear for years via email trying to get me to commit suicide. I would really like to just go full forrest gump right now, and just leave my house and run to Nordkap. My brain is just fcking starting to crack right now. I think after all these years of staying sane, I'm finally going mad. Atleast my stalkers have gone quiet. I hope they are all dead. I fucking hate those people. I have to stay sane and atleast manage to finish my math. Even if its the last thing I do. 
-
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
