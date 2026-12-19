@@ -25,6 +25,8 @@ Update: Did some intense thinking while listening to metal music. So I should us
 
 Update: I'll try to finish it soon. Going through a period of exceptionally bad focus. I think CNS fatigue from running with heavy backpack. Ultra marathon training can do some weird shit. Just going to take a break for a few days until I feel focused again. No rush to cause the cyber apocalypse, let people have their holidays first I guess.
 
+Update: Yeap I definitely need a break from anything that requires the use of my brain because all my alarms keep going off in my head. Something changed in my environment but i'm not sure if its internally due to exhaustion from marathon training or externally because weird shit is happening. Anyway, most of the math is already here.. I'm pretty sure a lift to Z can be performed now. I really need a break, I think I will become insane if I keep forcing myself on this math right now. Something isn't right. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
