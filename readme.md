@@ -31,6 +31,8 @@ Update: My mental state has hit a wall. I still got a roof above my head. I stil
 
 If my father dies, this world will also die. Im so tired of this shit world and constantly losing all the good people in my life. I will fucking destroy this world if my father dies.
 
+Update: Shit day. The mental stuff from the past few days has settled down a little. But after since my father ended up in the ICU, I feel very much alone in a world that I'm nearly convinced is out to harm me. I feel like Ive been isolated and all the good people who looked out for me have been taken away from my life. I truely believe I've come to live in a world that is out to kill me. I have seen 0 evidence for the contrary. Running and being angry has been the only way Ive managed to stay alive. I should finish my math soon.. atleast leave behind a monument for all to see, something that proved that I was here.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
