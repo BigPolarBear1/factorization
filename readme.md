@@ -27,7 +27,7 @@ Update: I'll try to finish it soon. Going through a period of exceptionally bad 
 
 Update: Yeap I definitely need a break from anything that requires the use of my brain because all my alarms keep going off in my head. Something changed in my environment but i'm not sure if its internally due to exhaustion from marathon training or externally because weird shit is happening. Anyway, most of the math is already here.. I'm pretty sure a lift to Z can be performed now. I really need a break, I think I will become insane if I keep forcing myself on this math right now. Something isn't right. 
 
-Update: My mental state has hit a wall. I still got a roof above my head. I still got time. Short break. I will finish my work, and I will fix this world. Nobody can stop me. It will happen. Even if not remains in my life, the breakthrough will happen and this world will get fixed. For a better future, and all the fuckers who come mess with me will die.
+Update: My mental state has hit a wall. I still got a roof above my head. I still got time. Short break. I will finish my work, and I will fix this world. Nobody can stop me. It will happen. Even if nothing remains in my life, the breakthrough will happen and this world will get fixed. For a better future, and all the fuckers who come mess with me will die.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
