@@ -29,6 +29,8 @@ Update: Yeap I definitely need a break from anything that requires the use of my
 
 Update: My mental state has hit a wall. I still got a roof above my head. I still got time. Short break. I will finish my work, and I will fix this world. Nobody can stop me. It will happen. Even if nothing remains in my life, the breakthrough will happen and this world will get fixed. For a better future, and all the fuckers who come mess with me will die.
 
+If my father dies, this world will also die. Im so tired of this shit world and constantly losing all the good people in my life. I will fucking destroy this world if my father dies.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
