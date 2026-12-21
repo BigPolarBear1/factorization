@@ -37,6 +37,8 @@ Update: You know, I remember Vancouver, walking around the seawall with my teaml
 
 Update: I have this awful feeling that something is going to happen. I have a really awful feeling. I have 0 doubt this world will use any justification it can find to just kill me. My father was the last remaining person who could have stopped people. Now I feel like hunted prey. I wish I could get a hold of the Chinese embassy and just leave here. Honestly, China seems like a great place, they do ultra marathons too, and they are really big on science. I'm going to die here in the west like a dog. I just have this really awful feeling lately.
 
+I think after I saw what happened to my father in the hospital, I really dont want to grow old in this world. So I dont think dying fighting the country that has taken away my entire life from me is such a bad thing. Better to die fighting then to be humiliated. I guess getting shot wouldn't be such a bad way to die, probably would just bleed out fairly painlessly or be instantly braindead. I am tired of this endless humiliation. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
