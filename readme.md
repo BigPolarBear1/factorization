@@ -43,6 +43,8 @@ Taking a break until after the holiday period. Difficult enough time as it is. D
 
 Update: Apparently they are refusing to put my father on the ventilator again and today he started struggling with his breathing. If my father dies, its over. Everything ends if my father dies now. He needs to be transferred to a better place right now. If my father dies, I swear, I will find my way to China and nothing will stop it aside from putting a bullet in my head and I have nothing left to lose. My father was all I had in my life and we still had unfinished work to do like archeological surveying. I will not accept it if he dies. People know what they are doing by having my father die in that belgian butchershop. I'm tired of this country.
 
+Update: I make this vow now. If my father dies, I will use all my mental willpower to make sure the west has not a single supremacy left. You will forever lose everything. I know people can save my father so do something. This is the one betrayal that can never be forgiven if my father dies. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
