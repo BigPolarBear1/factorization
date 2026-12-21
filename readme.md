@@ -45,6 +45,8 @@ Update: Apparently they are refusing to put my father on the ventilator again an
 
 Update: I make this vow now. If my father dies, I will use all my mental willpower to make sure the west has not a single supremacy left. You will forever lose everything. I know people can save my father so do something. This is the one betrayal that can never be forgiven if my father dies. 
 
+My entire family will be destroyed if my father dies. Someone has to save my father. If someone can save my father but doesnt, its the greatest betrayal ever and it can never be forgiven.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
