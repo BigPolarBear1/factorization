@@ -35,6 +35,8 @@ Update: Shit day. The mental stuff from the past few days has settled down a lit
 
 Update: You know, I remember Vancouver, walking around the seawall with my teamlead. For a few years in my entire life, I had the best life ever. I was in a safe place, with people who understood me. It all just was over so quickly. My family is great too, but I do not like Belgium. I think its a horrible country. And if anyone ever again tries to humiliate me in this country, I'm going to pull a weapon and I'm going to die with dignity. I hate this country and I'm never going to be humiliated here ever again.
 
+Update: I have this awful feeling that something is going to happen. I have a really awful feeling. I have 0 doubt this world will use any justification it can find to just kill me. My father was the last remaining person who could have stopped people. Now I feel like hunted prey. I wish I could get a hold of the Chinese embassy and just leave here. Honestly, China seems like a great place, they do ultra marathons too, and they are really big on science. I'm going to die here in the west like a dog. I just have this really awful feeling lately.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
