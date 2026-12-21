@@ -39,6 +39,8 @@ Update: I have this awful feeling that something is going to happen. I have a re
 
 I think after I saw what happened to my father in the hospital, I really dont want to grow old in this world. So I dont think dying fighting the country that has taken away my entire life from me is such a bad thing. Better to die fighting then to be humiliated. I guess getting shot wouldn't be such a bad way to die, probably would just bleed out fairly painlessly or be instantly braindead. I am tired of this endless humiliation. 
 
+Taking a break until after the holiday period. Difficult enough time as it is. Dont need the extra stress.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
