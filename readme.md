@@ -21,8 +21,6 @@ To run: python3 run_qs.py -keysize 50 -base 500 -debug 0 -lin_size 10 -quad_size
 
 Pronounced the fuck you algorithm
 
-I have a very bad feeling. Just know its all lies and whatever is happening, its all engineered. Like a trap finally getting shut after years of planning. People know what they are doing. Everyone who betrays me will burn in hell forever. You all know what you are doing now. You all know about the betrayal. You will not humiliate me and I will get out of this belgian nightmare with my dignity and integrity intact. I plan to flee across the border and make contact with the Chinese embassy, and anyone who touches me, will face the consequences of their betrayal one day. 
-
 Traitors. You all know who you are.
 
 #### To run from folder "psieve":</br>
