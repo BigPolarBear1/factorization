@@ -51,6 +51,8 @@ There's going to be exactly two possible outcomes in the near future. Either my 
 
 Realizing how exhausted I am from the nonstop stress of whats happening to my father. Same kind of stress related issues I had while crossing iceland. Going full recovery mode for a while. Its really hard to accept a world without my father after having lost so much already.
 
+Any further humiliations by the US and belgium and im crossing the border to the netherlands and filing an asylum claim at the chinese embassy. So sick and tired of everything here.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
