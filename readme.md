@@ -53,6 +53,8 @@ Realizing how exhausted I am from the nonstop stress of whats happening to my fa
 
 Any further humiliations by the US and belgium and im crossing the border to the netherlands and filing an asylum claim at the chinese embassy. So sick and tired of everything here.
 
+Its rather convenient for everyone that the one person left to look out for me is now dying in the ICU and ive become completely isolated. Im warning people, anyone try to harm me and I will defend myself and attempt to make it to a Chinese embassy no matter the cost. All these shitheads spreading anti-lgbtq propaganda across europe know what they are doing and I will never again be a victim. You will make me a martyr or let me go to China. Thats how it will play out if anyone tries to mistreat me here.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
