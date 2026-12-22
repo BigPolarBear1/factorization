@@ -21,41 +21,7 @@ To run: python3 run_qs.py -keysize 50 -base 500 -debug 0 -lin_size 10 -quad_size
 
 Pronounced the fuck you algorithm
 
-Update: Did some intense thinking while listening to metal music. So I should use multiple vertices... first one, just like in the uploaded PoC, one that is fully b-smooth and then the other ones with a partial factorizaton to lift the solution to Z.
-
-Update: I'll try to finish it soon. Going through a period of exceptionally bad focus. I think CNS fatigue from running with heavy backpack. Ultra marathon training can do some weird shit. Just going to take a break for a few days until I feel focused again. No rush to cause the cyber apocalypse, let people have their holidays first I guess.
-
-Update: Yeap I definitely need a break from anything that requires the use of my brain because all my alarms keep going off in my head. Something changed in my environment but i'm not sure if its internally due to exhaustion from marathon training or externally because weird shit is happening. Anyway, most of the math is already here.. I'm pretty sure a lift to Z can be performed now. I really need a break, I think I will become insane if I keep forcing myself on this math right now. Something isn't right. 
-
-Update: My mental state has hit a wall. I still got a roof above my head. I still got time. Short break. I will finish my work, and I will fix this world. Nobody can stop me. It will happen. Even if nothing remains in my life, the breakthrough will happen and this world will get fixed. For a better future, and all the fuckers who come mess with me will die.
-
-If my father dies, this world will also die. Im so tired of this shit world and constantly losing all the good people in my life. I will fucking destroy this world if my father dies.
-
-Update: Shit day. The mental stuff from the past few days has settled down a little. But ever since my father ended up in the ICU, I feel very much alone in a world that I'm nearly convinced is out to harm me. I feel like Ive been isolated and all the good people who looked out for me have been taken away from my life. I truely believe I've come to live in a world that is out to kill me. I have seen 0 evidence for the contrary. Running and being angry has been the only way Ive managed to stay alive. I should finish my math soon.. atleast leave behind a monument for all to see, something that proved that I was here.
-
-Update: You know, I remember Vancouver, walking around the seawall with my teamlead. For a few years in my entire life, I had the best life ever. I was in a safe place, with people who understood me. It all just was over so quickly. My family is great too, but I do not like Belgium. I think its a horrible country. And if anyone ever again tries to humiliate me in this country, I'm going to pull a weapon and I'm going to die with dignity. I hate this country and I'm never going to be humiliated here ever again.
-
-Update: I have this awful feeling that something is going to happen. I have a really awful feeling. I have 0 doubt this world will use any justification it can find to just kill me. My father was the last remaining person who could have stopped people. Now I feel like hunted prey. I wish I could get a hold of the Chinese embassy and just leave here. Honestly, China seems like a great place, they do ultra marathons too, and they are really big on science. I'm going to die here in the west like a dog. I just have this really awful feeling lately.
-
-I think after I saw what happened to my father in the hospital, I really dont want to grow old in this world. So I dont think dying fighting the country that has taken away my entire life from me is such a bad thing. Better to die fighting then to be humiliated. I guess getting shot wouldn't be such a bad way to die, probably would just bleed out fairly painlessly or be instantly braindead. I am tired of this endless humiliation. 
-
-Taking a break until after the holiday period. Difficult enough time as it is. Dont need the extra stress.
-
-Update: Apparently they are refusing to put my father on the ventilator again and today he started struggling with his breathing. If my father dies, its over. Everything ends if my father dies now. He needs to be transferred to a better place right now. If my father dies, I swear, I will find my way to China and nothing will stop it aside from putting a bullet in my head and I have nothing left to lose. My father was all I had in my life and we still had unfinished work to do like archeological surveying. I will not accept it if he dies. People know what they are doing by having my father die in that belgian butchershop. I'm tired of this country.
-
-Update: I make this vow now. If my father dies, I will use all my mental willpower to make sure the west has not a single supremacy left. You will forever lose everything. I know people can save my father so do something. This is the one betrayal that can never be forgiven if my father dies. 
-
-My entire family will be destroyed if my father dies. Someone has to save my father. If someone can save my father but doesnt, its the greatest betrayal ever and it can never be forgiven.
-
-There's going to be exactly two possible outcomes in the near future. Either my father survives, and all will end well. Or my father dies, which I know will destroy my entire family, because I know how the people in my family are and a betrayal that can never be forgiven will have been committed. I dont care, people should make sure my father survives. 
-
-Realizing how exhausted I am from the nonstop stress of whats happening to my father. Same kind of stress related issues I had while crossing iceland. Going full recovery mode for a while. Its really hard to accept a world without my father after having lost so much already.
-
-Any further humiliations by the US and belgium and im crossing the border to the netherlands and filing an asylum claim at the chinese embassy. So sick and tired of everything here.
-
-Its rather convenient for everyone that the one person left to look out for me is now dying in the ICU and ive become completely isolated. Im warning people, anyone try to harm me and I will defend myself and attempt to make it to a Chinese embassy no matter the cost. All these shitheads spreading anti-lgbtq propaganda across europe know what they are doing and I will never again be a victim. You will make me a martyr or let me go to China. Thats how it will play out if anyone tries to mistreat me here.
-
-I have a bad feeling. I will never be humiliated again in belgian by either americans or belgians. The only outcome will be that I become a martyr and everyone who has betrayed me will burn in eternal damnation. 
+I have a very bad feeling. Just know its all lies and whatever is happening, its all engineered. Like a trap finally getting shut after years of planning. People know what they are doing. Everyone who betrays me will burn in hell forever. You all know what you are doing now. You all know about the betrayal. You will not humiliate me and I will get out of this belgian nightmare with my dignity and integrity intact. I plan to flee across the border and make contact with the Chinese embassy, and anyone who touches me, will face the consequences of their betrayal one day. 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
