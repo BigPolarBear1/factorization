@@ -49,6 +49,8 @@ My entire family will be destroyed if my father dies. Someone has to save my fat
 
 There's going to be exactly two possible outcomes in the near future. Either my father survives, and all will end well. Or my father dies, which I know will destroy my entire family, because I know how the people in my family are and a betrayal that can never be forgiven will have been committed. I dont care, people should make sure my father survives. 
 
+Update: Something has 100% changed in my environment and my alarms have definitely been going off for days now. Its hard to know if its due to the acute condition of my father, or because I'm noticing things. I can garantuee people, if they try to rob me of my freedom, I will draw a weapon because I will never again be humiliated like I was when I was young. There is no greater horror then being tied to beds for weeks and being forced to take medication that completely depersonalized me and took years to recover from. There is a horror in being treated like that that no person should ever have to endure. And if people are conspiring against me again to have me taken away to a place like that, I rather die with dignity. There is nothing more important then one's dignity and integrity and I rather die then to have it tainted again by this Belgian nightmare.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
