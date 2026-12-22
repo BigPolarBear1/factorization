@@ -47,6 +47,8 @@ Update: I make this vow now. If my father dies, I will use all my mental willpow
 
 My entire family will be destroyed if my father dies. Someone has to save my father. If someone can save my father but doesnt, its the greatest betrayal ever and it can never be forgiven.
 
+There's going to be exactly two possible outcomes in the near future. Either my father survives, and all will end well. Or my father dies, which I know will destroy my entire family, because I know how the people in my family are and a betrayal that can never be forgiven will have been committed. I dont care, people should make sure my father survives. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
