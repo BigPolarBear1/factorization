@@ -49,6 +49,8 @@ My entire family will be destroyed if my father dies. Someone has to save my fat
 
 There's going to be exactly two possible outcomes in the near future. Either my father survives, and all will end well. Or my father dies, which I know will destroy my entire family, because I know how the people in my family are and a betrayal that can never be forgiven will have been committed. I dont care, people should make sure my father survives. 
 
+Realizing how exhausted I am from the nonstop stress of whats happening to my father. Same kind of stress related issues I had while crossing iceland. Going full recovery mode for a while. Its really hard to accept a world without my father after having lost so much already.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
