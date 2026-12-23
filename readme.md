@@ -23,7 +23,7 @@ Pronounced the fuck you algorithm
 
 Update: I'll continue in the new year. This needs multiple vertex points to perform a lift to Z. But having some mental distress because of whats going on with my father and just weird shit thats triggering mental alarms , but I'm probably just overreading stuff. Also sleep deprivation and caffein is probably not helping. 
 
-Just pre-emptively writing this here because I'm nervous about some sudden changes in my environment and its hard to distinguish if its due to prolonged mental stress bc of my father being in the ICU for months, but if nobody threatens me with robbing me of my freedom (or tries to lure me into an environment where I cannot flee) or tries to humiliate me then nothing will happen, and at worst I'll try to make it across to border to head to a Chinese embassy and flee Europe.
+Just pre-emptively writing this here because I'm nervous about some sudden changes in my environment and its hard to distinguish if its due to prolonged mental stress bc of my father being in the ICU for months, but if nobody threatens me with robbing me of my freedom (or tries to lure me into an environment where I cannot flee) or tries to humiliate me then nothing will happen, and at worst I'll try to make it across the border to head to a Chinese embassy and flee Europe.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
