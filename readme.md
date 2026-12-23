@@ -27,6 +27,8 @@ Just pre-emptively writing this here because I'm nervous about some sudden chang
 
 It would be funny if all the weird shit is just a bunch of stupid drug dealers getting spooked bc I was shouting in the woods bc my father is dying. Fck them. Fck drug dealers. 
 
+I think thats what I'm going to do if my father dies, just start scaring fcking drug dealers and pick fights with them. Seems as good of way to die as any.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
