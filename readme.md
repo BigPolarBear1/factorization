@@ -23,6 +23,8 @@ Pronounced the fuck you algorithm
 
 Traitors. You all know who you are.
 
+Im afraid to be devoured by this world. My father was the only person alive who could prevent it. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
