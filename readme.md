@@ -25,6 +25,8 @@ Update: I'll continue in the new year. This needs multiple vertex points to perf
 
 Just pre-emptively writing this here because I'm nervous about some sudden changes in my environment and its hard to distinguish if its due to prolonged mental stress bc of my father being in the ICU for months, but if nobody threatens me with robbing me of my freedom (or tries to lure me into an environment where I cannot flee) or tries to humiliate me then nothing will happen, and at worst I'll try to make it across the border to head to a Chinese embassy and flee Europe.
 
+It would be funny if all the weird shit is just a bunch of stupid drug dealers getting spooked bc I was shouting in the woods bc my father is dying. Fck them. Fck drug dealers. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
