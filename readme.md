@@ -21,11 +21,7 @@ To run: python3 run_qs.py -keysize 50 -base 500 -debug 0 -lin_size 10 -quad_size
 
 Pronounced the fuck you algorithm
 
-Traitors. You all know who you are.
-
-Need some nicotine to chill out. Just started noticing weird shit and I feel like someone is closing a trap on me. Even though thats absurd... but I now live in a world that hates transgender people.. so who knows.
-
-I wish my father was here. I feel like easy prey now in a world that wants to devour people like me. I dont believe in the goodness of people anymore. I guess it doesnt matter what happens. I did my work and ran the miles. 
+Update: I'll continue in the new year. This needs multiple vertex points to perform a lift to Z. But having some mental distress because of whats going on with my father and just weird shit thats triggering mental alarms , but I'm probably just overreading stuff. Also sleep deprivation and caffein is probably not helping. 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
