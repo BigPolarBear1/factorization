@@ -23,6 +23,8 @@ Pronounced the fuck you algorithm
 
 Traitors. You all know who you are.
 
+Need some nicotine to chill out. Just started noticing weird shit and I feel like someone is closing a trap on me. Even though thats absurd... but I now live in a world that hates transgender people.. so who knows.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
