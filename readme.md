@@ -30,6 +30,8 @@ Whatever is happening, Im going to assume people are not preying on me, hunting 
 
 What if what I assumed was fireworks in the woods was actually gunshots.. that would explain the sudden chaos and change in my environment. I should get some sleep. 
 
+If they try to portray me as a transgender terrorist who died of an overdose, just know its bullshit. Im not suicidal nor a drug addict. Someone is freaking out.... good luck.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
