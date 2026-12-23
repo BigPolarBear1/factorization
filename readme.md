@@ -24,6 +24,7 @@ Pronounced the fuck you algorithm
 Traitors. You all know who you are.
 
 Im afraid to be devoured by this world. My father was the only person alive who could prevent it. 
+Im afraid of this world and its cruelty. 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
