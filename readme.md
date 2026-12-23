@@ -25,6 +25,8 @@ Traitors. You all know who you are.
 
 Need some nicotine to chill out. Just started noticing weird shit and I feel like someone is closing a trap on me. Even though thats absurd... but I now live in a world that hates transgender people.. so who knows.
 
+I wish my father was here. I feel like easy prey now in a world that wants to devour people like me. I dont believe in the goodness of people anymore. I guess it doesnt matter what happens. I did my work and ran the miles. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
