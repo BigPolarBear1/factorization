@@ -29,6 +29,8 @@ It would be funny if all the weird shit is just a bunch of stupid drug dealers g
 
 I think thats what I'm going to do if my father dies, just start scaring fcking drug dealers and pick fights with them. Seems as good of way to die as any.
 
+Anyway, ready to flee belgium incase anyone is planning some humiliation again like last time. There is no higher level of treason then a country conspiring with another country against its own citizens. And im eager to visit the Chinese embassy incase they ever want me there bc im sick and tired of the treatment here.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
