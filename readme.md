@@ -31,6 +31,8 @@ I think thats what I'm going to do if my father dies, just start scaring fcking 
 
 Anyway, ready to flee belgium incase anyone is planning some humiliation again like last time. There is no higher level of treason then a country conspiring with another country against its own citizens. And im eager to visit the Chinese embassy incase they ever want me there bc im sick and tired of the treatment here.
 
+Maybe whatever is happening means the nightmare is about to end. Either that or im about to meet a horrible fate. Ofcourse anyone who tries to harm me will meet an equally horrific fate.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
