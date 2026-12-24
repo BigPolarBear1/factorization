@@ -25,6 +25,8 @@ Update: I'll continue in the new year. This needs multiple vertex points to perf
 
 Anyway, if anyone has some issues to settle with me, come duel me with real life sharp epees if you have the balls for it. God damn cowards. I am tired of this world full of slimy cowardly men and women (not going to discriminate). The gay future will happen, come try to stop me you fucking cunts.
 
+Damnit, all my alarm bells have been tripped. I'm going to change my running route for a while. No point to keep revisiting an area that has clearly become compromised. Not afraid of people, but also not going to walk into a trap potentially.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
