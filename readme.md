@@ -23,20 +23,6 @@ Pronounced the fuck you algorithm
 
 Update: I'll continue in the new year. This needs multiple vertex points to perform a lift to Z. But having some mental distress because of whats going on with my father and just weird shit thats triggering mental alarms , but I'm probably just overreading stuff. Also sleep deprivation and caffein is probably not helping. 
 
-Just pre-emptively writing this here because I'm nervous about some sudden changes in my environment and its hard to distinguish if its due to prolonged mental stress bc of my father being in the ICU for months, but if nobody threatens me with robbing me of my freedom (or tries to lure me into an environment where I cannot flee) or tries to humiliate me then nothing will happen, and at worst I'll try to make it across the border to head to a Chinese embassy and flee Europe.
-
-It would be funny if all the weird shit is just a bunch of stupid drug dealers getting spooked bc I was shouting in the woods bc my father is dying. Fck them. Fck drug dealers. 
-
-I think thats what I'm going to do if my father dies, just start scaring fcking drug dealers and pick fights with them. Seems as good of way to die as any.
-
-Anyway, ready to flee belgium incase anyone is planning some humiliation again like last time. There is no higher level of treason then a country conspiring with another country against its own citizens. And im eager to visit the Chinese embassy incase they ever want me there bc im sick and tired of the treatment here.
-
-Definitely just acute hypervigilance due to prolonged stress of whats happening to my father. Ill go full recovery mode amd try to manage it with nicotine gum.
-
-I need some money soon, feeling nostalgic for my travels in the arctic region. As crazy as it sounds, being alone in the outdoors, especially when its cold and miserable and I know Im truely alone, thats my comfort zone. Ill probably just try running to Nordkap soon and raise money while running and keep going until I run out. 
-
-You know, I have this nagging feeling that my main running route is completely compromised, because lately just too weird shit has been happening. But there also seems to be a bunch of people out there who arn't trying to provoke me with fcking fireworks and whatnot... also pretty sure I heard gunshots but didn't hear that secondary sound indicating it was aimed in my direction. Not sure what to do, I could change my route completely but that could also leave me exposed. Either way, I'm not surrendering to fear. Im still alive, and I will never be afraid of anyone. Thats how my father also lived and thats how I'm also going to live.
-
 Anyway, if anyone has some issues to settle with me, come duel me with real life sharp epees if you have the balls for it. God damn cowards. I am tired of this world full of slimy cowardly men and women (not going to discriminate). The gay future will happen, come try to stop me you fucking cunts.
 
 #### To run from folder "psieve":</br>
