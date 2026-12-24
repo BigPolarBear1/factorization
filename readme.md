@@ -33,6 +33,8 @@ Anyway, ready to flee belgium incase anyone is planning some humiliation again l
 
 Definitely just acute hypervigilance due to prolonged stress of whats happening to my father. Ill go full recovery mode amd try to manage it with nicotine gum.
 
+I need some money soon, feeling nostalgic for my travels in the arctic region. As crazy as it sounds, being alone in the outdoors, especially when its cold and miserable and I know Im truely alone, thats my comfort zone. Ill probably just try running to Nordkap soon and raise money while running and keep going until I run out. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
