@@ -37,6 +37,8 @@ I need some money soon, feeling nostalgic for my travels in the arctic region. A
 
 You know, I have this nagging feeling that my main running route is completely compromised, because lately just too weird shit has been happening. But there also seems to be a bunch of people out there who arn't trying to provoke me with fcking fireworks and whatnot... also pretty sure I heard gunshots but didn't hear that secondary sound indicating it was aimed in my direction. Not sure what to do, I could change my route completely but that could also leave me exposed. Either way, I'm not surrendering to fear. Im still alive, and I will never be afraid of anyone. Thats how my father also lived and thats how I'm also going to live.
 
+Anyway, if anyone has some issues to settle with me, come duel me with real life sharp epees if you have the balls for it. God damn cowards. I am tired of this world full of slimy cowardly men and women (not going to discriminate). The gay future will happen, come try to stop me you fucking cunts.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
