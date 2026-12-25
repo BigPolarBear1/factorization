@@ -27,6 +27,8 @@ Having severe depression and stress. Suddenly becoming completely socially isola
 
 I will not ever be corrupted by all these fucking ghouls. I'm the most imperfect human being on this planet, but I will not let them turn me into a ghoulish person like themselves. There is no greater evil in this world then people who willfully bring chaos and division into this world. Especially at a time when war is breaking out everywhere, and not even to speak of the threat of nuclear war if it keeps escalating. Hence, I will not be corrupted, I will finish my math, and I will bring positive change into this world, because that is how my father also lived and thats how I'm also going to live. For a better future. Its worth all the pain and misery I can endure. 
 
+This holiday period, all I feel is anger and sadness. I despise belgium and I want everyone in belgium to know just how much I despise this country. There is absolutely no way I will vanish in silence in a belgian attic room. I either make it out of this country or I'm going to start hunting fucking drug dealers in this fucking narco state to get revenge for everything, including those fucking gangbangers chasing me with a gun in Redmond. Better to die fighting then to die like this.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
