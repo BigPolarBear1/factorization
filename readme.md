@@ -23,17 +23,7 @@ Pronounced the fuck you algorithm
 
 Update: I'll continue in the new year. This needs multiple vertex points to perform a lift to Z. But having some mental distress because of whats going on with my father and just weird shit thats triggering mental alarms , but I'm probably just overreading stuff. Also sleep deprivation and caffein is probably not helping. 
 
-Anyway, if anyone has some issues to settle with me, come duel me with real life sharp epees if you have the balls for it. God damn cowards. I am tired of this world full of slimy cowardly men and women (not going to discriminate). The gay future will happen, come try to stop me you fucking cunts.
-
-Damnit, all my alarm bells have been tripped. I'm going to change my running route for a while. No point to keep revisiting an area that has clearly become compromised. Not afraid of people, but also not going to walk into a trap potentially.
-
-You know, I have this vague feeling, that even if I get shot dead in the street tomorrow, I've already changed the world more then most people have. And thats fine. Maybe the gay future is already coming and I've already won. Hahaha.
-
-I should probably just start calling it a better future instead of the gay future. But then again, if people try to impose their neo-nazi ideology upon this world, then I can play that same game too.
-
-I'm sad that my contact in Ukraine, Darren, has fallen, in a world that has become so bleak, Darren seemed like a person who wanted to fight for a better world. This world is tearing itself apart and the people bringing chaos into this world know exactly what game they are playing. There's lgbtq people fighting in Ukraine for the free world, and meanwhile people are trying to tear society apart with their bullshit. I'm going to finish my math in the new year for Darren and also for my father because my father was the biggest pacifist in Europe who went to make peace in Eastern Europe. 
-
-Im feeling depressed. Somehow I ended up from having a perfect life, to living in an attic room for many years, completely isolated. I feel hunted by society here. Sometimes even literally. Mocked. Humiliated. Portrayed as mentally ill. I feel like someone has sprung a trap on me.
+Having severe depression and stress. Suddenly becoming completely socially isolated. Trauma of being chased with a gun. All these fucking nutcases constantly harassing me. Now my father being in the ICU for months and nearly dying on multiple occasions for a surgery that wasn't even needed. I feel like I live in a world now, where lgbtq people can be preyed upon and nobody does a fucking thing about it. I need to keep going. Atleast finish my math. If I succeed with my math, it will cause positive change. And everyone knows it and thats why all fucking nutcases keep harassing me. 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
