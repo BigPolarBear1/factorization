@@ -31,6 +31,8 @@ You know, I have this vague feeling, that even if I get shot dead in the street 
 
 I should probably just start calling it a better future instead of the gay future. But then again, if people try to impose their neo-nazi ideology upon this world, then I can play that same game too.
 
+I'm sad that my contact in Ukraine, Darren, has fallen, in a world that has become so bleak, Darren seemed like a person who wanted to fight for a better world. This world is tearing itself apart and the people bringing chaos into this world know exactly what game they are playing. There's queer and lgbtq people fighting in Ukraine for the free world, and meanwhile people are trying to tear society apart with their bullshit. I'm going to finish my math in the new year for Darren and also for my father because my father was the biggest pacifist in Europe who went to make peace in Eastern Europe. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
