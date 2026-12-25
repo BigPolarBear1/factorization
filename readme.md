@@ -29,6 +29,8 @@ Damnit, all my alarm bells have been tripped. I'm going to change my running rou
 
 You know, I have this vague feeling, that even if I get shot dead in the street tomorrow, I've already changed the world more then most people have. And thats fine. Maybe the gay future is already coming and I've already won. Hahaha.
 
+I should probably just start calling it a better future instead of the gay future. But then again, if people try to impose their neo-nazi ideology upon this world, then I can play that same game too.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
