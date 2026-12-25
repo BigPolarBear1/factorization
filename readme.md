@@ -25,6 +25,8 @@ Update: I'll continue in the new year. This needs multiple vertex points to perf
 
 Having severe depression and stress. Suddenly becoming completely socially isolated. Trauma of being chased with a gun. All these fucking nutcases constantly harassing me. Now my father being in the ICU for months and nearly dying on multiple occasions for a surgery that wasn't even needed. I feel like I live in a world now, where lgbtq people can be preyed upon and nobody does a fucking thing about it. I need to keep going. Atleast finish my math. If I succeed with my math, it will cause positive change. And everyone knows it and thats why all fucking nutcases keep harassing me. 
 
+I will not ever be corrupted by all these fucking ghouls. I'm the most imperfect human being on this planet, but I will not let them turn me into a ghoulish person like themselves. There is no greater evil in this world then people who willfully bring chaos and division into this world. Especially at a time when war is breaking out everywhere, and not even to speak of the threat of nuclear war if it keeps escalating. Hence, I will not be corrupted, I will finish my math, and I will bring positive change into this world, because that is how my father also lived and thats how I'm also going to live. For a better future. Its worth all the pain and misery I can endure. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
