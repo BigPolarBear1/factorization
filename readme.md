@@ -29,6 +29,8 @@ I will not ever be corrupted by all these fucking ghouls. I'm the most imperfect
 
 This holiday period, all I feel is anger and sadness. I despise belgium and I want everyone in belgium to know just how much I despise this country. There is absolutely no way I will vanish in silence in a belgian attic room. I either make it out of this country or I'm going to start hunting fucking drug dealers in this fucking narco state to get revenge for everything, including those fucking gangbangers chasing me with a gun in Redmond. Better to die fighting then to die like this.
 
+I'm just really tired of the humiliation in this country, my entire life. The one time I was treated with respected (outside of my family) was when I worked abroad. And now I'm losing everything in a belgian attic room. Maybe I just need to make it to the new year, and then just press the mental reset button and work harder then I've worked before. Finish the math, figure out how to make some money, and just escape this fucking belgian nightmare.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
