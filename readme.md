@@ -23,19 +23,6 @@ Pronounced the fuck you algorithm
 
 Update: I'll continue in the new year. This needs multiple vertex points to perform a lift to Z. But having some mental distress because of whats going on with my father and just weird shit thats triggering mental alarms , but I'm probably just overreading stuff. Also sleep deprivation and caffein is probably not helping. 
 
-Having severe depression and stress. Suddenly becoming completely socially isolated. Trauma of being chased with a gun. All these fucking nutcases constantly harassing me. Now my father being in the ICU for months and nearly dying on multiple occasions for a surgery that wasn't even needed. I feel like I live in a world now, where lgbtq people can be preyed upon and nobody does a fucking thing about it. I need to keep going. Atleast finish my math. If I succeed with my math, it will cause positive change. And everyone knows it and thats why all fucking nutcases keep harassing me. 
-
-I will not ever be corrupted by all these fucking ghouls. I'm the most imperfect human being on this planet, but I will not let them turn me into a ghoulish person like themselves. There is no greater evil in this world then people who willfully bring chaos and division into this world. Especially at a time when war is breaking out everywhere, and not even to speak of the threat of nuclear war if it keeps escalating. Hence, I will not be corrupted, I will finish my math, and I will bring positive change into this world, because that is how my father also lived and thats how I'm also going to live. For a better future. Its worth all the pain and misery I can endure. 
-
-This holiday period, all I feel is anger and sadness. I despise belgium and I want everyone in belgium to know just how much I despise this country. There is absolutely no way I will vanish in silence in a belgian attic room. I either make it out of this country or I'm going to start hunting fucking drug dealers in this fucking narco state to get revenge for everything, including those fucking gangbangers chasing me with a gun in Redmond. Better to die fighting then to die like this.
-
-I'm just really tired of the humiliation in this country, my entire life. The one time I was treated with respect (outside of my family) was when I worked abroad. And now I'm losing everything in a belgian attic room. Maybe I just need to make it to the new year, and then just press the mental reset button and work harder then I've worked before. Finish the math, figure out how to make some money, and just escape this fucking belgian nightmare.
-
-I will never again be humiliated in this belgian shithole. Ive endured enough humiliation here. 
-My only wish for the new year is to get out of this belgian narcostate and for my father to live. Ive endured endless humiliation here, I have had enough. I hate this country so much.
-
-Btw, my neighbours once fired a hunting rifle in the direction of my father when he was working in his garden. Thats the kind of narco state this is. Everyone is corrupted by morrocon drugs gangs. Fuck this country.
-
 Just get me and my family out of this country, i dont care anymore to where. Im completely sick and tired of the humiliation here.
 
 #### To run from folder "psieve":</br>
