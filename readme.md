@@ -25,6 +25,8 @@ Update: I'll continue in the new year. This needs multiple vertex points to perf
 
 Just get me and my family out of this country, i dont care anymore to where. Im completely sick and tired of the humiliation here.
 
+I think I just got to survive a little bit longer in this belgian hellhole, and then somehow everything will turn out alright. Just got to stay focused. Its the last miles of the biggest marathon I've ran in my life. And anyway, nobody can hurt me, all my foes will suffer horrible fates, hahaahaha.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
