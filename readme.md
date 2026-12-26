@@ -34,6 +34,8 @@ I'm just really tired of the humiliation in this country, my entire life. The on
 I will never again be humiliated in this belgian shithole. Ive endured enough humiliation here. 
 My only wish for the new year is to get out of this belgian narcostate and for my father to live. Ive endured endless humiliation here, I have had enough. I hate this country so much.
 
+Btw, my neighbours once fired a hunting rifle in the direction of my father when he was working in his garden. Thats the kind of narco state this is. Everyone is corrupted by morrocon drugs gangs. Fuck this country.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
