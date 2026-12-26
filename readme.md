@@ -31,6 +31,8 @@ This holiday period, all I feel is anger and sadness. I despise belgium and I wa
 
 I'm just really tired of the humiliation in this country, my entire life. The one time I was treated with respect (outside of my family) was when I worked abroad. And now I'm losing everything in a belgian attic room. Maybe I just need to make it to the new year, and then just press the mental reset button and work harder then I've worked before. Finish the math, figure out how to make some money, and just escape this fucking belgian nightmare.
 
+I will never again be humiliated ever again in this belgian shithole. Ive endured enough humiliation here. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
