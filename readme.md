@@ -25,8 +25,6 @@ Update: I'll continue in the new year. This needs multiple vertex points to perf
 
 Just get me and my family out of this country, i dont care anymore to where. Im completely sick and tired of the humiliation here.
 
-I hope every fcking drug dealer dies of an overdose. People should suffer the same fate they inflict on their victims. Fcking hate drug dealers. Belgium is full with them, fcking narco state. 
-
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
