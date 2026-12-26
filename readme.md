@@ -36,6 +36,8 @@ My only wish for the new year is to get out of this belgian narcostate and for m
 
 Btw, my neighbours once fired a hunting rifle in the direction of my father when he was working in his garden. Thats the kind of narco state this is. Everyone is corrupted by morrocon drugs gangs. Fuck this country.
 
+Just get me and my family out of this country, i dont care anymore to where. Im completely sick and tired of the humiliation here.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
