@@ -37,6 +37,7 @@ I will not die by hanging myself like those cunt terrorists have been emailing m
 
 Depression, my siblings keep interrogating me about what im planning to make money. Like some interrogation to see if I have gone mad. My father was the only person in my family who truely believed in me. Just got to keep going, no matter the pain.
 
+Update: Some days are really difficult. I think at this point, I should just consider this a kamikaze run. No matter what remains of me as a person, I finish my math before I exit this world. No matter what happens to me as a person, I will finish my math. Too much damage has been done, and at this point I dont care anymore. Everyone will made mockery of me will see my work come to completion one day, and it will fix this world, and I don't care how stupid that sounds. This is my conviction and this is what I'm willing to throw my life away for.
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
