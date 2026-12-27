@@ -29,6 +29,8 @@ I think I just got to survive a little bit longer in this belgian hellhole, and 
 
 For a better future, fuckers.
 
+Even in the US I was treated with more dignity then here in Belgium. As much trauma as I got there by getting chased with a glock by gangbangers, I would rather spend a lifetime getting chased by gangbangers with guns then to suffer one more day of humiliation in this belgian nightmare. My values are obviously not compatible with belgian society. Its a country of psychopaths hellbend on humilating people. I'm fucking sick and tired of this place. Just send me to Ukraine so I can atleast have some dignity, for however long it will last. I'll figure out a way to explain it to my family. Probably should wait until my father isnt in the ICU anymore though. Not going to die here like this being made a mockery of by this entire shit town.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
