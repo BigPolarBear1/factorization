@@ -35,6 +35,9 @@ Even in the US I was treated with more dignity then here in Belgium. As much tra
 
 I will not die by hanging myself like those cunt terrorists have been emailing me for almost a decade  But neither will I become one of them. If my life is not permitted to continue with dignity herr in Belgium I will go elsewhere or find a way to die with dignity. Fcking cunts. And yea, I managed to figure out who atleast some of my stalkers are recently because they made am opsec mistake, or atleast I have high confidence.
 
+Depression, my siblings keep interrogating me about what im planning to make money. Like some interrogation to see if I have gone mad. My father was the only person in my family who truely believed in me. Just got to keep going, no matter the pain.
+
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
