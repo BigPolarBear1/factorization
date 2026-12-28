@@ -37,6 +37,8 @@ I can see why people so desperately need to believe in an afterlife. The human e
 
 I'm going to go run to Nordkapp come spring. If my father is fighting for his life, I'm going to do the same. I'll figure out how to fund it somehow. I'm not going to perish like this while losing everything. As long as I can find enough money to buy food, I can sleep in a bivy and manage to cross the distance somehow.
 
+People are talking again about letting my father die because he is making very little progress. I have lost everything and now also my father. If I had all the money in the world, I could save my father, but stuck in this attic room, functionally broke, and I know everyone is just waiting for me to commit suicide. Literally everyone is waiting for it. Like I cant read between the lines of whats going on. Someone please just get me in touch with the Chinese embassy. I'll do whatever, math, 0days... I'll come run ultra marathons. I don't want to die like this here losing everything that mattered in my life.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
