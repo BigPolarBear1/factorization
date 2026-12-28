@@ -39,6 +39,8 @@ Depression, my siblings keep interrogating me about what im planning to make mon
 
 Update: Some days are really difficult. I think at this point, I should just consider this a kamikaze run. No matter what remains of me as a person, I finish my math before I exit this world. No matter what happens to me as a person, I will finish my math. Too much damage has been done, and at this point I dont care anymore. Everyone who made mockery of me will see my work come to completion one day, and it will fix this world, and I don't care how stupid that sounds. This is my conviction and this is what I'm willing to throw my life away for.
 
+What a truely miserable world this has become.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
