@@ -31,6 +31,8 @@ Update: I hate these holidays. Its good that I learned to withdraw into my own i
 
 Update: Shit day. People are saying that even if my father gets better, he may never again be able to come home and needs care for the rest of his life. And if I hadn't been dirt poor I could have gotten him private care to increases his chances. There is no worse feeling then losing everyone and everything and now also lose my father like this and not be able to do anything at all about it. When you're young, life is a lot easier. Sometimes I miss the days when the world seemed a lot more innocent and everyone around me was going to live forever. 
 
+Maybe if I can finish my math I can earn money to help my father. Ill give it my all as soon as the new year begins. One more valiant effort.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
