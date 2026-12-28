@@ -35,6 +35,8 @@ Maybe if I can finish my math I can earn money to help my father. Ill give it my
 
 I can see why people so desperately need to believe in an afterlife. The human experience can be tremendous suffering. As grim as the world can be at times, I do think fondly of my times in the Arctic and sub-Arctic regions. Walking all day under the midnight sun in the most unbelievable landscapes. There is a paradise here on earth aswell, where we can be free of suffering and once again experience the joy and wonder we once had when we where younger.
 
+I'm going to go run to Nordkapp come spring. If my father is fighting for his life, I'm going to do the same. I'll figure out how to fund it somehow. I'm not going to perish like this while losing everything. As long as I can find enough money to buy food, I can sleep in a bivy and manage to cross the distance somehow.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
