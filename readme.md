@@ -27,6 +27,8 @@ Update: I'll continue in the new year. This needs multiple vertex points to perf
 
 Update: Taking further work private for a while. Just tired of this humiliation here. Still looking for work, big_polar_bear1@proton.me
 
+Update: I hate these holidays. Its good that I learned to withdraw into my own inner world from a young age when I spent sometimes weeks at a time tied to beds in isolation cells, because Belgian is a psychopatic country. I often like to think back to those years I spent living at the sea wall in Vancouver, near Stanley's park. Those were the best years of my life.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
