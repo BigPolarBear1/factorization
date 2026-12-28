@@ -25,21 +25,7 @@ Pronounced the fuck you algorithm
 
 Update: I'll continue in the new year. This needs multiple vertex points to perform a lift to Z. But having some mental distress because of whats going on with my father and just weird shit thats triggering mental alarms , but I'm probably just overreading stuff. Also sleep deprivation and caffein is probably not helping. 
 
-Just get me and my family out of this country, i dont care anymore to where. Im completely sick and tired of the humiliation here.
-
-I think I just got to survive a little bit longer in this belgian hellhole, and then somehow everything will turn out alright. Just got to stay focused. Its the last miles of the biggest marathon I've ran in my life. And anyway, nobody can hurt me, all my foes will suffer horrible fates, hahaahaha.
-
-For a better future, fuckers.
-
-Even in the US I was treated with more dignity then here in Belgium. As much trauma as I got there by getting chased with a glock by gangbangers, I would rather spend a lifetime getting chased by gangbangers with guns then to suffer one more day of humiliation in this belgian nightmare. My values are obviously not compatible with belgian society. Its a country of psychopaths hellbend on humilating people. I'm fucking sick and tired of this place. Just send me to Ukraine so I can atleast have some dignity, for however long it will last. I'll figure out a way to explain it to my family. Probably should wait until my father isnt in the ICU anymore though. Not going to die here like this being made a mockery of by this entire shit town.
-
-I will not die by hanging myself like those cunt terrorists have been emailing me for almost a decade  But neither will I become one of them. If my life is not permitted to continue with dignity herr in Belgium I will go elsewhere or find a way to die with dignity. Fcking cunts. And yea, I managed to figure out who atleast some of my stalkers are recently because they made am opsec mistake, or atleast I have high confidence.
-
-Depression, my siblings keep interrogating me about what im planning to make money. Like some interrogation to see if I have gone mad. My father was the only person in my family who truely believed in me. Just got to keep going, no matter the pain.
-
-Update: Some days are really difficult. I think at this point, I should just consider this a kamikaze run. No matter what remains of me as a person, I finish my math before I exit this world. No matter what happens to me as a person, I will finish my math. Too much damage has been done, and at this point I dont care anymore. Everyone who made mockery of me will see my work come to completion one day, and it will fix this world, and I don't care how stupid that sounds. This is my conviction and this is what I'm willing to throw my life away for.
-
-What a truely miserable world this has become.
+Update: Taking further work private for a while. Just tired of this humiliation here. Still looking for work, big_polar_bear1@proton.me
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
