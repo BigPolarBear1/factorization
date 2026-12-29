@@ -41,6 +41,8 @@ People are talking again about letting my father die because he is making very l
 
 Someone just do something. Any one of these days people can decide to just euthanize my father. Someone save him while there is still time. I'm willing to give up my laptop with years of research for it. I'm sure someone can save my father, even if its just to help with his fighting spirit. Just do something. If my father dies now, nothing is ever going to fix it. There will be grief that can never be fixed. 
 
+I am mentally not feeling ok anymore because I cannot safe my father. He is dying in a most gruesome way for a misdiagnosed benign tumor. Im starting to think this is the one traumatic event in my life that I simply cannot overcome. Me and my father did archeological surveying with a magnetometer the day before he went into the hospital for a surgery that was unlikely to kill him, but somehow left him like this for 4 months in the ICU. If there is any greater power out there, just save my father somehow, I would do anything, I would give anything, just to go do some more archeological surveying with my father.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
