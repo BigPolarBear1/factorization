@@ -43,6 +43,8 @@ Someone just do something. Any one of these days people can decide to just eutha
 
 I am mentally not feeling ok anymore because I cannot safe my father. He is dying in a most gruesome way for a misdiagnosed benign tumor. Im starting to think this is the one traumatic event in my life that I simply cannot overcome. Me and my father did archeological surveying with a magnetometer the day before he went into the hospital for a surgery that was unlikely to kill him, but somehow left him like this for 4 months in the ICU. If there is any greater power out there, just save my father somehow, I would do anything, I would give anything, just to go do some more archeological surveying with my father.
 
+Update: I believe I have figured out the details on how to properly use singular roots to lift the solution to Z. So if we have some leftover a, for y^2 = ab^2 mod N ... for any prime in the factor base where a is a quadratic residue and it survives marking on the interval... then we can use that prime to find some nearby multiple of N where that prime is a divisor of the discriminant to use it as an auxiliary point to lift that solution. I don't know, I can see it in my head how it works.. let me write out a full example and change the final chapter a little in the paper and then write the code... I just got to finish this, if I finish this maybe someone will try to save my father. I don't care if he's paralyzed on one side, there's always technology to make him indepedent again, I just need to find money somehow so I can help him.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
