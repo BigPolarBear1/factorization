@@ -23,27 +23,7 @@ To run: python3 run_qs.py -keysize 50 -base 500 -debug 0 -lin_size 10 -quad_size
 
 Pronounced the fuck you algorithm
 
-Update: I'll continue in the new year. This needs multiple vertex points to perform a lift to Z. But having some mental distress because of whats going on with my father and just weird shit thats triggering mental alarms , but I'm probably just overreading stuff. Also sleep deprivation and caffein is probably not helping. 
-
-Update: Taking further work private for a while. Just tired of this humiliation here. Still looking for work, big_polar_bear1@proton.me
-
-Update: I hate these holidays. Its good that I learned to withdraw into my own inner world from a young age when I spent sometimes weeks at a time tied to beds in isolation cells, because Belgian is a psychopatic country. I often like to think back to those years I spent living at the sea wall in Vancouver, near Stanley's park. Those were the best years of my life.
-
-Update: Shit day. People are saying that even if my father gets better, he may never again be able to come home and needs care for the rest of his life. And if I hadn't been dirt poor I could have gotten him private care to increases his chances. There is no worse feeling then losing everyone and everything and now also lose my father like this and not be able to do anything at all about it. When you're young, life is a lot easier. Sometimes I miss the days when the world seemed a lot more innocent and everyone around me was going to live forever. 
-
-Maybe if I can finish my math I can earn money to help my father. Ill give it my all as soon as the new year begins. One more valiant effort.
-
-I can see why people so desperately need to believe in an afterlife. The human experience can be tremendous suffering. As grim as the world can be at times, I do think fondly of my times in the Arctic and sub-Arctic regions. Walking all day under the midnight sun in the most unbelievable landscapes. There is a paradise here on earth aswell, where we can be free of suffering and once again experience the joy and wonder we once had when we where younger.
-
-I'm going to go run to Nordkapp come spring. If my father is fighting for his life, I'm going to do the same. I'll figure out how to fund it somehow. I'm not going to perish like this while losing everything. As long as I can find enough money to buy food, I can sleep in a bivy and manage to cross the distance somehow.
-
-People are talking again about letting my father die because he is making very little progress. I have lost everything and now also my father. If I had all the money in the world, I could save my father, but stuck in this attic room, functionally broke, and I know everyone is just waiting for me to commit suicide. Literally everyone is waiting for it. Like I cant read between the lines of whats going on. Someone please just get me in touch with the Chinese embassy. I'll do whatever, math, 0days... I'll come run ultra marathons. I don't want to die like this here losing everything that mattered in my life.
-
-Someone just do something. Any one of these days people can decide to just euthanize my father. Someone save him while there is still time. I'm willing to give up my laptop with years of research for it. I'm sure someone can save my father, even if its just to help with his fighting spirit. Just do something. If my father dies now, nothing is ever going to fix it. There will be grief that can never be fixed. 
-
-I am mentally not feeling ok anymore because I cannot safe my father. He is dying in a most gruesome way for a misdiagnosed benign tumor. Im starting to think this is the one traumatic event in my life that I simply cannot overcome. Me and my father did archeological surveying with a magnetometer the day before he went into the hospital for a surgery that was unlikely to kill him, but somehow left him like this for 4 months in the ICU. If there is any greater power out there, just save my father somehow, I would do anything, I would give anything, just to go do some more archeological surveying with my father.
-
-Update: I believe I have figured out the details on how to properly use singular roots to lift the solution to Z. So if we have some leftover a, for y^2 = ab^2 mod N ... for any prime in the factor base where a is a quadratic residue and it survives marking on the interval... then we can use that prime to find some nearby multiple of N where that prime is a divisor of the discriminant to use it as an auxiliary point to lift that solution. I don't know, I can see it in my head how it works.. let me write out a full example and change the final chapter a little in the paper and then write the code... I just got to finish this, if I finish this maybe someone will try to save my father. I don't care if he's paralyzed on one side, there's always technology to make him indepedent again, I just need to find money somehow so I can help him.
+Update: I'll add a full example using a larger example semiprime in the final chapter of the paper accomplishing a lift to Z and then fix the code... all the math is here... just assembling the pieces now. 
 
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
