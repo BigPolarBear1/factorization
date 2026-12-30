@@ -25,6 +25,8 @@ Pronounced the fuck you algorithm
 
 Update: I'll add a full example using a larger example semiprime in the final chapter of the paper accomplishing a lift to Z and then fix the code... all the math is here... just assembling the pieces now. 
 
+As long as my father doesn't die and I can finish my math in time, then I can save my father somehow. I know if I can pull this off, the world will be a better place. So incredibly hard to focus with everything going on.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
