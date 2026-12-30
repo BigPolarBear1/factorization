@@ -29,6 +29,8 @@ As long as my father doesn't die and I can finish my math in time, then I can sa
 
 Bit slow going on the math. Been running a lot, because it feels dumb to sit behind my computer while my father is fighting for his life. I'll finish it eventually... it's a matter of time. I know what I got. And all the people who mock me, or don't believe I can pull it off, are just stupid people. Even if it happens 20 years from now, it is still going to happen. The day I succeed will happen. I don't really care much about 0days anymore, just too much trauma surrounding that.. math is the next level anyway, and AI won't ever beat true creativity, because AI doesn't suffer the way humans do, AI doesn't have an artist's soul. And besides, atleast I have lived my life with passion, given it my everything. That's more then those whiny cunt stalkers can say who keep sending me harassment emails. I don't regret anything when it comes to my work. Eventually people will see it too, I have a feeling people are already starting to see it. 
 
+Update: Did some more thinking about my math. If I try to keep it as simple as possible, I can absolutely just use the two sided setup, and the residue maps (resmaps and resmaps2 in the code) to simply figure out where all our vertices line up. It really should be as simple as that.. I'll give the code a shot in the new year.
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
