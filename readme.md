@@ -17,7 +17,7 @@ All the math was researched without AI. I only used AI to optimize parts of my c
 
 #### Scratch notes to adjust the binomial expansion framework to attack DLP:
 
-If we need to solve the DLP 5^a = 8 mod 23. We can simply construct the same two sided quadratic setup since its equal to solve 5^(a\*2) = 8^2 mod 23. 
+If we need to solve the DLP 5^a = 8 mod 23. We can simply construct the same two sided quadratic setup since its equal to solving 5^(a\*2) = 8^2 mod 23. 
 So if we construct a quadratic x^2-(2\*5^a)\*x-23\*k we simply need to find a root such that the derivative is -2\*8. For example 15617^2-(2*15625)\*15617+23\*10614807 = 0 mod 23 and hence since 5^6 = 15625 we know this solves our problem. Let me do a quick interruption of my semiprime reseasrch to try and write a PoC... 
 
 #### To run from folder "fu_algo":</br>
