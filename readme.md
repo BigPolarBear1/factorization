@@ -29,6 +29,8 @@ Bit slow going on the math. Been running a lot, because it feels dumb to sit beh
 
 Update: Did some more thinking about my math. If I try to keep it as simple as possible, I can absolutely just use the two sided setup, and the residue maps (resmaps and resmaps2 in the code) to simply figure out where all our vertices line up. It really should be as simple as that.. I'll give the code a shot in the new year.
 
+Update: Atleast the new cryptanalysis breakthroughs those AI labs announced don't see to be remotely related to semiprime factorization... so that's a good thing, means I still got time to finish my own work. That was giving me a lot of sudden anxiety. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
