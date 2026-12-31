@@ -15,10 +15,7 @@ https://github.com/basilegithub/General-number-field-sieve-Python
 I'll be doing a rewrite of the paper in the coming weeks as my work is nearing completion now...
 All the math was researched without AI. I only used AI to optimize parts of my code (mainly things like bit packed sieving) because nobody will take my work serious unless I show them a PoC factoring large keys and Im broke and out of time.
 
-#### Scratch notes to adjust the binomial expansion framework to attack DLP:
-
-If we need to solve the DLP 5^a = 8 mod 23. We can simply construct the same two sided quadratic setup since its equal to solving 5^(a\*2) = 8^2 mod 23. 
-So if we construct a quadratic x^2-(2\*5^a)\*x-23\*k we simply need to find a root such that the derivative is -2\*8. For example 15617^2-(2*15625)\*15617+23\*10614807 = 0 mod 23 and hence since 5^6 = 15625 we know this solves our problem. Let me do a quick interruption of my semiprime research to try and write a PoC... 
+UPDATE: I have also added a quick chapter on attacking DLP since it can also be solved using the binomial expansion framework. This also means all the algorithms below can be trivially adapted to attack DLP. Plus there may even be a shortcut since N is prime now.. I think I know how to solve this because if N is prime, calculating legendre symbols is easier and there's no hidden stuff going on. I'll try and upload a PoC shortly.
 
 #### To run from folder "fu_algo":</br>
 To build: python3 setup.py build_ext --inplace</br>
