@@ -35,6 +35,8 @@ Update: Atleast the new cryptanalysis breakthroughs those AI labs announced don'
 
 Update: Worked out the full details now, so the "psieve" algorithm below can be perfectly adapted to solve DLP. Let me start by adapting psieve_old for it... then I believe since N will be prime for DLP I can use some shortcuts since there's no hidden legendre symbols obscured by unknown factors of N.. I'll do that first... because if I can make it work better against DLP, then I can carry those insights over to improve the semiprime approach. I'll try and upload it in the coming weeks. Its a stressful time with my father clinging to life and I feel like I should be there for my father as often as I can because any day can be the last day. 
 
+Update: Actually digging even deeper, using this approach to solve DLP is much easier then semiprime factorization, because we are given one of the binomial terms and the base for the other binomial term... and the same thing with vertexes holds true like in the last chapter of the paper.. so we can find that correct multiple of N really quickly... using a toy example, every angle I look at it.. I don't see why it wouldn't work. I had a similar PoC in this repo a few weeks ago, where we used multiple vertexes and  p^e as a starting discriminant root.. it didn't work great for semiprime factorization.. but I can repurpose a lot of that to solve DLP. Easy. 
+
 #### To run from folder "psieve":</br>
 To build: python3 setup.py build_ext --inplace</br>
 To run:  python3 run_qs.py -keysize 150 -base 10_000 -lin_size 10_000 -quad_size 1</br>
